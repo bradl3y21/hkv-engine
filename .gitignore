@@ -158,3 +158,6 @@ scratch/
 hkv/scratch/
 hkv/tiered-cache/
 *.kv
+
+!hkv/scripts/*.bat
+
