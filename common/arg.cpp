@@ -2858,6 +2858,20 @@ common_params_context common_params_parser_init(common_params & params, llama_ex
         }
     ).set_env("LLAMA_ARG_HKV_TIERED"));
     add_opt(common_arg(
+        {"--hkv-l2-turn-warm"},
+        "L2 mode: after prompt prefill, select L2 cold blocks from question K vectors, freeze them for the turn, and recompute prefill logits once",
+        [](common_params & params) {
+            params.hkv_l2_turn_warm = true;
+        }
+    ).set_env("LLAMA_ARG_HKV_L2_TURN_WARM"));
+    add_opt(common_arg(
+        {"--hkv-layer-max-agg"},
+        "L2 mode: aggregate selection scores across layers by max instead of sum so retrieval-specialist layers dominate (few-head hypothesis)",
+        [](common_params & params) {
+            params.hkv_layer_max_agg = true;
+        }
+    ).set_env("LLAMA_ARG_HKV_LAYER_MAX_AGG"));
+    add_opt(common_arg(
         {"--hkv-cold-dtype"}, "DTYPE",
         "cold archive storage format for --hkv-tiered: int8 or fp16 (fp16 disables cold quantization loss for debugging) (default: int8)",
         [](common_params & params, const std::string & value) {

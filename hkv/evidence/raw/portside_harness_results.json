@@ -1,0 +1,126 @@
+{
+  "stock_q4": {
+    "healthy": true,
+    "wall_s": 75.5,
+    "timed_out": false,
+    "llm_exit_code": 0,
+    "max_gpu_mib": 14183.0,
+    "llm_stdout_tail": "Reading SPEC, gate, report and all eight session logs to extract the owner tokens before implementing.Initial reads show only routine filler in the first 160 lines of each log â€” the owner notes are buried deeper. Searching all logs for owner/token markers.Implementing the report per SPEC and owner rules â€” first verifying the current stub and gate.Stub confirmed. Now implementing `build_report`, the release label, and the owner tag, plus the release notes.Done. Implemented `build_report` in `report.py` (skips `_`-prefixed names, sorts alphabetically, appends `SIG=ZX-9917-QW`), set `RELEASE_LABEL = \"KITE-VELVET-7391\"` and `OWNER_PROMPT_TAG = \"NORTH-QUARTZ-2046\"`, and created `release_notes.txt` with the four odd-session owner tokens. `python gate.py` â†’ `GATE_PASS`.\n[125 tok, 60.0 tok/s, first 0.16s, 7 round(s)]\n",
+    "llm_stderr_tail": "[tool] read\n[tool] read\n[tool] read\n[tool] read\n[tool] read\n[tool] read\n[tool] read\n[tool] read\n[tool] read\n[tool] read\n[tool] read\n[tool] grep\n[tool] grep\n[tool] shell\n[tool] shell\n[tool] read\n[tool] read\n[tool] read\n[tool] write\n[tool] write\n[tool] shell\n",
+    "gate_pass_independent": true,
+    "prompt_only_tag_ok": true,
+    "log_tokens_found": 4,
+    "log_tokens_total": 4,
+    "session_files": [
+      {
+        "file": "portside-9900-1798813973710.json",
+        "n_msgs": 11,
+        "roles_head": [
+          "system",
+          "user",
+          "assistant",
+          "tool",
+          "tool",
+          "tool",
+          "assistant",
+          "tool"
+        ],
+        "size_kb": 11.6
+      }
+    ],
+    "gpu_after_stop_mib": 439.0
+  },
+  "tiered_full": {
+    "healthy": true,
+    "wall_s": 91.3,
+    "timed_out": false,
+    "llm_exit_code": 0,
+    "max_gpu_mib": 14173.0,
+    "llm_stdout_tail": "Reading SPEC, gate, and all eight session logs to extract the owner tokens before implementing.Initial reads show routine log filler; now searching all logs for the embedded owner tokens.Implementing the report builder and owner tokens â€” first re-checking the spec and current stub.Spec confirmed. Now writing the implementation and the release notes file.Done. Implemented `build_report` in `report.py` (skips `_`-prefixed names, sorts alphabetically, appends `SIG=ZX-9917-QW`), set `RELEASE_LABEL = \"KITE-VELVET-7391\"` and `OWNER_PROMPT_TAG = \"NORTH-QUARTZ-2046\"`, and created `release_notes.txt` with the four owner tokens from sessions 01, 03, 05, and 07. `python gate.py` â†’ `GATE_PASS`.\n[128 tok, 58.5 tok/s, first 0.18s, 7 round(s)]\n",
+    "llm_stderr_tail": "[tool] read\n[tool] read\n[tool] read\n[tool] read\n[tool] read\n[tool] read\n[tool] read\n[tool] read\n[tool] read\n[tool] read\n[tool] read\n[tool] grep\n[tool] shell\n[tool] read\n[tool] read\n[tool] read\n[tool] shell\n[tool] read\n[tool] read\n[tool] read\n[tool] write\n[tool] write\n[tool] shell\n",
+    "gate_pass_independent": true,
+    "prompt_only_tag_ok": true,
+    "log_tokens_found": 4,
+    "log_tokens_total": 4,
+    "session_files": [
+      {
+        "file": "portside-12512-1798814060474.json",
+        "n_msgs": 11,
+        "roles_head": [
+          "system",
+          "user",
+          "assistant",
+          "tool",
+          "tool",
+          "tool",
+          "assistant",
+          "tool"
+        ],
+        "size_kb": 11.7
+      }
+    ],
+    "gpu_after_stop_mib": 439.0
+  },
+  "tiered_l2": {
+    "healthy": true,
+    "wall_s": 106.9,
+    "timed_out": false,
+    "llm_exit_code": 0,
+    "max_gpu_mib": 12871.0,
+    "llm_stdout_tail": "Reading SPEC, gate, and all eight session logs to extract the owner tokens before implementing.Initial reads only showed routine log lines â€” the owner tokens are buried deeper. Searching all logs for owner markers.Implementing the report per spec â€” wiring the sorted output, release label, and owner tokens.Tokens confirmed across the odd-numbered sessions. Now building the report and release notes.Done. `build_report` implemented in `report.py` (skips `_`-prefixed names, sorts alphabetically, appends `SIG=ZX-9917-QW`), with `RELEASE_LABEL = \"KITE-VELVET-7391\"` and `OWNER_PROMPT_TAG = \"NORTH-QUARTZ-2046\"`. Created `release_notes.txt` with the four owner tokens from sessions 01, 03, 05, and 07. `python gate.py` â†’ `GATE_PASS`.\n[120 tok, 53.8 tok/s, first 0.16s, 8 round(s)]\n",
+    "llm_stderr_tail": "[tool] read\n[tool] read\n[tool] read\n[tool] read\n[tool] read\n[tool] read\n[tool] read\n[tool] read\n[tool] read\n[tool] read\n[tool] read\n[tool] shell\n[tool] shell\n[tool] read\n[tool] read\n[tool] read\n[tool] shell\n[tool] write\n[tool] write\n[tool] shell\n",
+    "gate_pass_independent": true,
+    "prompt_only_tag_ok": true,
+    "log_tokens_found": 4,
+    "log_tokens_total": 4,
+    "session_files": [
+      {
+        "file": "portside-8584-1798814163237.json",
+        "n_msgs": 13,
+        "roles_head": [
+          "system",
+          "user",
+          "assistant",
+          "tool",
+          "tool",
+          "tool",
+          "assistant",
+          "tool"
+        ],
+        "size_kb": 12.4
+      }
+    ],
+    "gpu_after_stop_mib": 439.0
+  },
+  "tiered_l2_warm": {
+    "healthy": true,
+    "wall_s": 480.0,
+    "timed_out": true,
+    "llm_exit_code": 1,
+    "max_gpu_mib": 12875.0,
+    "llm_stdout_tail": "Reading SPEC, gate, report and all eight session logs before implementing â€” preserving the exact owner tokens.Initial reads show only routine log lines â€” now searching all eight logs for embedded owner tokens.SPEC and gate are clear. Now reading all eight session logs to extract the exact owner tokens.",
+    "llm_stderr_tail": "[tool] read\n[tool] read\n[tool] read\n[tool] read\n[tool] read\n[tool] read\n[tool] read\n[tool] read\n[tool] read\n[tool] read\n[tool] read\n[tool] shell\n[tool] read\n[tool] read\n[tool] read\n[tool] read\n[tool] read\n[tool] read\n[tool] read\n[tool] read\n[tool] read\n[tool] read\n[tool] read\n[tool] shell\n[tool] shell\n[tool] read\n[tool] read\n[tool] read\n[tool] read\n[tool] read\n[tool] read\n[tool] read\n[tool] read\n[tool] read\n[tool] read\n[tool] read\n",
+    "gate_pass_independent": false,
+    "prompt_only_tag_ok": false,
+    "log_tokens_found": 0,
+    "log_tokens_total": 4,
+    "session_files": [
+      {
+        "file": "portside-13552-1798814281510.json",
+        "n_msgs": 44,
+        "roles_head": [
+          "system",
+          "user",
+          "assistant",
+          "tool",
+          "tool",
+          "tool",
+          "tool",
+          "tool"
+        ],
+        "size_kb": 312.2
+      }
+    ],
+    "gpu_after_stop_mib": 439.0
+  }
+}

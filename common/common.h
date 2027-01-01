@@ -635,6 +635,8 @@ struct common_params {
     std::string moe_pack_path;          // index-mode .moe expert pack, empty = host memory
 
     bool        hkv_tiered = false;     // enable HorizonKV tiered cache on non-SWA layers
+bool        hkv_l2_turn_warm = false; // L2: per-turn question-warmed frozen L2 working set
+bool        hkv_layer_max_agg = false;    // L2: aggregate block/token scores across layers by max instead of sum
     std::string hkv_cold_dtype = "int8"; // "int8" or "fp16" (fp16 = unquantized control for degradation tests)
     uint32_t    hkv_sink = 4;           // pinned attention-sink tokens
     uint32_t    hkv_hot_window = 512;   // hot ring capacity in tokens

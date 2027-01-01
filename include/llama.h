@@ -438,6 +438,8 @@ extern "C" {
                           // NOTE: setting to false when n_seq_max > 1 can cause bad performance in some cases
                           //       ref: https://github.com/ggml-org/llama.cpp/pull/13845#issuecomment-2924800573
         bool hkv_tiered;  // enable HorizonKV tiered cache on non-SWA layers [EXPERIMENTAL]
+        bool hkv_l2_turn_warm; // L2: warm L2 from question K after prompt prefill, freeze for turn, recompute prefill logits [EXPERIMENTAL]
+        bool hkv_layer_max_agg;  // L2: aggregate block/token scores across layers by max instead of sum (few-head retrieval) [EXPERIMENTAL]
         bool kv_unified;  // use a unified buffer across the input sequences when computing the attention
                           // try to disable when n_seq_max > 1 for improved performance when the sequences do not share a large prefix
                           // ref: https://github.com/ggml-org/llama.cpp/pull/14363

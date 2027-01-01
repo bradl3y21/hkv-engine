@@ -420,6 +420,8 @@ llama_context::llama_context(
     cparams.moe_source_path     = params.moe_source_path ? params.moe_source_path : "";
 
     cparams.hkv_tiered     = params.hkv_tiered;
+    cparams.hkv_l2_turn_warm = params.hkv_l2_turn_warm;
+    cparams.hkv_layer_max_agg = params.hkv_layer_max_agg;
     cparams.hkv_cold_dtype = params.hkv_cold_dtype ? params.hkv_cold_dtype : "int8";
     cparams.hkv_sink       = params.hkv_sink;
     cparams.hkv_hot_window = params.hkv_hot_window;
@@ -2235,6 +2237,21 @@ llm_graph_result * llama_context::process_ubatch(const llama_ubatch & ubatch, ll
 
     if (mctx && apply_mctx) {
         mctx->post_ubatch(this);
+    }
+
+    // Per-turn L2 warm-up: after prompt prefill K/V are appended to host hot cache, refresh L2 from question K,
+    // freeze the working set for the answer, and recompute this ubatch's logits once (no double K/V append).
+    if (mctx && apply_mctx && cparams.hkv_tiered && cparams.hkv_l2_turn_warm && cparams.hkv_l2_tokens > 0 &&
+        ubatch.n_tokens >= 4 && ubatch.n_tokens <= 256) {
+        mctx->warm_l2_for_turn(this);
+        res->set_inputs(&ubatch);
+        const auto warm_status = graph_compute(res->get_gf(), ubatch.n_tokens > 1);
+        if (warm_status != GGML_STATUS_SUCCESS) {
+            LLAMA_LOG_ERROR("%s: L2 turn warm recompute failed with status %d\n", __func__, (int) warm_status);
+            ret = warm_status;
+            return nullptr;
+        }
+        LLAMA_LOG_INFO("%s: hkv L2 turn warm recompute done for ubatch n_tokens=%u\n", __func__, ubatch.n_tokens);
     }
 
     ret = GGML_STATUS_SUCCESS;
@@ -5313,6 +5330,8 @@ llama_context_params llama_context_default_params() {
         /*.op_offload                  =*/ true,
         /*.swa_full                    =*/ true,
         /*.hkv_tiered                  =*/ false,
+        /*.hkv_l2_turn_warm            =*/ false,
+        /*.hkv_layer_max_agg             =*/ false,
         /*.kv_unified                  =*/ false,
         /*.sampler                     =*/ nullptr,
         /*.n_sampler                   =*/ 0,

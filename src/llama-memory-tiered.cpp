@@ -25,6 +25,7 @@ llama_memory_tiered::llama_memory_tiered(
     hkv_sink(cparams.hkv_sink),
     hkv_hot_window(std::max<uint32_t>(1, cparams.hkv_hot_window)),
     hkv_l2_tokens(cparams.hkv_l2_tokens),
+    hkv_layer_max_agg(cparams.hkv_layer_max_agg),
     hkv_residual_tokens(cparams.hkv_residual_tokens),
     l2_hot_base(cparams.hkv_sink),
     l2_hot_slots(std::max<uint32_t>(cparams.hkv_hot_window, cparams.n_ubatch)),
@@ -220,6 +221,8 @@ llama_memory_context_ptr llama_memory_tiered::init_update(llama_context * /*lctx
 
 void llama_memory_tiered::reset_l2_tracking() {
     l2_initialized = false;
+    l2_force_warm_once = false;
+    l2_turn_frozen = false;
     std::fill(l2_slot_block.begin(), l2_slot_block.end(), -1);
     std::fill(res_slot_block.begin(), res_slot_block.end(), -1);
     std::fill(hot_slot_pos.begin(), hot_slot_pos.end(), -1);
@@ -829,6 +832,16 @@ void llama_memory_tiered::post_ubatch_append(llama_context * lctx, const llama_u
     inflight_.push_back(slot);
 }
 
+void llama_memory_tiered::warm_l2_for_turn_now() const {
+    if (!is_l2_mode() || layers.empty()) return;
+    drain_pending_to_cache(0);
+    l2_force_warm_once = true;
+}
+
+void llama_memory_tiered_context::warm_l2_for_turn(llama_context * /*lctx*/) {
+    if (kv && !full) kv->warm_l2_for_turn_now();
+}
+
 void llama_memory_tiered::prepare_l2_inputs(
         ggml_tensor * self_k_idxs,
         ggml_tensor * self_v_idxs,
@@ -844,6 +857,9 @@ void llama_memory_tiered::prepare_l2_inputs(
     const uint32_t hot_n = layers[0].cache->hot_n();
     const uint32_t full_blocks = cold_n / L2_BLOCK;
     const uint32_t n_tokens = ubatch->n_tokens;
+    if (l2_turn_frozen && n_tokens > 1 && !l2_force_warm_once) {
+        l2_turn_frozen = false;
+    }
     const uint32_t n_res_rows = hkv_residual_tokens;
     const uint32_t hot_span = l2_hot_slots; // fixed modulo hot ring capacity (>= hot_window and >= n_ubatch)
     const uint32_t hot_keep = hkv_hot_window; // active hot window size
@@ -899,15 +915,17 @@ void llama_memory_tiered::prepare_l2_inputs(
 
     // 2. Cross-layer block scoring and joint L2 exact + residual block assignment every 4 steps (or after reset).
     l2_step_counter++;
-    if (!l2_initialized || (l2_step_counter % 4 == 1)) {
+    if (l2_force_warm_once || (!l2_turn_frozen && (!l2_initialized || (l2_step_counter % 4 == 1)))) {
         l2_initialized = true;
-        std::vector<float> combined(full_blocks, 0.0f);
+        const bool was_forced_warm = l2_force_warm_once;
+        l2_force_warm_once = false;
+        std::vector<float> combined(full_blocks, hkv_layer_max_agg ? -1e9f : 0.0f);
         if (full_blocks > 0) {
             std::vector<float> ls(full_blocks, 0.0f);
             for (size_t li = 0; li < layers.size(); ++li) {
                 const uint32_t nk = hparams.n_embd_k_gqa(layers[li].il);
                 std::vector<float> probe(nk, 0.0f);
-                const uint32_t n_probe = std::min<uint32_t>(hot_n, 16);
+                const uint32_t n_probe = std::min<uint32_t>(hot_n, was_forced_warm ? 24u : 16u);
                 if (n_probe > 0) {
                     const size_t base_off = (size_t) (hot_n - n_probe) * nk;
                     const auto & hk = hot_ks[li];
@@ -926,7 +944,10 @@ void llama_memory_tiered::prepare_l2_inputs(
                     ls[b] = s;
                     if (std::fabs(s) > max_abs) max_abs = std::fabs(s);
                 }
-                for (uint32_t b = 0; b < full_blocks; ++b) combined[b] += ls[b] / max_abs;
+                for (uint32_t b = 0; b < full_blocks; ++b) {
+                    if (hkv_layer_max_agg) combined[b] = std::max(combined[b], ls[b] / max_abs);
+                    else combined[b] += ls[b] / max_abs;
+                }
             }
         }
 
@@ -981,6 +1002,10 @@ void llama_memory_tiered::prepare_l2_inputs(
 
         l2_slot_block = place_preserve(l2_slot_block, pick_l2, n_l2_blocks);
         if (n_res_rows > 0) res_slot_block = place_preserve(res_slot_block, pick_res, n_res_rows);
+        if (was_forced_warm) {
+            l2_turn_frozen = true;
+            LLAMA_LOG_INFO("%s: hkv L2 turn warmed and froze %zu L2 blocks (cold_n=%u)\n", __func__, l2_slot_block.size(), cold_n);
+        }
     }
 
     // 3. Upload sinks, changed L2 blocks, changed residual moment rows, and any missing hot rows per layer.

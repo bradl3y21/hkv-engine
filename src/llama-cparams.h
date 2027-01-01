@@ -65,6 +65,8 @@ struct llama_cparams {
     std::string moe_source_path;
 
     bool hkv_tiered = false;
+bool hkv_l2_turn_warm = false;
+bool hkv_layer_max_agg = false;
     std::string hkv_cold_dtype = "int8";
     uint32_t hkv_sink = 4;
     uint32_t hkv_hot_window = 512;
