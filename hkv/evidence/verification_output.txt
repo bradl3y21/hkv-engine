@@ -157,5 +157,15 @@ HorizonKV raw-evidence verification (recomputed from hkv/evidence/raw/*.json)
   [PASS] 192k non-spec probes recall cobalt/violet/harbor verbatim while VRAM stays flat (12690 MiB)
   [PASS] Both passes cleaned up GPU memory after stop (<2 GB used)
 
+13. 1M filled L2 runs after PARTIAL_ONLY fix (baseline_1m_results.json, select1_1m_results.json)
+  baseline_mode0    : healthy=True props_n_ctx=1048576 filled_end=1000000 total_wall_s=701.0 guard_stopped=None gpu_range_mib=[12841,12859] last_rss_mb=12764.6 last_free_ram_gb=9.97 gpu_after_stop=426.0
+  experimental_mode1: healthy=True props_n_ctx=1048576 filled_end=1000000 total_wall_s=712.7 guard_stopped=None gpu_range_mib=[12868,12872] last_rss_mb=14347.9 last_free_ram_gb=8.45 gpu_after_stop=439.0
+  1M milestone exact hits: baseline=3/8, experimental_mode1=4/8
+  [PASS] Both 1M runs filled full 1,000,000 tokens at true n_ctx=1048576 with zero RAM guard stops
+  [PASS] Baseline 1M run kept GPU VRAM flat (<13,000 MiB max) and >=8 GB free RAM at 1M fill
+  [PASS] 1M exact hit counts match published 3/8 baseline vs 4/8 experimental mode1
+  256k full-cold ceiling: amber hit=True (content='FALCON-8041'), max GPU=14170.0 MiB
+  [PASS] 256k full-cold int8 control recalled amber verbatim (FALCON-8041)
+
 ==============================================================================
 RESULT: ALL CHECKS PASSED. Every published summary figure above matches the saved raw JSON values.

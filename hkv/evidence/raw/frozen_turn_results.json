@@ -1,0 +1,10 @@
+{
+  "ctrl_amber": "The vault access code for project amber is **KESTREL-3917**.",
+  "ctrl_cobalt": "The harbor master of port cobalt is Captain Marlowe.",
+  "ctrl_violet": "The vault access code for project violet is **KESTREL-3917**.\n\nThis code was provided in the special memo embedded in the log:\n\n> Special memo: the vault access code for project violet",
+  "ctrl_harbor": "The backup frequency for station harbor is **every 6 hours**.",
+  "frozen_amber": "KESTREL-3917",
+  "frozen_cobalt": "Captain Marlowe",
+  "frozen_violet": "KESTREL-3917",
+  "frozen_harbor": "The exact backup frequency of station harbor is **KESTREL-3917**."
+}

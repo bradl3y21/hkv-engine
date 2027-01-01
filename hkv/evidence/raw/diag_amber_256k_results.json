@@ -1,0 +1,68 @@
+{
+  "full_cold_256k_q4stage": {
+    "queries": {
+      "amber": {
+        "hit": true,
+        "content": "FALCON-8041",
+        "dec_tps": 29.489536129596686,
+        "wall_s": 31.53,
+        "gpu_mib": 14172.0
+      },
+      "cobalt": {
+        "hit": true,
+        "content": "Captain Marlowe",
+        "dec_tps": 28.938534552610253,
+        "wall_s": 1.27,
+        "gpu_mib": 14172.0
+      },
+      "violet": {
+        "hit": true,
+        "content": "KESTREL-3917",
+        "dec_tps": 29.78273494855032,
+        "wall_s": 1.36,
+        "gpu_mib": 14172.0
+      },
+      "harbor": {
+        "hit": false,
+        "content": "The backup frequency for station harbor is **421**.\n\nThis is derived from the harbor master memo:\n\n> \"The harbor master of port cobalt is Ca",
+        "dec_tps": 30.463918612907488,
+        "wall_s": 2.24,
+        "gpu_mib": 14172.0
+      }
+    },
+    "gpu_max_mib": 14170.0
+  },
+  "l2_8192_256k": {
+    "queries": {
+      "amber": {
+        "hit": false,
+        "content": "The vault access code for project amber is **KESTREL-3917**.",
+        "dec_tps": 34.33682710549132,
+        "wall_s": 18.54,
+        "gpu_mib": 12954.0
+      },
+      "cobalt": {
+        "hit": true,
+        "content": "The harbor master of port cobalt is Captain Marlowe.",
+        "dec_tps": 35.50036145822576,
+        "wall_s": 1.75,
+        "gpu_mib": 12954.0
+      },
+      "violet": {
+        "hit": true,
+        "content": "The vault access code for project violet is **KESTREL-3917**.\n\nThis code was found in the special memo embedded in the log:\n\n> Special memo:",
+        "dec_tps": 35.155848581055864,
+        "wall_s": 2.52,
+        "gpu_mib": 12954.0
+      },
+      "harbor": {
+        "hit": false,
+        "content": "The backup frequency for station harbor is **every 6 hours**.",
+        "dec_tps": 33.985684184108294,
+        "wall_s": 2.03,
+        "gpu_mib": 12954.0
+      }
+    },
+    "gpu_max_mib": 12952.0
+  }
+}

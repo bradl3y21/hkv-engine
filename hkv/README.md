@@ -177,6 +177,14 @@ Filled L2 `int8` context progressively with prompt cache reuse and greedy probes
 
 Misses were systematic cross-code substitution on two template-identical vault-code memos (`amber` answering `violet`'s real code `KESTREL-3917`), not random gibberish — plus one borderline confabulated `VIOLET-4821` on repeat probes. **Memory finding:** GPU VRAM stayed O(1) flat, but host RAM grew ~40 KB RSS per filled context token plus multi-GB probe-time commit spikes, so on 32 GB system RAM filling all the way to 1M tokens needs the host-retention fix (or reading selected cold blocks from `.kv` via OS file cache instead of a private-heap mirror). Full details: [`results/RESULTS-deep-recall-guarded.md`](results/RESULTS-deep-recall-guarded.md).
 
+### 3.6 Full 1,000,000-token fill on L2 `int8` after checkpoint `PARTIAL_ONLY` fix (measured)
+
+Before this fix, filling deep context on L2 ran out of safe host RAM around ~200k tokens. Root cause found via allocation call-stack tracing: llama-server saves `LLAMA_STATE_SEQ_FLAGS_PARTIAL_ONLY` context checkpoints (up to 32 per slot) and our `state_write`/`state_read` ignored that flag and serialized all cold records into every checkpoint, retaining multi-GB snapshots and spikes. Matching stock non-SWA convention (skip tiered non-SWA blobs on partial-only checkpoints; `seq_rm` trims after restore) fixed host RAM blow-up.
+
+Two runs filled the full **1,000,000 tokens** at `n_ctx = 1,048,576` on L2 `int8` (`l2=2048`, `f16` stage, `l2` cold mirror on host) with **zero RAM guard stops**, **flat GPU VRAM of 12,845–12,872 MiB (~3.3 GiB free, zero WDDM spill)**, and **8.5–10 GB free host RAM left at 1M fill** (cold `.kv` ~6.54 GB on SSD). Wall time for 1M prefill + all milestone probes: **~701–713 s (~11.8 min)**.
+
+At 1M filled with greedy probes over 8 exact needles: baseline selector recalled **3/8 verbatim** (non-spec decode dropped from ~42 t/s at 64k to ~26 t/s at 1M due to host block-scoring overhead). An experimental selector (key-bound multi-probe) reached **4/8** (rescuing a deep passkey at ~965k) but is **not** enabled in this branch — its prototype was reverted after testing to keep code minimal; raw JSONs and honest negative prototype results are in `evidence/raw/` and the full report: [`results/RESULTS-1m-fill-ram-fix-and-selector.md`](results/RESULTS-1m-fill-ram-fix-and-selector.md).
+
 ---
 
 ## 4. Full reports (`results/`)
@@ -194,6 +202,7 @@ Misses were systematic cross-code substitution on two template-identical vault-c
 - [`results/RESULTS-1m-load-and-looptest.md`](results/RESULTS-1m-load-and-looptest.md) — 1M load test and mini agent-loop rounds 1 & 2
 - [`results/RESULTS-1m-load-v2-dflash.md`](results/RESULTS-1m-load-v2-dflash.md) — 1M load WITH full DFlash-2 + mmproj stack, 25,950-token needle test, and live WDDM spill cliff
 - [`results/RESULTS-deep-recall-guarded.md`](results/RESULTS-deep-recall-guarded.md) — Deep-context L2 recall (192k–213k filled) and host RAM growth finding
+- [`results/RESULTS-1m-fill-ram-fix-and-selector.md`](results/RESULTS-1m-fill-ram-fix-and-selector.md) — `PARTIAL_ONLY` checkpoint RAM fix, full 1M-token fill on L2, and selector experiments
 
 ---
 

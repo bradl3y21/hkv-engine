@@ -1,0 +1,31 @@
+{
+  "mode": "1_refined_early_decode_refresh",
+  "queries": {
+    "amber": {
+      "hit": false,
+      "content": "The vault access code for project amber is **KESTREL-3917**.\n\nThis code was provided in the special memo embedded in the log:\n\n> Special memo: the vault access ",
+      "dec_tps": 17.346169498762418
+    },
+    "cobalt": {
+      "hit": true,
+      "content": "The harbor master of port cobalt is Captain Marlowe.",
+      "dec_tps": 12.418068967697215
+    },
+    "violet": {
+      "hit": true,
+      "content": "The vault access code for project violet is **KESTREL-3917**.\n\nThis code was provided in the special memo embedded in the log:\n\n> Special memo: the vault access",
+      "dec_tps": 17.34410209361101
+    },
+    "harbor": {
+      "hit": false,
+      "content": "The backup frequency for station harbor is **every 6 hours**.",
+      "dec_tps": 12.669898465382913
+    },
+    "amber_alt": {
+      "hit": false,
+      "content": "The vault access code for project amber is **KESTREL-3917**.",
+      "dec_tps": 12.936966249072176
+    }
+  },
+  "gpu_after_stop_mib": 439.0
+}

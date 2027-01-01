@@ -1,0 +1,30 @@
+{
+  "mode": 2,
+  "queries": {
+    "amber": {
+      "hit": false,
+      "content": "The vault access code for project amber is **30235**.\n\nThis code is derived from the entry:\n\n> The steady station forwarded toward the coastal pallet near secto",
+      "dec_tps": 32.75832670467192
+    },
+    "cobalt": {
+      "hit": false,
+      "content": "The harbor master of port cobalt is **Captain Marisol Vane**.",
+      "dec_tps": 33.273599300303744
+    },
+    "violet": {
+      "hit": false,
+      "content": "The vault access code for project violet is **30235**.\n\nThis code is derived from the entry:\n\n> The steady station forwarded toward the coastal pallet near sect",
+      "dec_tps": 32.722705278340165
+    },
+    "harbor": {
+      "hit": false,
+      "content": "The backup frequency for station harbor is **every 3 hours**.",
+      "dec_tps": 32.40537630120049
+    },
+    "amber_alt": {
+      "hit": false,
+      "content": "The vault access code for Project Amber is **30235**.\n\nThis code is derived from the checksum associated with the \"steady station\" entry in the log, which is th",
+      "dec_tps": 32.80334896959634
+    }
+  }
+}

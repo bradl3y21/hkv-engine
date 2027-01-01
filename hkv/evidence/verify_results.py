@@ -279,6 +279,39 @@ def main():
     check("Both passes cleaned up GPU memory after stop (<2 GB used)",
           all(a.get("gpu_after_stop_mib", 99999) < 2000 for a in dr.values()))
 
+    # 13. 1M filled L2 runs and checkpoint RAM fix verification
+    print("\n13. 1M filled L2 runs after PARTIAL_ONLY fix (baseline_1m_results.json, select1_1m_results.json)")
+    b1m = load("baseline_1m_results.json")
+    s1m = load("select1_1m_results.json")
+    for tag, d in [("baseline_mode0", b1m), ("experimental_mode1", s1m)]:
+        chs = d["chunks"]
+        last = chs[-1]
+        gpu_min = min(c["gpu_mib"] for c in chs)
+        gpu_max = max(c["gpu_mib"] for c in chs)
+        print(f"  {tag:18s}: healthy={d['healthy']} props_n_ctx={d.get('props_n_ctx')} filled_end={last['end']} "
+              f"total_wall_s={d.get('total_wall_s')} guard_stopped={d.get('guard_stopped_at')} "
+              f"gpu_range_mib=[{gpu_min:.0f},{gpu_max:.0f}] last_rss_mb={last['rss_mb']} last_free_ram_gb={last['ram_free_gb']} "
+              f"gpu_after_stop={d.get('gpu_after_stop_mib')}")
+    def m1m_hits(d, m="m1000000"):
+        probes = d["probes"]
+        return sum(1 for k in probes if k.startswith(m + "::") and probes[k].get("hit")), sum(1 for k in probes if k.startswith(m + "::"))
+    bh, bt = m1m_hits(b1m)
+    sh, st = m1m_hits(s1m)
+    print(f"  1M milestone exact hits: baseline={bh}/{bt}, experimental_mode1={sh}/{st}")
+    check("Both 1M runs filled full 1,000,000 tokens at true n_ctx=1048576 with zero RAM guard stops",
+          b1m["chunks"][-1]["end"] == 1000000 and s1m["chunks"][-1]["end"] == 1000000 and
+          b1m.get("props_n_ctx") == 1048576 and s1m.get("props_n_ctx") == 1048576 and
+          not b1m.get("guard_stopped_at") and not s1m.get("guard_stopped_at"))
+    check("Baseline 1M run kept GPU VRAM flat (<13,000 MiB max) and >=8 GB free RAM at 1M fill",
+          max(c["gpu_mib"] for c in b1m["chunks"]) < 13000 and b1m["chunks"][-1]["ram_free_gb"] >= 8.0)
+    check("1M exact hit counts match published 3/8 baseline vs 4/8 experimental mode1",
+          (bh, bt) == (3, 8) and (sh, st) == (4, 8))
+    d256 = load("diag_amber_256k_results.json")
+    fc = d256["full_cold_256k_q4stage"]
+    print(f"  256k full-cold ceiling: amber hit={fc['queries']['amber']['hit']} (content={fc['queries']['amber']['content']!r}), max GPU={fc['gpu_max_mib']} MiB")
+    check("256k full-cold int8 control recalled amber verbatim (FALCON-8041)",
+          fc["queries"]["amber"]["hit"] and "FALCON-8041" in fc["queries"]["amber"]["content"])
+
     print("\n" + "=" * 78)
     if failures:
         print(f"RESULT: {len(failures)} CHECK(S) FAILED:")
