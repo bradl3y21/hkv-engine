@@ -409,6 +409,13 @@ void llama_memory_tiered::state_write(llama_io_write_i & io, llama_seq_id seq_id
     drain_pending_to_cache(0);
     kv_swa->state_write(io, seq_id, flags);
 
+    // Match stock non-SWA KV convention: partial-only checkpoints only serialize SWA/recurrent state;
+    // non-SWA KV is trimmed to checkpoint position via seq_rm right after restore. Serializing all cold
+    // records per checkpoint would retain 32 full-cold snapshots in host RAM on llama-server.
+    if (flags & LLAMA_STATE_SEQ_FLAGS_PARTIAL_ONLY) {
+        return;
+    }
+
     const uint32_t magic = 0x48564b31u; // "HVKS"
     const uint64_t n_layers = layers.size();
     io.write(&magic, sizeof(magic));
@@ -428,6 +435,11 @@ void llama_memory_tiered::state_write(llama_io_write_i & io, llama_seq_id seq_id
 void llama_memory_tiered::state_read(llama_io_read_i & io, llama_seq_id seq_id, llama_state_seq_flags flags) {
     drain_pending_to_cache(0);
     kv_swa->state_read(io, seq_id, flags);
+
+    if (flags & LLAMA_STATE_SEQ_FLAGS_PARTIAL_ONLY) {
+        invalidate_staging_tracking();
+        return;
+    }
 
     uint32_t magic = 0;
     uint64_t n_layers = 0;
