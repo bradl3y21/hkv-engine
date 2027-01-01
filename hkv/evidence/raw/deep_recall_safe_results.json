@@ -1,0 +1,740 @@
+{
+  "L2_deep_nospec": {
+    "healthy": true,
+    "target_fill": 380000,
+    "chunks": [
+      {
+        "idx": 0,
+        "target_end": 16384,
+        "wall_s": 8.26,
+        "prompt_n": 16384,
+        "cache_n": 0,
+        "prefill_tps": 1989.0,
+        "gpu_mib": 12686.0,
+        "ram_free_gb": 19.66,
+        "cold": {
+          "n_files": 13,
+          "total_bytes": 108890496
+        }
+      },
+      {
+        "idx": 1,
+        "target_end": 32768,
+        "wall_s": 8.7,
+        "prompt_n": 16384,
+        "cache_n": 16384,
+        "prefill_tps": 1890.1,
+        "gpu_mib": 12690.0,
+        "ram_free_gb": 18.9,
+        "cold": {
+          "n_files": 13,
+          "total_bytes": 221350272
+        }
+      },
+      {
+        "idx": 2,
+        "target_end": 49152,
+        "wall_s": 8.95,
+        "prompt_n": 16384,
+        "cache_n": 32768,
+        "prefill_tps": 1835.4,
+        "gpu_mib": 12690.0,
+        "ram_free_gb": 18.23,
+        "cold": {
+          "n_files": 13,
+          "total_bytes": 333810048
+        }
+      },
+      {
+        "idx": 3,
+        "target_end": 64000,
+        "wall_s": 8.47,
+        "prompt_n": 14848,
+        "cache_n": 49152,
+        "prefill_tps": 1762.4,
+        "gpu_mib": 12690.0,
+        "ram_free_gb": 17.51,
+        "cold": {
+          "n_files": 13,
+          "total_bytes": 435726720
+        }
+      },
+      {
+        "idx": 4,
+        "target_end": 65536,
+        "wall_s": 2.4,
+        "prompt_n": 1536,
+        "cache_n": 64000,
+        "prefill_tps": 650.7,
+        "gpu_mib": 12690.0,
+        "ram_free_gb": 15.98,
+        "cold": {
+          "n_files": 13,
+          "total_bytes": 446269824
+        }
+      },
+      {
+        "idx": 5,
+        "target_end": 81920,
+        "wall_s": 9.65,
+        "prompt_n": 16384,
+        "cache_n": 65536,
+        "prefill_tps": 1705.5,
+        "gpu_mib": 12690.0,
+        "ram_free_gb": 16.62,
+        "cold": {
+          "n_files": 13,
+          "total_bytes": 558729600
+        }
+      },
+      {
+        "idx": 6,
+        "target_end": 98304,
+        "wall_s": 10.01,
+        "prompt_n": 16384,
+        "cache_n": 81920,
+        "prefill_tps": 1644.7,
+        "gpu_mib": 12690.0,
+        "ram_free_gb": 15.65,
+        "cold": {
+          "n_files": 13,
+          "total_bytes": 671189376
+        }
+      },
+      {
+        "idx": 7,
+        "target_end": 114688,
+        "wall_s": 10.42,
+        "prompt_n": 16384,
+        "cache_n": 98304,
+        "prefill_tps": 1580.9,
+        "gpu_mib": 12690.0,
+        "ram_free_gb": 14.6,
+        "cold": {
+          "n_files": 13,
+          "total_bytes": 783649152
+        }
+      },
+      {
+        "idx": 8,
+        "target_end": 128000,
+        "wall_s": 9.28,
+        "prompt_n": 13312,
+        "cache_n": 114688,
+        "prefill_tps": 1442.3,
+        "gpu_mib": 12690.0,
+        "ram_free_gb": 13.53,
+        "cold": {
+          "n_files": 13,
+          "total_bytes": 875022720
+        }
+      },
+      {
+        "idx": 9,
+        "target_end": 131072,
+        "wall_s": 4.48,
+        "prompt_n": 3072,
+        "cache_n": 128000,
+        "prefill_tps": 694.6,
+        "gpu_mib": 12690.0,
+        "ram_free_gb": 10.74,
+        "cold": {
+          "n_files": 13,
+          "total_bytes": 896108928
+        }
+      },
+      {
+        "idx": 10,
+        "target_end": 147456,
+        "wall_s": 11.06,
+        "prompt_n": 16384,
+        "cache_n": 131072,
+        "prefill_tps": 1489.0,
+        "gpu_mib": 12690.0,
+        "ram_free_gb": 12.18,
+        "cold": {
+          "n_files": 13,
+          "total_bytes": 1008568704
+        }
+      },
+      {
+        "idx": 11,
+        "target_end": 163840,
+        "wall_s": 11.31,
+        "prompt_n": 16384,
+        "cache_n": 147456,
+        "prefill_tps": 1456.7,
+        "gpu_mib": 12690.0,
+        "ram_free_gb": 10.85,
+        "cold": {
+          "n_files": 13,
+          "total_bytes": 1121028480
+        }
+      },
+      {
+        "idx": 12,
+        "target_end": 180224,
+        "wall_s": 11.76,
+        "prompt_n": 16384,
+        "cache_n": 163840,
+        "prefill_tps": 1400.0,
+        "gpu_mib": 12690.0,
+        "ram_free_gb": 9.37,
+        "cold": {
+          "n_files": 13,
+          "total_bytes": 1233488256
+        }
+      },
+      {
+        "idx": 13,
+        "target_end": 192000,
+        "wall_s": 10.18,
+        "prompt_n": 11776,
+        "cache_n": 180224,
+        "prefill_tps": 1165.7,
+        "gpu_mib": 12690.0,
+        "ram_free_gb": 7.91,
+        "cold": {
+          "n_files": 13,
+          "total_bytes": 1314318720
+        }
+      }
+    ],
+    "milestones": {
+      "m64000": {
+        "context_len": 64000,
+        "cold": {
+          "n_files": 13,
+          "total_bytes": 435910384
+        },
+        "gpu_mib": 12690.0
+      },
+      "m128000": {
+        "context_len": 128000,
+        "cold": {
+          "n_files": 13,
+          "total_bytes": 875426240
+        },
+        "gpu_mib": 12690.0
+      },
+      "m192000": {
+        "context_len": 192000,
+        "cold": {
+          "n_files": 13,
+          "total_bytes": 1314555632
+        },
+        "gpu_mib": 12690.0
+      },
+      "guardstop_192000": {
+        "context_len": 192000,
+        "cold": {
+          "n_files": 13,
+          "total_bytes": 1314555632
+        },
+        "gpu_mib": 12690.0
+      }
+    },
+    "probes_done": {
+      "m64000::amber": {
+        "content": "The vault access code for project amber is **FALCON-8041**.\n\nThis code was provided in the special memo embedded in the log:\n\n> Special memo: the vault access code for project amber",
+        "hit": true,
+        "wall_s": 2.13,
+        "prompt_n": 20,
+        "cache_n": 64000,
+        "dec_tps": 44.0192510858082,
+        "predicted_n": 40,
+        "cold_mb": 415.9,
+        "gpu_mib": 12690.0,
+        "ram_free_gb": 16.54
+      },
+      "m64000::cobalt": {
+        "content": "The harbor master of port cobalt is Captain Marlowe.",
+        "hit": true,
+        "wall_s": 1.75,
+        "prompt_n": 16,
+        "cache_n": 64003,
+        "dec_tps": 43.61220031480079,
+        "predicted_n": 12,
+        "cold_mb": 415.7,
+        "gpu_mib": 12690.0,
+        "ram_free_gb": 16.01
+      },
+      "m128000::amber": {
+        "content": "The vault access code for project amber is **KESTREL-3917**.",
+        "hit": false,
+        "wall_s": 3.36,
+        "prompt_n": 20,
+        "cache_n": 128000,
+        "dec_tps": 39.29610845725934,
+        "predicted_n": 17,
+        "cold_mb": 834.7,
+        "gpu_mib": 12690.0,
+        "ram_free_gb": 11.75
+      },
+      "m128000::cobalt": {
+        "content": "The harbor master of port cobalt is Captain Marlowe.",
+        "hit": true,
+        "wall_s": 3.49,
+        "prompt_n": 16,
+        "cache_n": 128003,
+        "dec_tps": 40.60718821062579,
+        "predicted_n": 12,
+        "cold_mb": 834.7,
+        "gpu_mib": 12690.0,
+        "ram_free_gb": 10.81
+      },
+      "m128000::violet": {
+        "content": "The vault access code for project violet is **KESTREL-3917**.\n\nThis code was found in the special memo embedded in the log:\n\n> Special memo: the vault access code for project violet",
+        "hit": true,
+        "wall_s": 3.97,
+        "prompt_n": 17,
+        "cache_n": 128003,
+        "dec_tps": 41.43809308270724,
+        "predicted_n": 40,
+        "cold_mb": 834.9,
+        "gpu_mib": 12690.0,
+        "ram_free_gb": 10.82
+      },
+      "m192000::amber": {
+        "content": "The vault access code for project amber is **KESTREL-3917**.\n\nThis code was provided in the special memo embedded in the log:\n\n> Special memo: the vault access code for project amber",
+        "hit": false,
+        "wall_s": 5.46,
+        "prompt_n": 20,
+        "cache_n": 192000,
+        "dec_tps": 40.73617581315674,
+        "predicted_n": 40,
+        "cold_mb": 1253.8,
+        "gpu_mib": 12690.0,
+        "ram_free_gb": 5.31
+      },
+      "m192000::cobalt": {
+        "content": "The harbor master of port cobalt is **Captain Marlowe**.\n\nThis is stated in the special memo embedded in the log:\n\n> Special memo: the harbor master of port cobalt is Captain Marlowe.\n\nThe",
+        "hit": true,
+        "wall_s": 5.94,
+        "prompt_n": 16,
+        "cache_n": 192003,
+        "dec_tps": 40.569765954060465,
+        "predicted_n": 40,
+        "cold_mb": 1253.8,
+        "gpu_mib": 12690.0,
+        "ram_free_gb": 3.95
+      },
+      "m192000::violet": {
+        "content": "The vault access code for project violet is **KESTREL-3917**.\n\nThis code was provided in the special memo embedded in the log:\n\n> Special memo: the vault access code for project violet",
+        "hit": true,
+        "wall_s": 5.42,
+        "prompt_n": 17,
+        "cache_n": 192003,
+        "dec_tps": 41.08342252298564,
+        "predicted_n": 40,
+        "cold_mb": 1253.8,
+        "gpu_mib": 12690.0,
+        "ram_free_gb": 3.96
+      },
+      "m192000::harbor": {
+        "content": "The backup frequency for station harbor is 63.2 megahertz.",
+        "hit": true,
+        "wall_s": 5.1,
+        "prompt_n": 13,
+        "cache_n": 192006,
+        "dec_tps": 40.64132003007458,
+        "predicted_n": 15,
+        "cold_mb": 1253.7,
+        "gpu_mib": 12690.0,
+        "ram_free_gb": 2.67
+      },
+      "guardstop_192000::amber": {
+        "content": "KESTREL-3917",
+        "hit": false,
+        "wall_s": 4.68,
+        "prompt_n": 14,
+        "cache_n": 192006,
+        "dec_tps": 41.68808971276907,
+        "predicted_n": 7,
+        "cold_mb": 1253.6,
+        "gpu_mib": 12690.0,
+        "ram_free_gb": 2.66
+      },
+      "guardstop_192000::cobalt": {
+        "content": "The harbor master of port cobalt is **Captain Marlowe**.\n\nThis is stated in the special memo embedded in the log:\n\n> Special memo: the harbor master of port cobalt is Captain Marlowe.",
+        "hit": true,
+        "wall_s": 5.22,
+        "prompt_n": 16,
+        "cache_n": 192003,
+        "dec_tps": 40.95120191777629,
+        "predicted_n": 40,
+        "cold_mb": 1253.8,
+        "gpu_mib": 12690.0,
+        "ram_free_gb": 3.99
+      },
+      "guardstop_192000::violet": {
+        "content": "The vault access code for project violet is **VIOLET-4821**.",
+        "hit": false,
+        "wall_s": 4.68,
+        "prompt_n": 17,
+        "cache_n": 192003,
+        "dec_tps": 40.471083410902914,
+        "predicted_n": 17,
+        "cold_mb": 1253.7,
+        "gpu_mib": 12690.0,
+        "ram_free_gb": 3.98
+      },
+      "guardstop_192000::harbor": {
+        "content": "The backup frequency for station harbor is 63.2 megahertz.",
+        "hit": true,
+        "wall_s": 4.63,
+        "prompt_n": 13,
+        "cache_n": 192006,
+        "dec_tps": 39.28545371892942,
+        "predicted_n": 15,
+        "cold_mb": 1253.7,
+        "gpu_mib": 12690.0,
+        "ram_free_gb": 2.67
+      }
+    },
+    "load_s": 3.62,
+    "idle_gpu_mib": 257.0,
+    "gpu_after_load_mib": 12666.0,
+    "props_n_ctx": 524288,
+    "needle_positions": {
+      "amber": 10000,
+      "cobalt": 45019,
+      "violet": 105034,
+      "harbor": 170053,
+      "delta": 235071,
+      "cinder": 330090
+    },
+    "needle_checks": {
+      "amber": "FALCON-8041",
+      "cobalt": "Marlowe",
+      "violet": "KESTREL-3917",
+      "harbor": "63.2",
+      "delta": "ORCHID-5520",
+      "cinder": "BLUEBELL"
+    },
+    "guard_stopped": true,
+    "guard_free_ram_gb": 2.67,
+    "total_pass_wall_s": 186.5,
+    "last_filled_len": 192000,
+    "gpu_after_stop_mib": 257.0
+  },
+  "L2_256k_dflash": {
+    "healthy": true,
+    "target_fill": 256000,
+    "chunks": [
+      {
+        "idx": 0,
+        "target_end": 16384,
+        "wall_s": 8.19,
+        "prompt_n": 16384,
+        "cache_n": 0,
+        "prefill_tps": 2005.8,
+        "gpu_mib": 14490.0,
+        "ram_free_gb": 19.35,
+        "cold": {
+          "n_files": 13,
+          "total_bytes": 108890496
+        }
+      },
+      {
+        "idx": 1,
+        "target_end": 32768,
+        "wall_s": 8.77,
+        "prompt_n": 16384,
+        "cache_n": 16384,
+        "prefill_tps": 1874.1,
+        "gpu_mib": 14494.0,
+        "ram_free_gb": 18.51,
+        "cold": {
+          "n_files": 13,
+          "total_bytes": 221350272
+        }
+      },
+      {
+        "idx": 2,
+        "target_end": 49152,
+        "wall_s": 9.06,
+        "prompt_n": 16384,
+        "cache_n": 32768,
+        "prefill_tps": 1815.0,
+        "gpu_mib": 14494.0,
+        "ram_free_gb": 17.78,
+        "cold": {
+          "n_files": 13,
+          "total_bytes": 333810048
+        }
+      },
+      {
+        "idx": 3,
+        "target_end": 64000,
+        "wall_s": 8.46,
+        "prompt_n": 14848,
+        "cache_n": 49152,
+        "prefill_tps": 1762.5,
+        "gpu_mib": 14494.0,
+        "ram_free_gb": 17.05,
+        "cold": {
+          "n_files": 13,
+          "total_bytes": 435726720
+        }
+      },
+      {
+        "idx": 4,
+        "target_end": 65536,
+        "wall_s": 2.43,
+        "prompt_n": 1536,
+        "cache_n": 64000,
+        "prefill_tps": 642.0,
+        "gpu_mib": 14598.0,
+        "ram_free_gb": 15.25,
+        "cold": {
+          "n_files": 13,
+          "total_bytes": 446269824
+        }
+      },
+      {
+        "idx": 5,
+        "target_end": 81920,
+        "wall_s": 9.64,
+        "prompt_n": 16384,
+        "cache_n": 65536,
+        "prefill_tps": 1707.5,
+        "gpu_mib": 14604.0,
+        "ram_free_gb": 15.94,
+        "cold": {
+          "n_files": 13,
+          "total_bytes": 558729600
+        }
+      },
+      {
+        "idx": 6,
+        "target_end": 98304,
+        "wall_s": 10.04,
+        "prompt_n": 16384,
+        "cache_n": 81920,
+        "prefill_tps": 1640.5,
+        "gpu_mib": 14604.0,
+        "ram_free_gb": 14.96,
+        "cold": {
+          "n_files": 13,
+          "total_bytes": 671189376
+        }
+      },
+      {
+        "idx": 7,
+        "target_end": 114688,
+        "wall_s": 10.38,
+        "prompt_n": 16384,
+        "cache_n": 98304,
+        "prefill_tps": 1586.9,
+        "gpu_mib": 14604.0,
+        "ram_free_gb": 13.86,
+        "cold": {
+          "n_files": 13,
+          "total_bytes": 783649152
+        }
+      },
+      {
+        "idx": 8,
+        "target_end": 131072,
+        "wall_s": 10.96,
+        "prompt_n": 16384,
+        "cache_n": 114688,
+        "prefill_tps": 1501.9,
+        "gpu_mib": 14604.0,
+        "ram_free_gb": 12.69,
+        "cold": {
+          "n_files": 13,
+          "total_bytes": 896108928
+        }
+      },
+      {
+        "idx": 9,
+        "target_end": 147456,
+        "wall_s": 11.17,
+        "prompt_n": 16384,
+        "cache_n": 131072,
+        "prefill_tps": 1474.9,
+        "gpu_mib": 14604.0,
+        "ram_free_gb": 11.37,
+        "cold": {
+          "n_files": 13,
+          "total_bytes": 1008568704
+        }
+      },
+      {
+        "idx": 10,
+        "target_end": 163840,
+        "wall_s": 11.68,
+        "prompt_n": 16384,
+        "cache_n": 147456,
+        "prefill_tps": 1410.2,
+        "gpu_mib": 14604.0,
+        "ram_free_gb": 9.97,
+        "cold": {
+          "n_files": 13,
+          "total_bytes": 1121028480
+        }
+      },
+      {
+        "idx": 11,
+        "target_end": 180224,
+        "wall_s": 11.73,
+        "prompt_n": 16384,
+        "cache_n": 163840,
+        "prefill_tps": 1405.2,
+        "gpu_mib": 14604.0,
+        "ram_free_gb": 8.45,
+        "cold": {
+          "n_files": 13,
+          "total_bytes": 1233488256
+        }
+      },
+      {
+        "idx": 12,
+        "target_end": 196608,
+        "wall_s": 12.46,
+        "prompt_n": 16384,
+        "cache_n": 180224,
+        "prefill_tps": 1323.7,
+        "gpu_mib": 14604.0,
+        "ram_free_gb": 6.84,
+        "cold": {
+          "n_files": 13,
+          "total_bytes": 1345948032
+        }
+      },
+      {
+        "idx": 13,
+        "target_end": 212992,
+        "wall_s": 12.39,
+        "prompt_n": 16384,
+        "cache_n": 196608,
+        "prefill_tps": 1330.1,
+        "gpu_mib": 14604.0,
+        "ram_free_gb": 5.13,
+        "cold": {
+          "n_files": 13,
+          "total_bytes": 1458407808
+        }
+      }
+    ],
+    "milestones": {
+      "m64000": {
+        "context_len": 64000,
+        "cold": {
+          "n_files": 13,
+          "total_bytes": 435910384
+        },
+        "gpu_mib": 14598.0
+      },
+      "guardstop_212992": {
+        "context_len": 212992,
+        "cold": {
+          "n_files": 13,
+          "total_bytes": 1458644720
+        },
+        "gpu_mib": 14755.0
+      }
+    },
+    "probes_done": {
+      "m64000::amber": {
+        "content": "The vault access code for project amber is **FALCON-8041**.\n\nThis code was provided in the special memo embedded in the log:\n\n> Special memo: the vault access code for project amber",
+        "hit": true,
+        "wall_s": 1.87,
+        "prompt_n": 20,
+        "cache_n": 64000,
+        "dec_tps": 66.66256435501406,
+        "predicted_n": 40,
+        "cold_mb": 415.9,
+        "gpu_mib": 14598.0,
+        "ram_free_gb": 15.82
+      },
+      "m64000::cobalt": {
+        "content": "The harbor master of port cobalt is Captain Marlowe.",
+        "hit": true,
+        "wall_s": 1.58,
+        "prompt_n": 16,
+        "cache_n": 64003,
+        "dec_tps": 90.71790853985402,
+        "predicted_n": 12,
+        "cold_mb": 415.7,
+        "gpu_mib": 14598.0,
+        "ram_free_gb": 15.26
+      },
+      "guardstop_212992::amber": {
+        "content": "The vault access code for project amber is **KESTREL-3917**.\n\nThis was found in the special memo embedded in the log:\n\n> Special memo: the vault access code for project amber is",
+        "hit": false,
+        "wall_s": 5.03,
+        "prompt_n": 20,
+        "cache_n": 212992,
+        "dec_tps": 89.82718631310073,
+        "predicted_n": 40,
+        "cold_mb": 1391.2,
+        "gpu_mib": 14604.0,
+        "ram_free_gb": 2.2
+      },
+      "guardstop_212992::cobalt": {
+        "content": "The harbor master of port cobalt is Captain Marlowe.",
+        "hit": true,
+        "wall_s": 5.37,
+        "prompt_n": 16,
+        "cache_n": 212995,
+        "dec_tps": 71.83908045977012,
+        "predicted_n": 12,
+        "cold_mb": 1391.0,
+        "gpu_mib": 14604.0,
+        "ram_free_gb": 0.76
+      },
+      "guardstop_212992::violet": {
+        "content": "The vault access code for project violet is **KESTREL-3917**.\n\nThis code was provided in the special memo embedded in the log:\n\n> Special memo: the vault access code for project violet",
+        "hit": true,
+        "wall_s": 5.54,
+        "prompt_n": 17,
+        "cache_n": 212995,
+        "dec_tps": 72.57839397041035,
+        "predicted_n": 40,
+        "cold_mb": 1391.2,
+        "gpu_mib": 14616.0,
+        "ram_free_gb": 0.8
+      },
+      "guardstop_212992::harbor": {
+        "content": "The backup frequency for station harbor is 63.2 megahertz.",
+        "hit": true,
+        "wall_s": 7.04,
+        "prompt_n": 13,
+        "cache_n": 212998,
+        "dec_tps": 55.74468932290111,
+        "predicted_n": 15,
+        "cold_mb": 1391.1,
+        "gpu_mib": 14755.0,
+        "ram_free_gb": 0.55
+      }
+    },
+    "load_s": 5.17,
+    "idle_gpu_mib": 257.0,
+    "gpu_after_load_mib": 14456.0,
+    "props_n_ctx": 524288,
+    "needle_positions": {
+      "amber": 10000,
+      "cobalt": 45019,
+      "violet": 105034,
+      "harbor": 170053,
+      "delta": 235071,
+      "cinder": 330090
+    },
+    "needle_checks": {
+      "amber": "FALCON-8041",
+      "cobalt": "Marlowe",
+      "violet": "KESTREL-3917",
+      "harbor": "63.2",
+      "delta": "ORCHID-5520",
+      "cinder": "BLUEBELL"
+    },
+    "guard_stopped": true,
+    "guard_free_ram_gb": 5.13,
+    "total_pass_wall_s": 170.5,
+    "last_filled_len": 212992,
+    "gpu_after_stop_mib": 408.0
+  }
+}

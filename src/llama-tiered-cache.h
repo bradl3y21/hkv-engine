@@ -96,6 +96,9 @@ private:
     // RAM mirror of cold records in exact on-disk record format (keeps cold_n_ records)
     std::vector<uint8_t> cold_ram_;
 
+    // Reserved cold RAM mirror growth step (bytes) to amortize large-vector reallocations
+    static constexpr size_t cold_reserve_step = 16u * 1024u * 1024u;
+
     uint32_t hot_start_ = 0;
     uint32_t hot_n_ = 0;
     uint32_t sink_n_ = 0;

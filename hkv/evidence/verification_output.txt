@@ -147,5 +147,15 @@ HorizonKV raw-evidence verification (recomputed from hkv/evidence/raw/*.json)
   [PASS] Stock GPU KV + DFlash at 1M hit WDDM collapse (short decode <10 tok/s, 26k prompt timed out)
   [PASS] All four 1M test servers released GPU memory cleanly after stop
 
+12. Deep-context guarded recall (deep_recall_safe_results.json)
+  L2_deep_nospec     m64000               ctx=64000 coldMB=416 gpu=12690.0 | amber=hit@44.0t/s, cobalt=hit@43.6t/s
+  L2_deep_nospec     m128000              ctx=128000 coldMB=835 gpu=12690.0 | amber=MISS@39.3t/s, cobalt=hit@40.6t/s, violet=hit@41.4t/s
+  L2_deep_nospec     m192000              ctx=192000 coldMB=1254 gpu=12690.0 | amber=MISS@40.7t/s, cobalt=hit@40.6t/s, violet=hit@41.1t/s, harbor=hit@40.6t/s
+  L2_deep_nospec     guardstop_192000     ctx=192000 coldMB=1254 gpu=12690.0 | amber=MISS@41.7t/s, cobalt=hit@41.0t/s, violet=MISS@40.5t/s, harbor=hit@39.3t/s
+  L2_256k_dflash     m64000               ctx=64000 coldMB=416 gpu=14598.0 | amber=hit@66.7t/s, cobalt=hit@90.7t/s
+  L2_256k_dflash     guardstop_212992     ctx=212992 coldMB=1391 gpu=14755.0 | amber=MISS@89.8t/s, cobalt=hit@71.8t/s, violet=hit@72.6t/s, harbor=hit@55.7t/s
+  [PASS] 192k non-spec probes recall cobalt/violet/harbor verbatim while VRAM stays flat (12690 MiB)
+  [PASS] Both passes cleaned up GPU memory after stop (<2 GB used)
+
 ==============================================================================
 RESULT: ALL CHECKS PASSED. Every published summary figure above matches the saved raw JSON values.

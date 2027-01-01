@@ -262,44 +262,82 @@ void llama_tiered_cache::append(const float * k, const float * v) {
     ++next_pos_;
 }
 
+namespace {
+
+// Raw-pointer variant of llama_tiered_quantize writing into caller-provided stack buffers.
+void quantize_raw_into(const float * x, uint32_t n_kv, uint32_t head_dim,
+                       int8_t * q, uint16_t * mins, uint16_t * scales) {
+    const uint32_t per_head = head_dim;
+    for (uint32_t h = 0; h < n_kv; ++h) {
+        const float * row = x + static_cast<size_t>(h) * per_head;
+        float lo = row[0], hi = row[0];
+        for (uint32_t d = 1; d < per_head; ++d) {
+            lo = std::min(lo, row[d]);
+            hi = std::max(hi, row[d]);
+        }
+        float scale = std::max(hi - lo, 1e-6f) / 255.0f;
+        mins[h] = float_to_fp16(lo);
+        scales[h] = float_to_fp16(scale);
+        for (uint32_t d = 0; d < per_head; ++d) {
+            int v = static_cast<int>(std::lround((row[d] - lo) / scale - 128.0f));
+            v = std::clamp(v, -128, 127);
+            q[static_cast<size_t>(h) * per_head + d] = static_cast<int8_t>(v);
+        }
+    }
+}
+
+} // namespace
+
 void llama_tiered_cache::spill_cold(const float * k_tok, const float * v_tok) {
     if (cold_path_.empty()) return;
 
-    std::vector<uint8_t> rec;
-    rec.reserve(record_size());
+    const uint32_t rsize = record_size();
+    // Fixed stack scratch (up to 2 rows of 8192 f32 elements each for int8/fp16 metadata+data)
+    uint8_t rec[65536];
+    if (rsize > sizeof(rec)) {
+        throw std::runtime_error("llama_tiered_cache: record_size exceeds stack scratch buffer");
+    }
 
     if (params_.cold_fp16) {
         const size_t half = static_cast<size_t>(params_.n_kv) * params_.head_dim;
-        std::vector<uint16_t> kh(half), vh(half);
-        for (size_t i = 0; i < half; ++i) kh[i] = float_to_fp16(k_tok[i]);
-        for (size_t i = 0; i < half; ++i) vh[i] = float_to_fp16(v_tok[i]);
-        append_pod_vec(rec, kh);
-        append_pod_vec(rec, vh);
+        uint16_t * dst = reinterpret_cast<uint16_t *>(rec);
+        for (size_t i = 0; i < half; ++i) dst[i] = float_to_fp16(k_tok[i]);
+        dst += half;
+        for (size_t i = 0; i < half; ++i) dst[i] = float_to_fp16(v_tok[i]);
     } else {
-        std::vector<int8_t> kq, vq;
-        std::vector<uint16_t> kmin, kscale, vmin, vscale;
-        llama_tiered_quantize(k_tok, params_.n_kv, params_.head_dim, kq, kmin, kscale);
-        llama_tiered_quantize(v_tok, params_.n_kv, params_.head_dim, vq, vmin, vscale);
-        append_pod_vec(rec, kq);
-        append_pod_vec(rec, kmin);
-        append_pod_vec(rec, kscale);
-        append_pod_vec(rec, vq);
-        append_pod_vec(rec, vmin);
-        append_pod_vec(rec, vscale);
+        const size_t half = static_cast<size_t>(params_.n_kv) * params_.head_dim;
+        uint8_t * p = rec;
+        auto * kq = reinterpret_cast<int8_t *>(p); p += half;
+        auto * km = reinterpret_cast<uint16_t *>(p); p += sizeof(uint16_t) * params_.n_kv;
+        auto * ks = reinterpret_cast<uint16_t *>(p); p += sizeof(uint16_t) * params_.n_kv;
+        auto * vq = reinterpret_cast<int8_t *>(p); p += half;
+        auto * vm = reinterpret_cast<uint16_t *>(p); p += sizeof(uint16_t) * params_.n_kv;
+        auto * vs = reinterpret_cast<uint16_t *>(p); p += sizeof(uint16_t) * params_.n_kv;
+        quantize_raw_into(k_tok, params_.n_kv, params_.head_dim, kq, km, ks);
+        quantize_raw_into(v_tok, params_.n_kv, params_.head_dim, vq, vm, vs);
     }
 
     if (cold_file_ == nullptr) {
         cold_file_ = std::fopen(cold_path_.c_str(), "ab");
     }
     if (cold_file_ == nullptr) return;
-    const size_t written = std::fwrite(rec.data(), 1, rec.size(), cold_file_);
-    if (written != rec.size()) {
+    const size_t written = std::fwrite(rec, 1, rsize, cold_file_);
+    if (written != rsize) {
         close_cold_file();
         return;
     }
-    std::fflush(cold_file_);
+    if ((cold_n_ & 1023u) == 1023u) {
+        std::fflush(cold_file_);
+    }
 
-    cold_ram_.insert(cold_ram_.end(), rec.begin(), rec.end());
+    if (cold_ram_.capacity() - cold_ram_.size() < rsize) {
+        const size_t cur_cap = cold_ram_.capacity();
+        const size_t new_cap = (cur_cap < cold_reserve_step) ? cold_reserve_step : (cur_cap + cold_reserve_step);
+        cold_ram_.reserve(new_cap);
+    }
+    const size_t old_sz = cold_ram_.size();
+    cold_ram_.resize(old_sz + rsize);
+    std::memcpy(cold_ram_.data() + old_sz, rec, rsize);
     ++cold_n_;
 }
 

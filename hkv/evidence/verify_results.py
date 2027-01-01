@@ -259,6 +259,26 @@ def main():
     check("All four 1M test servers released GPU memory cleanly after stop",
           all((e.get("gpu_used_after_stop_mib") or 99999) < 2000 for e in lm2.values()))
 
+    # 12. Deep-context guarded recall (up to ~192k-213k filled)
+    print("\n12. Deep-context guarded recall (deep_recall_safe_results.json)")
+    dr = load("deep_recall_safe_results.json")
+    for arm, a in dr.items():
+        for ml, m in a["milestones"].items():
+            ctx = m["context_len"]
+            parts = []
+            for key in ("amber", "cobalt", "violet", "harbor"):
+                r = a["probes_done"].get(f"{ml}::{key}")
+                if r is None:
+                    continue
+                parts.append(f"{key}={'hit' if r['hit'] else 'MISS'}@{r.get('dec_tps') and round(r['dec_tps'],1)}t/s")
+            print(f"  {arm:18s} {ml:20s} ctx={ctx} coldMB={round(m['cold']['total_bytes']/1048576)} gpu={m['gpu_mib']} | " + ", ".join(parts))
+    a1 = dr["L2_deep_nospec"]
+    p192 = a1["probes_done"]["m192000::cobalt"], a1["probes_done"]["m192000::violet"], a1["probes_done"]["m192000::harbor"]
+    check("192k non-spec probes recall cobalt/violet/harbor verbatim while VRAM stays flat (12690 MiB)",
+          all(r["hit"] for r in p192) and a1["milestones"]["m192000"]["gpu_mib"] == a1["milestones"]["m64000"]["gpu_mib"])
+    check("Both passes cleaned up GPU memory after stop (<2 GB used)",
+          all(a.get("gpu_after_stop_mib", 99999) < 2000 for a in dr.values()))
+
     print("\n" + "=" * 78)
     if failures:
         print(f"RESULT: {len(failures)} CHECK(S) FAILED:")

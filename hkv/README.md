@@ -163,6 +163,20 @@ Tested with all Portside DFlash-2 + mmproj flags and env vars at `-c 1048576 --f
 
 Report: [`results/RESULTS-1m-load-v2-dflash.md`](results/RESULTS-1m-load-v2-dflash.md). Raw data: [`evidence/raw/load1m_v2_results.json`](evidence/raw/load1m_v2_results.json) and `load1mv2-*.log` server logs. All four servers released cleanly (`nvidia-smi` down to 245 MiB used at end). L2+DFlash at 1M runs **above** our measured daily Portside median (~116 tok/s) while staying off the WDDM cliff — but *deep* recall of facts buried near 1M tokens with sparse L2 still remains subject to selector misses.
 
+### 3.5 Deep-context L2 recall (filled to ~192k non-spec / ~213k with DFlash, RAM-guarded)
+
+Filled L2 `int8` context progressively with prompt cache reuse and greedy probes of 6 planted needles (hard guard stopping prefill if free system RAM dropped below 6 GB). Non-spec and DFlash arms both stopped safely via the guard when probe-time RAM spikes dropped free RAM below 6 GB; all RAM recovered to ~23 GB free after server exit.
+
+| Context depth | Pass / decode mode | Exact hits on probed needles | Decode t/s | GPU VRAM used |
+|---|---|---|---|---|
+| 64,000 | L2 non-spec | **2/2** (`amber`, `cobalt`) | 43.6–44.0 | 12,690 MiB |
+| 128,000 | L2 non-spec | **2/3** (`cobalt`, `violet` hit; `amber` swapped to `KESTREL-3917`) | 39.3–41.4 | 12,690 MiB |
+| 192,000 | L2 non-spec | **3/4** milestone (`cobalt`, `violet`, `harbor` hit; repeat probes 2/4) | ~39.3–41.7 | **12,690 MiB (flat)** |
+| 64,000 | L2 + DFlash-2 greedy | **2/2** | **66.7–90.7** | ~14.6 GB |
+| 212,992 | L2 + DFlash-2 greedy | **3/4** (`cobalt`, `violet`, `harbor` hit) | **55.7–89.8** | ~14.75 GB |
+
+Misses were systematic cross-code substitution on two template-identical vault-code memos (`amber` answering `violet`'s real code `KESTREL-3917`), not random gibberish — plus one borderline confabulated `VIOLET-4821` on repeat probes. **Memory finding:** GPU VRAM stayed O(1) flat, but host RAM grew ~40 KB RSS per filled context token plus multi-GB probe-time commit spikes, so on 32 GB system RAM filling all the way to 1M tokens needs the host-retention fix (or reading selected cold blocks from `.kv` via OS file cache instead of a private-heap mirror). Full details: [`results/RESULTS-deep-recall-guarded.md`](results/RESULTS-deep-recall-guarded.md).
+
 ---
 
 ## 4. Full reports (`results/`)
@@ -179,6 +193,7 @@ Report: [`results/RESULTS-1m-load-v2-dflash.md`](results/RESULTS-1m-load-v2-dfla
 - [`results/RESEARCH-context-systems.md`](results/RESEARCH-context-systems.md) — Related-paper analysis
 - [`results/RESULTS-1m-load-and-looptest.md`](results/RESULTS-1m-load-and-looptest.md) — 1M load test and mini agent-loop rounds 1 & 2
 - [`results/RESULTS-1m-load-v2-dflash.md`](results/RESULTS-1m-load-v2-dflash.md) — 1M load WITH full DFlash-2 + mmproj stack, 25,950-token needle test, and live WDDM spill cliff
+- [`results/RESULTS-deep-recall-guarded.md`](results/RESULTS-deep-recall-guarded.md) — Deep-context L2 recall (192k–213k filled) and host RAM growth finding
 
 ---
 
