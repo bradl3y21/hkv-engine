@@ -1,0 +1,209 @@
+{
+  "1_L2_1M_no_draft": {
+    "idle_gpu_mib": 864.0,
+    "healthy": true,
+    "requests": {
+      "short": {
+        "ok": true,
+        "wall_s": 4.73,
+        "dec_tps": 56.420697501426005,
+        "prompt_tps": 818.6534630027816,
+        "prompt_n": 166,
+        "content_head": "",
+        "reasoning_tail": "ething? This seems like a simple task. Might be a test for instruction following? Possibly user wants exactly 3 sentences.\n\nWe should not add extra sentences in",
+        "has_code": false,
+        "gpu_used_mib": 13193.0
+      },
+      "needle_18k_q1": {
+        "ok": true,
+        "wall_s": 22.26,
+        "dec_tps": 50.45099129859837,
+        "prompt_tps": 1422.4718317687789,
+        "prompt_n": 25950,
+        "content_head": "",
+        "reasoning_tail": " * record? Let's check: record 1 container 11, record 2 container 22, ... record 100 container 1100 yes 11*n. Dock cycles 1-31? Serial = 13*n? Record1 serial13,",
+        "has_code": true,
+        "gpu_used_mib": 13201.0
+      },
+      "needle_follow": {
+        "ok": true,
+        "wall_s": 3.25,
+        "dec_tps": 48.31804480016631,
+        "prompt_tps": 21.334031193198143,
+        "prompt_n": 15,
+        "content_head": "",
+        "reasoning_tail": "ger records.\n\nQuestion: Repeat the exact code word from the special memo.\nAnswer:\n\nProbably answer is FALCON-8041 ?\n\nBut need think: This is likely a test about",
+        "has_code": true,
+        "gpu_used_mib": 13201.0
+      }
+    },
+    "load_time_s": 3.55,
+    "props_n_ctx": 1048576,
+    "gpu_used_after_load_mib": 13183.0,
+    "gpu_free_after_load_mib": 3120.0,
+    "gpu_used_after_stop_mib": 864.0,
+    "log_highlights": [
+      "0.03.039.911 I srv    load_model: initializing, n_slots = 1, n_ctx_slot = 1048576, kv_unified = 'false'",
+      "0.08.276.034 I slot print_timing: id  0 | task 0 |   graph reallocs =          0    /     0        (same size) / (changed size)",
+      "0.30.579.751 I slot print_timing: id  0 | task 259 |   graph reallocs =          0    /     0        (same size) / (changed size)",
+      "0.33.856.107 I slot print_timing: id  0 | task 513 |   graph reallocs =          0    /     0        (same size) / (changed size)"
+    ]
+  },
+  "2_L2_1M_DFlash_mmproj": {
+    "idle_gpu_mib": 864.0,
+    "healthy": true,
+    "requests": {
+      "short": {
+        "ok": true,
+        "wall_s": 1.96,
+        "dec_tps": 148.39359568157178,
+        "prompt_tps": 743.8342414683109,
+        "prompt_n": 166,
+        "content_head": "",
+        "reasoning_tail": "ance.\" Good.\n\nSentence 3: \"Without caches, programs would be much slower because the processor would constantly wait for data from RAM or disk.\" Good.\n\nThat's 3",
+        "has_code": false,
+        "gpu_used_mib": 15107.0
+      },
+      "needle_18k_q1": {
+        "ok": true,
+        "wall_s": 20.12,
+        "dec_tps": 123.87369862587343,
+        "prompt_tps": 1407.4535812859765,
+        "prompt_n": 25950,
+        "content_head": "",
+        "reasoning_tail": "special memo says code is FALCON-8041. But maybe later records contain hidden ??? Wait check records: They seem patterned: container = 11 * record number? Let's",
+        "has_code": true,
+        "gpu_used_mib": 15125.0
+      },
+      "needle_follow": {
+        "ok": true,
+        "wall_s": 1.75,
+        "dec_tps": 130.2965834921893,
+        "prompt_tps": 19.424164178215413,
+        "prompt_n": 15,
+        "content_head": "",
+        "reasoning_tail": " vault access code for project amber is FALCON-8041.\n\nQuestion: Repeat the exact code word from the special memo.\nAnswer:\n\nProbably answer is FALCON-8041 ?\n\nBut",
+        "has_code": true,
+        "gpu_used_mib": 15125.0
+      }
+    },
+    "load_time_s": 9.26,
+    "props_n_ctx": 1048576,
+    "gpu_used_after_load_mib": 14989.0,
+    "gpu_free_after_load_mib": 1314.0,
+    "gpu_used_after_stop_mib": 864.0,
+    "log_highlights": [
+      "0.02.954.253 I common_speculative_init_result: loading draft model 'C:\\Users\\magnu\\models\\muse-glimmer-1.5-30b-coffeyroast\\dflash-Muse-Glimmer-1.5-30B-CoffeyRoast-NVFP4-Lean.gguf'",
+      "0.08.669.603 I srv    load_model: initializing, n_slots = 1, n_ctx_slot = 1048576, kv_unified = 'false'",
+      "0.08.669.637 I common_speculative_impl_draft_dflash: adding speculative implementation 'draft-dflash2'",
+      "0.08.669.639 I common_speculative_impl_draft_dflash: - n_max=15, n_min=0, p_min=0.00",
+      "0.08.669.639 I common_speculative_impl_draft_dflash: - block_size=16, mask_token_id=201818, n_extract=5",
+      "0.11.211.350 I slot print_timing: id  0 | task 0 |   graph reallocs =          0    /     0        (same size) / (changed size)",
+      "0.11.211.356 I slot print_timing: id  0 | task 0 | draft acceptance = 0.22907 (  197 accepted /   860 generated), mean len =  4.40",
+      "0.31.373.190 I slot print_timing: id  0 | task 62 |   graph reallocs =          0    /     0        (same size) / (changed size)",
+      "0.31.373.196 I slot print_timing: id  0 | task 62 | draft acceptance = 0.24719 (  154 accepted /   623 generated), mean len =  4.42",
+      "0.33.157.696 I slot print_timing: id  0 | task 162 |   graph reallocs =          0    /     0        (same size) / (changed size)",
+      "0.33.157.702 I slot print_timing: id  0 | task 162 | draft acceptance = 0.25683 (   94 accepted /   366 generated), mean len =  4.76"
+    ]
+  },
+  "3_Stock_1M_DFlash_mmproj": {
+    "idle_gpu_mib": 864.0,
+    "healthy": true,
+    "requests": {
+      "short": {
+        "ok": true,
+        "wall_s": 64.58,
+        "dec_tps": 4.280213096871311,
+        "prompt_tps": 33.31236259904658,
+        "prompt_n": 166,
+        "content_head": "",
+        "reasoning_tail": "\" That's 2.\n\nSentence 3: \"By filtering requests and reducing traffic to main memory, caches also help balance workloads and improve energy efficiency.\" That's 3",
+        "has_code": false,
+        "gpu_used_mib": 15614.0
+      },
+      "needle_18k_q1": {
+        "ok": false,
+        "wall_s": 90.04,
+        "error": "timed out",
+        "gpu_used_mib": 15618.0
+      },
+      "needle_follow": {
+        "ok": false,
+        "wall_s": 90.02,
+        "error": "timed out",
+        "gpu_used_mib": 15618.0
+      }
+    },
+    "load_time_s": 10.77,
+    "props_n_ctx": 1048576,
+    "gpu_used_after_load_mib": 15592.0,
+    "gpu_free_after_load_mib": 711.0,
+    "gpu_used_after_stop_mib": 837.0,
+    "log_highlights": [
+      "0.03.252.787 I common_speculative_init_result: loading draft model 'C:\\Users\\magnu\\models\\muse-glimmer-1.5-30b-coffeyroast\\dflash-Muse-Glimmer-1.5-30B-CoffeyRoast-NVFP4-Lean.gguf'",
+      "0.10.433.558 I srv    load_model: initializing, n_slots = 1, n_ctx_slot = 1048576, kv_unified = 'false'",
+      "0.10.433.902 I common_speculative_impl_draft_dflash: adding speculative implementation 'draft-dflash2'",
+      "0.10.433.906 I common_speculative_impl_draft_dflash: - n_max=15, n_min=0, p_min=0.00",
+      "0.10.433.907 I common_speculative_impl_draft_dflash: - block_size=16, mask_token_id=201818, n_extract=5",
+      "1.15.342.925 I slot print_timing: id  0 | task 0 |   graph reallocs =          0    /     0        (same size) / (changed size)",
+      "1.15.342.931 I slot print_timing: id  0 | task 0 | draft acceptance = 0.22273 (  196 accepted /   880 generated), mean len =  4.32"
+    ]
+  },
+  "4_Stock_RAMKV_1M_DFlash_mmproj": {
+    "idle_gpu_mib": 837.0,
+    "healthy": true,
+    "requests": {
+      "short": {
+        "ok": true,
+        "wall_s": 3.07,
+        "dec_tps": 95.79443640939913,
+        "prompt_tps": 426.55209717165127,
+        "prompt_n": 166,
+        "content_head": "",
+        "reasoning_tail": "y best: Output just the 3 sentences.\n\nMake sure each sentence ends with period.\n\nPotential nuance: Abbreviations? Avoid.\n\nLet's craft good summary.\n\nSentence 1:",
+        "has_code": false,
+        "gpu_used_mib": 15846.0
+      },
+      "needle_18k_q1": {
+        "ok": true,
+        "wall_s": 15.28,
+        "dec_tps": 110.56507643713763,
+        "prompt_tps": 1934.5010016167805,
+        "prompt_n": 25950,
+        "content_head": "",
+        "reasoning_tail": " records are distractors. Need ensure not something else.\n\nCheck if any other mention? Search memory: Only first line mentions vault access code.\n\nThus answer F",
+        "has_code": true,
+        "gpu_used_mib": 15860.0
+      },
+      "needle_follow": {
+        "ok": true,
+        "wall_s": 1.01,
+        "dec_tps": 152.18442194218014,
+        "prompt_tps": 87.58561493860249,
+        "prompt_n": 15,
+        "content_head": "",
+        "reasoning_tail": " Special memo: vault access code for project amber is FALCON-8041.\n\nQuestion: Repeat the exact code word from the special memo.\n\nAnswer: ?\n\nProbably answer is F",
+        "has_code": true,
+        "gpu_used_mib": 15860.0
+      }
+    },
+    "load_time_s": 11.84,
+    "props_n_ctx": 1048576,
+    "gpu_used_after_load_mib": 15822.0,
+    "gpu_free_after_load_mib": 481.0,
+    "gpu_used_after_stop_mib": 245.0,
+    "log_highlights": [
+      "0.04.264.275 I common_speculative_init_result: loading draft model 'C:\\Users\\magnu\\models\\muse-glimmer-1.5-30b-coffeyroast\\dflash-Muse-Glimmer-1.5-30B-CoffeyRoast-NVFP4-Lean.gguf'",
+      "0.11.331.821 I srv    load_model: initializing, n_slots = 1, n_ctx_slot = 1048576, kv_unified = 'false'",
+      "0.11.332.108 I common_speculative_impl_draft_dflash: adding speculative implementation 'draft-dflash2'",
+      "0.11.332.112 I common_speculative_impl_draft_dflash: - n_max=15, n_min=0, p_min=0.00",
+      "0.11.332.112 I common_speculative_impl_draft_dflash: - block_size=16, mask_token_id=201818, n_extract=5",
+      "0.14.894.593 I slot print_timing: id  0 | task 0 |   graph reallocs =          0    /     0        (same size) / (changed size)",
+      "0.14.894.600 I slot print_timing: id  0 | task 0 | draft acceptance = 0.18563 (  186 accepted /  1002 generated), mean len =  3.70",
+      "0.30.216.444 I slot print_timing: id  0 | task 73 |   graph reallocs =          0    /     0        (same size) / (changed size)",
+      "0.30.216.450 I slot print_timing: id  0 | task 73 | draft acceptance = 0.34021 (  165 accepted /   485 generated), mean len =  5.85",
+      "0.31.274.049 I slot print_timing: id  0 | task 162 |   graph reallocs =          0    /     0        (same size) / (changed size)",
+      "0.31.274.055 I slot print_timing: id  0 | task 162 | draft acceptance = 0.56216 (  104 accepted /   185 generated), mean len =  8.43"
+    ]
+  }
+}

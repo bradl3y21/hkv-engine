@@ -239,6 +239,26 @@ def main():
                   f"deliver_wall_s={a.get('deliver_wall_s', a.get('main_wall_s'))}, prompt_n={a.get('total_prompt_n', a.get('main_prompt_n'))}, "
                   f"partial_rev_chat_only={a['partial_review']['chat_only_pass']}, full_rev_chat_only={a['full_review']['chat_only_pass']}")
 
+    # 11. 1M context load WITH DFlash-2 + mmproj and 25,950-token needle prompt
+    print("\n11. True 1M load + full DFlash stack (load1m_v2_results.json)")
+    lm2 = load("load1m_v2_results.json")
+    for k, e in lm2.items():
+        short = e["requests"].get("short") or {}
+        q1 = e["requests"].get("needle_18k_q1") or {}
+        fol = e["requests"].get("needle_follow") or {}
+        print(f"  {k:32s}: n_ctx={e.get('props_n_ctx')}, load_s={e.get('load_time_s')}, "
+              f"gpu_load_mib={e.get('gpu_used_after_load_mib')}, short_dec={short.get('dec_tps') and round(short['dec_tps'],2)}, "
+              f"q1(prompt_n={q1.get('prompt_n')}) dec={q1.get('dec_tps') and round(q1['dec_tps'],2)}, q1_ok={q1.get('ok')}, "
+              f"has_code={q1.get('has_code')}, fol_dec={fol.get('dec_tps') and round(fol['dec_tps'],2)}, gpu_after_stop={e.get('gpu_used_after_stop_mib')}")
+    l2df1m = lm2["2_L2_1M_DFlash_mmproj"]
+    stk1m = lm2["3_Stock_1M_DFlash_mmproj"]
+    check("L2+DFlash at true 1M loaded (n_ctx=1048576), long-prompt decode >100 tok/s, needle code recalled",
+          l2df1m["props_n_ctx"] == 1048576 and l2df1m["requests"]["needle_18k_q1"].get("dec_tps", 0) > 100 and l2df1m["requests"]["needle_18k_q1"].get("has_code"))
+    check("Stock GPU KV + DFlash at 1M hit WDDM collapse (short decode <10 tok/s, 26k prompt timed out)",
+          stk1m["requests"]["short"].get("dec_tps", 99) < 10 and not stk1m["requests"]["needle_18k_q1"].get("ok"))
+    check("All four 1M test servers released GPU memory cleanly after stop",
+          all((e.get("gpu_used_after_stop_mib") or 99999) < 2000 for e in lm2.values()))
+
     print("\n" + "=" * 78)
     if failures:
         print(f"RESULT: {len(failures)} CHECK(S) FAILED:")

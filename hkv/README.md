@@ -150,6 +150,19 @@ All three loaded healthy in ~4.5 s with `--fit off -ngl 99` (DFlash drafter not 
 
 Loading 1M and answering short prompts is proven here. **Filling 1M tokens and recalling exact facts with sparse L2 is not solved** — L2 selection misses exact needles even at 24k, and 1M has ~65,536 cold blocks competing for `N/16 = 128` L2 blocks. Full cold `int8` attention (`l2_tokens=0`) needs full `O(n_ctx)` GPU staging (or `--no-kv-offload` / CPU attention), so L2 is currently the mode that keeps 1M allocation comfortably inside 16 GB VRAM.
 
+### 3.4 True 1M load WITH full DFlash-2 + mmproj stack and 25,950-token needle test (`load1m_v2`)
+
+Tested with all Portside DFlash-2 + mmproj flags and env vars at `-c 1048576 --fit off -ngl 99` (all verified `props_n_ctx = 1,048,576`). Prompts per config: short (166 tokens), fresh needle prompt (`prompt_n = 25,950` tokens, code `FALCON-8041` buried at line 1), cached follow-up. Code recall was verified in Glimmer's `reasoning_content` text (it used its 200/256-token generation budgets in the thinking channel, leaving final `content` empty).
+
+| Config at true 1M | GPU used on load / peak (free left) | Short decode (wall) | 25,950-tok needle prefill / decode | Follow-up decode (wall) | `FALCON-8041` in generated text |
+|---|---|---|---|---|---|
+| **L2 tiered (no drafter)** | 13,183 / 13,201 MiB (**~3.0 GiB free**) | 56.42 tok/s (4.73s) | 1,422 / **50.45 tok/s** | 48.32 tok/s (3.25s) | Yes |
+| **L2 tiered + DFlash-2 + mmproj** | 14,989 / 15,125 MiB (**~1.15 GiB free**) | **148.39 tok/s** (1.96s) | 1,407 / **123.87 tok/s** | **130.30 tok/s** (1.75s) | Yes |
+| Stock `q4_0` KV on GPU + DFlash + mmproj | 15,592 / 15,614 MiB (**~364 MiB free — WDDM spill**) | **4.28 tok/s (64.58s wall)** | **Timed out (>90s)** | **Timed out (>90s)** | Failed to complete |
+| Stock `--no-kv-offload` (RAM KV) + DFlash + mmproj | 15,822 / 15,860 MiB (**~440 MiB free — tight**) | 95.79 tok/s (3.07s) | 1,935 / 110.57 tok/s | 152.18 tok/s (1.01s) | Yes (within reasoning) |
+
+Report: [`results/RESULTS-1m-load-v2-dflash.md`](results/RESULTS-1m-load-v2-dflash.md). Raw data: [`evidence/raw/load1m_v2_results.json`](evidence/raw/load1m_v2_results.json) and `load1mv2-*.log` server logs. All four servers released cleanly (`nvidia-smi` down to 245 MiB used at end). L2+DFlash at 1M runs **above** our measured daily Portside median (~116 tok/s) while staying off the WDDM cliff — but *deep* recall of facts buried near 1M tokens with sparse L2 still remains subject to selector misses.
+
 ---
 
 ## 4. Full reports (`results/`)
@@ -165,6 +178,7 @@ Loading 1M and answering short prompts is proven here. **Filling 1M tokens and r
 - [`results/RESULTS-compaction-vs-tiered.md`](results/RESULTS-compaction-vs-tiered.md) — Two rounds of compaction vs tiered recall
 - [`results/RESEARCH-context-systems.md`](results/RESEARCH-context-systems.md) — Related-paper analysis
 - [`results/RESULTS-1m-load-and-looptest.md`](results/RESULTS-1m-load-and-looptest.md) — 1M load test and mini agent-loop rounds 1 & 2
+- [`results/RESULTS-1m-load-v2-dflash.md`](results/RESULTS-1m-load-v2-dflash.md) — 1M load WITH full DFlash-2 + mmproj stack, 25,950-token needle test, and live WDDM spill cliff
 
 ---
 

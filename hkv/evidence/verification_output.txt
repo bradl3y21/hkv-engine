@@ -138,5 +138,14 @@ HorizonKV raw-evidence verification (recomputed from hkv/evidence/raw/*.json)
     tiered_full  : main_gate=True, main_chat_only=True, deliver_wall_s=44.33, prompt_n=58572, partial_rev_chat_only=True, full_rev_chat_only=True
     tiered_l2    : main_gate=True, main_chat_only=True, deliver_wall_s=152.49, prompt_n=58764, partial_rev_chat_only=True, full_rev_chat_only=True
 
+11. True 1M load + full DFlash stack (load1m_v2_results.json)
+  1_L2_1M_no_draft                : n_ctx=1048576, load_s=3.55, gpu_load_mib=13183.0, short_dec=56.42, q1(prompt_n=25950) dec=50.45, q1_ok=True, has_code=True, fol_dec=48.32, gpu_after_stop=864.0
+  2_L2_1M_DFlash_mmproj           : n_ctx=1048576, load_s=9.26, gpu_load_mib=14989.0, short_dec=148.39, q1(prompt_n=25950) dec=123.87, q1_ok=True, has_code=True, fol_dec=130.3, gpu_after_stop=864.0
+  3_Stock_1M_DFlash_mmproj        : n_ctx=1048576, load_s=10.77, gpu_load_mib=15592.0, short_dec=4.28, q1(prompt_n=None) dec=None, q1_ok=False, has_code=None, fol_dec=None, gpu_after_stop=837.0
+  4_Stock_RAMKV_1M_DFlash_mmproj  : n_ctx=1048576, load_s=11.84, gpu_load_mib=15822.0, short_dec=95.79, q1(prompt_n=25950) dec=110.57, q1_ok=True, has_code=True, fol_dec=152.18, gpu_after_stop=245.0
+  [PASS] L2+DFlash at true 1M loaded (n_ctx=1048576), long-prompt decode >100 tok/s, needle code recalled
+  [PASS] Stock GPU KV + DFlash at 1M hit WDDM collapse (short decode <10 tok/s, 26k prompt timed out)
+  [PASS] All four 1M test servers released GPU memory cleanly after stop
+
 ==============================================================================
 RESULT: ALL CHECKS PASSED. Every published summary figure above matches the saved raw JSON values.
