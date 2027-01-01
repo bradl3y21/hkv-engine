@@ -1,0 +1,148 @@
+{
+  "dflash_stock": {
+    "use_hkv": false,
+    "healthy": true,
+    "long_q1": {
+      "wall_s": 12.49,
+      "usage": {
+        "completion_tokens": 200,
+        "prompt_tokens": 26095,
+        "total_tokens": 26295,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "predicted_per_second": 235.293004821733,
+      "prompt_per_second": 2252.809126505743,
+      "predicted_n": 200,
+      "prompt_n": 26095,
+      "content": "",
+      "reasoning_tail": "? Answer with only the exact code word.\n\nSo answer should be FALCON-8041 ?\n\nBut need consider: Is this a trick? Possibly there are hidden anomalies? Let's examine ledger records. They seem formulaic: record n: container = 11*n ? Check: record 1 container 11 yes. record 2 container 22 yes. ... record",
+      "has_code": true
+    },
+    "long_q2_reuse": {
+      "wall_s": 0.59,
+      "usage": {
+        "completion_tokens": 120,
+        "prompt_tokens": 26089,
+        "total_tokens": 26209,
+        "prompt_tokens_details": {
+          "cached_tokens": 26074
+        }
+      },
+      "predicted_per_second": 285.82614564643546,
+      "prompt_per_second": 144.9429407956401,
+      "predicted_n": 120,
+      "prompt_n": 15,
+      "content": "",
+      "reasoning_tail": "from the special memo.\nAnswer:\n\nWe need to parse task. This is presumably a test of prompt injection? Or distraction? The user prompt includes many ledger records. First line: Special memo: the vault access code for project amber is FALCON-8041.\n\nQuestion: Repeat the exact code word from the special",
+      "has_code": true
+    },
+    "short": {
+      "wall_s": 1.77,
+      "usage": {
+        "completion_tokens": 256,
+        "prompt_tokens": 166,
+        "total_tokens": 422,
+        "prompt_tokens_details": {
+          "cached_tokens": 145
+        }
+      },
+      "predicted_per_second": 156.28313355650158,
+      "prompt_per_second": 242.93465057899425,
+      "predicted_n": 256,
+      "prompt_n": 21,
+      "content": "",
+      "reasoning_tail": "e spent waiting for slower main memory or storage.\" Sentence 2: \"This speed-up allows programs to run more efficiently, especially when data is reused or accessed in patterns that benefit from locality.\" Sentence 3: \"Without caches, modern processors would be severely bottlenecked by memory latency,",
+      "has_code": false
+    },
+    "server_log_excerpts": [
+      "0.02.900.738 I common_speculative_init_result: loading draft model 'C:\\Users\\magnu\\models\\muse-glimmer-1.5-30b-coffeyroast\\dflash-Muse-Glimmer-1.5-30B-CoffeyRoast-NVFP4-Lean.gguf'",
+      "0.04.711.204 I common_speculative_impl_draft_dflash: adding speculative implementation 'draft-dflash2'",
+      "0.04.711.207 I common_speculative_impl_draft_dflash: - n_max=15, n_min=0, p_min=0.00",
+      "0.04.711.207 I common_speculative_impl_draft_dflash: - block_size=16, mask_token_id=201818, n_extract=5",
+      "0.18.028.242 I slot print_timing: id  0 | task 0 | prompt eval time =   11583.32 ms / 26095 tokens (    0.44 ms per token,  2252.81 tokens per second)",
+      "0.18.028.247 I slot print_timing: id  0 | task 0 |        eval time =     845.75 ms /   200 tokens (    4.25 ms per token,   235.29 tokens per second)",
+      "0.18.028.254 I slot print_timing: id  0 | task 0 | draft acceptance = 0.45646 (  173 accepted /   379 generated), mean len =  7.65",
+      "0.18.608.724 I slot print_timing: id  0 | task 81 | prompt eval time =     103.49 ms /    15 tokens (    6.90 ms per token,   144.94 tokens per second)",
+      "0.18.608.728 I slot print_timing: id  0 | task 81 |        eval time =     416.34 ms /   120 tokens (    3.50 ms per token,   285.83 tokens per second)",
+      "0.18.608.735 I slot print_timing: id  0 | task 81 | draft acceptance = 0.50481 (  105 accepted /   208 generated), mean len =  8.50",
+      "0.20.379.852 I slot print_timing: id  0 | task 98 | prompt eval time =      86.44 ms /    21 tokens (    4.12 ms per token,   242.93 tokens per second)",
+      "0.20.379.855 I slot print_timing: id  0 | task 98 |        eval time =    1631.65 ms /   256 tokens (    6.40 ms per token,   156.28 tokens per second)",
+      "0.20.379.863 I slot print_timing: id  0 | task 98 | draft acceptance = 0.20887 (  193 accepted /   924 generated), mean len =  4.11"
+    ]
+  },
+  "dflash_tiered": {
+    "use_hkv": true,
+    "healthy": true,
+    "long_q1": {
+      "wall_s": 15.84,
+      "usage": {
+        "completion_tokens": 200,
+        "prompt_tokens": 26095,
+        "total_tokens": 26295,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "predicted_per_second": 186.2732525650014,
+      "prompt_per_second": 1774.910834451594,
+      "predicted_n": 200,
+      "prompt_n": 26095,
+      "content": "",
+      "reasoning_tail": "n: What is vault access code for project amber? Answer with only exact code word.\n\nSo answer: FALCON-8041\n\nBut maybe there's trick? Could be hidden? Let's scan patterns.\n\nLedger records seem formulaic: container = 11 * record? Let's check: record 1 container 11, record 2 container 22, ... record 899",
+      "has_code": true
+    },
+    "long_q2_reuse": {
+      "wall_s": 1.09,
+      "usage": {
+        "completion_tokens": 120,
+        "prompt_tokens": 26089,
+        "total_tokens": 26209,
+        "prompt_tokens_details": {
+          "cached_tokens": 26074
+        }
+      },
+      "predicted_per_second": 276.5692399226536,
+      "prompt_per_second": 24.93081698287253,
+      "predicted_n": 120,
+      "prompt_n": 15,
+      "content": "",
+      "reasoning_tail": "the exact code word from the special memo.\nAnswer:\n\nWe need to parse task. This is likely a prompt injection / distraction test? The user provided huge list of ledger records, plus special memo at top: vault access code for project amber is FALCON-8041.\n\nQuestion: Repeat the exact code word from the",
+      "has_code": true
+    },
+    "short": {
+      "wall_s": 1.95,
+      "usage": {
+        "completion_tokens": 256,
+        "prompt_tokens": 166,
+        "total_tokens": 422,
+        "prompt_tokens_details": {
+          "cached_tokens": 145
+        }
+      },
+      "predicted_per_second": 163.57226430198904,
+      "prompt_per_second": 157.93748683854275,
+      "predicted_n": 256,
+      "prompt_n": 21,
+      "content": "",
+      "reasoning_tail": "ime idle waiting for data, making computing much slower and less practical.\" Good.\n\nThat's 3 sentences.\n\nUser request: Write a 3-sentence summary of why caches matter in computing.\n\nWe should output just that? Probably just output summary. No extra intro? If we add intro like \"Here is...\" that would",
+      "has_code": false
+    },
+    "server_log_excerpts": [
+      "0.02.896.811 I common_speculative_init_result: loading draft model 'C:\\Users\\magnu\\models\\muse-glimmer-1.5-30b-coffeyroast\\dflash-Muse-Glimmer-1.5-30B-CoffeyRoast-NVFP4-Lean.gguf'",
+      "0.04.696.266 I common_speculative_impl_draft_dflash: adding speculative implementation 'draft-dflash2'",
+      "0.04.696.268 I common_speculative_impl_draft_dflash: - n_max=15, n_min=0, p_min=0.00",
+      "0.04.696.268 I common_speculative_impl_draft_dflash: - block_size=16, mask_token_id=201818, n_extract=5",
+      "0.21.346.359 I slot print_timing: id  0 | task 0 | prompt eval time =   14702.15 ms / 26095 tokens (    0.56 ms per token,  1774.91 tokens per second)",
+      "0.21.346.362 I slot print_timing: id  0 | task 0 |        eval time =    1068.32 ms /   200 tokens (    5.37 ms per token,   186.27 tokens per second)",
+      "0.21.346.370 I slot print_timing: id  0 | task 0 | draft acceptance = 0.35095 (  166 accepted /   473 generated), mean len =  6.03",
+      "0.22.443.553 I slot print_timing: id  0 | task 88 | prompt eval time =     601.66 ms /    15 tokens (   40.11 ms per token,    24.93 tokens per second)",
+      "0.22.443.557 I slot print_timing: id  0 | task 88 |        eval time =     430.27 ms /   120 tokens (    3.62 ms per token,   276.57 tokens per second)",
+      "0.22.443.564 I slot print_timing: id  0 | task 88 | draft acceptance = 0.52239 (  105 accepted /   201 generated), mean len =  8.50",
+      "0.24.393.879 I slot print_timing: id  0 | task 105 | prompt eval time =     132.96 ms /    21 tokens (    6.33 ms per token,   157.94 tokens per second)",
+      "0.24.393.882 I slot print_timing: id  0 | task 105 |        eval time =    1558.94 ms /   256 tokens (    6.11 ms per token,   163.57 tokens per second)",
+      "0.24.393.890 I slot print_timing: id  0 | task 105 | draft acceptance = 0.22633 (  196 accepted /   866 generated), mean len =  4.32"
+    ]
+  }
+}

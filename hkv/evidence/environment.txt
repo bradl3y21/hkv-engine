@@ -1,0 +1,25 @@
+Build/test host environment and artifact hashes
+================================================
+
+GPU (name, total MiB, driver): NVIDIA GeForce RTX 5080, 16303 MiB, 621.47
+CUDA toolkit used for build: 13.5 (nvcc), target arch sm_120a (CMAKE_CUDA_ARCHITECTURES=120a-real)
+OS: Windows 11 x64, PowerShell harness, Python 3
+Repo commit HEAD of code+benchmark harness when evidence was collected: 539e866744dc1e1b519ad3edf47dc9fe0ed46f4d
+
+Relevant commits (chronological top = newest):
+539e866744dc1e1b519ad3edf47dc9fe0ed46f4d 2027-01-01 09:55:04 +0000 Add HorizonKV benchmark suite, measured result reports, and docs
+81d228fb4f466575a19db0fd9007bec53571a359 2027-01-01 09:55:04 +0000 Add HorizonKV tiered memory integration and tiered cache primitive
+6724b276379eb3ede76daad1bae52ae5db1678b8 2026-12-19 20:02:48 +0000 use latest upstream server-slot-sched.h
+2eaa9686e2bedaef1e71fb23d3797097b2ea9218 2026-12-19 19:58:41 +0000 upstream llama.cpp master 517de4b + moe-tier fork changes (ported 2026-12-19)
+
+Unit-tested binary hashes:
+  test-tiered-cache.exe SHA-256 = a720206cdd9c40a4f03ce32aa7c30b9053e0838d9e322ef517153201de064aa5
+  llama-server.exe SHA-256      = f69a146ca3880dd940a3bf4b4e2f54fb838a3b83d5bd34e546e8aa6f9545a545
+
+Model GGUF hashes (files never modified; read-only):
+  Muse-Glimmer-1.5-30B-CoffeyRoast-Blackwell-NVFP4-Espresso.gguf
+    size_bytes = 13869830208
+    sha256     = 535aa8fef7976471f0df733fa3faeb5933318daf646bc75f33d72e417799cfd6
+  dflash-Muse-Glimmer-1.5-30B-CoffeyRoast-NVFP4-Lean.gguf
+    size_bytes = 1626199360
+    sha256     = 6e919e184030ee1ab021c9abbba3ab34d76a26f0ae8470048b9a5bdfca560cd5

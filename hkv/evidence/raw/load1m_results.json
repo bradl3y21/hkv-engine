@@ -1,0 +1,56 @@
+{
+  "L2_tiered_1m": {
+    "idle_gpu_mib": 1085.0,
+    "healthy": true,
+    "load_or_exit_time_s": 4.58,
+    "exit_code": null,
+    "props_n_ctx": 1048576,
+    "props_total_slots": 1,
+    "gpu_used_after_load_mib": 13404.0,
+    "tiny_prompt_ok": true,
+    "tiny_wall_s": 3.04,
+    "tiny_prompt_content": "",
+    "tiny_prompt_reasoning_tail": "Probably straightforward.\n\nWe should output exactly one sentence. Ensure period at end. No extra sentences. No extra explanation.\n\n\"The capital of Japan is Tokyo.\"\n\nThat's one sentence.\n\nMake sure not",
+    "tiny_dec_tps": 56.68069305871834,
+    "gpu_used_after_prompt_mib": 13414.0,
+    "log_excerpts": [
+      "0.04.114.243 I srv    load_model: initializing, n_slots = 1, n_ctx_slot = 1048576, kv_unified = 'false'"
+    ]
+  },
+  "Stock_full_offload_q4_1m": {
+    "idle_gpu_mib": 1085.0,
+    "healthy": true,
+    "load_or_exit_time_s": 4.54,
+    "exit_code": null,
+    "props_n_ctx": 1048576,
+    "props_total_slots": 1,
+    "gpu_used_after_load_mib": 15569.0,
+    "tiny_prompt_ok": true,
+    "tiny_wall_s": 46.21,
+    "tiny_prompt_content": "",
+    "tiny_prompt_reasoning_tail": "empt? No.\n\nJust answer in one short sentence.\n\nMake sure it's one sentence. Don't add extra sentences. Don't add explanation.\n\nProbably output exactly: The capital of Japan is Tokyo.\n\nEnsure period.\n\n",
+    "tiny_dec_tps": 3.7881654993756317,
+    "gpu_used_after_prompt_mib": 15579.0,
+    "log_excerpts": [
+      "0.04.034.245 I srv    load_model: initializing, n_slots = 1, n_ctx_slot = 1048576, kv_unified = 'false'"
+    ]
+  },
+  "Stock_no_kv_offload_q4_1m": {
+    "idle_gpu_mib": 868.0,
+    "healthy": true,
+    "load_or_exit_time_s": 4.54,
+    "exit_code": null,
+    "props_n_ctx": 1048576,
+    "props_total_slots": 1,
+    "gpu_used_after_load_mib": 14837.0,
+    "tiny_prompt_ok": true,
+    "tiny_wall_s": 3.91,
+    "tiny_prompt_content": "",
+    "tiny_prompt_reasoning_tail": "empt? No.\n\nJust answer in one short sentence.\n\nMake sure it's one sentence. Don't add extra sentences. Don't add explanation.\n\nProbably output exactly: The capital of Japan is Tokyo.\n\nEnsure period.\n\n",
+    "tiny_dec_tps": 43.069273540540784,
+    "gpu_used_after_prompt_mib": 14855.0,
+    "log_excerpts": [
+      "0.03.976.637 I srv    load_model: initializing, n_slots = 1, n_ctx_slot = 1048576, kv_unified = 'false'"
+    ]
+  }
+}

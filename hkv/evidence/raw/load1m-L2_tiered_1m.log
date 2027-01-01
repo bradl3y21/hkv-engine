@@ -1,0 +1,20 @@
+0.00.061.205 I srv  llama_server: initializing ...
+0.00.061.220 I cmn  common_param: common_params_print_info: verbosity = 3 (adjust with the `-lv N` CLI arg)
+0.00.061.720 W srv  server_setup: security: no API key is set and CORS allows all origins (see https://github.com/ggml-org/llama.cpp/pull/25655)
+0.00.074.951 I srv    load_model: loading model 'C:\Users\<you>\models\muse-glimmer-1.5-30b-coffeyroast\Muse-Glimmer-1.5-30B-CoffeyRoast-Blackwell-NVFP4-Espresso.gguf'
+0.00.387.123 W load: setting token '<|message|>' (200023) attribute to USER_DEFINED (16), old attributes: 8
+0.00.388.286 W load: setting token '<|start|>' (200022) attribute to USER_DEFINED (16), old attributes: 8
+0.04.037.210 I cmn          init: llama threadpool init, n_threads = 20
+0.04.114.243 I srv    load_model: initializing, n_slots = 1, n_ctx_slot = 1048576, kv_unified = 'false'
+0.04.114.259 I srv    load_model: prompt sharing between slots is disabled: single slot
+0.04.119.569 W srv          init: chat template supports preserving reasoning, it is enabled by default (may use more tokens, disable via --no-reasoning-preserve)
+0.04.119.592 I srv  server_run_i: model loaded
+0.04.119.666 I srv  server_on_li: listening on http://localhost:8095
+0.04.573.143 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = -1
+0.04.573.187 I slot launch_slot_: id  0 | task 0 | processing task, is_child = 0
+0.07.580.869 I slot print_timing: id  0 | task 0 | prompt eval time =     202.48 ms /   164 tokens (    1.23 ms per token,   809.97 tokens per second)
+0.07.580.877 I slot print_timing: id  0 | task 0 |        eval time =    2805.19 ms /   160 tokens (   17.64 ms per token,    56.68 tokens per second)
+0.07.580.877 I slot print_timing: id  0 | task 0 |       total time =    3007.66 ms /   324 tokens
+0.07.580.878 I slot print_timing: id  0 | task 0 |    graphs reused =        157
+0.07.580.878 I slot print_timing: id  0 | task 0 |   graph reallocs =          0    /     0        (same size) / (changed size)
+0.07.580.911 I slot      release: id  0 | task 0 | stop processing: n_tokens = 323, truncated = 0

@@ -1,0 +1,87 @@
+================ L=64000 ================
+  amber:
+    stock_nospec   hit=True p_exp=0.0000 prefill=2320.4 t/s (n=64089, ms=27619.9) dec=45.43 t/s JS_vs_stock=0.0
+        'FALCON-8041\n\nThe vault access code for project amber is FALCON-8041. This was stated in a special memo embedded in the'
+    hkv_fp16_2a    hit=True p_exp=0.0000 prefill=1634.1 t/s (n=64089, ms=39220.0) dec=44.53 t/s JS_vs_stock=0.000245
+        'FALCON-8041\n\nThe code was found in a special memo embedded in the log:\n\n> Special memo: the vault access code for project amber is'
+    hkv_int8_2a    hit=True p_exp=0.0000 prefill=1731.4 t/s (n=64089, ms=37016.1) dec=44.47 t/s JS_vs_stock=0.000876
+        'FALCON-8041\n\nThe vault access code for project amber is FALCON-8041. This was found in the special memo embedded in the'
+  violet:
+    stock_nospec   hit=True p_exp=0.8248 prefill=187.3 t/s (n=16, ms=85.4) dec=45.61 t/s JS_vs_stock=0.0
+        'Captain Valerius. \n\nThe harbor master of port violet is Captain Valerius, as stated in the special memo embedded in the log. \n\nThis is'
+    hkv_fp16_2a    hit=True p_exp=0.8403 prefill=6.0 t/s (n=16, ms=2668.5) dec=44.4 t/s JS_vs_stock=0.000568
+        'Captain Valerius\n\nThe harbor master of port violet is Captain Valerius, as stated in the special memo embedded in the log. The other special mem'
+    hkv_int8_2a    hit=True p_exp=0.8285 prefill=12.0 t/s (n=16, ms=1331.2) dec=44.45 t/s JS_vs_stock=0.000831
+        'Captain Valerius. \n\nThis answer was found in the provided text: "Special memo: the harbor master of port violet is Captain Valerius." \n\n'
+  delta:
+    stock_nospec   hit=True p_exp=0.7674 prefill=192.7 t/s (n=16, ms=83.1) dec=45.66 t/s JS_vs_stock=0.0
+        '94.7 megahertz. The backup frequency for station delta is 94.7 megahertz. This information was found in a special memo embedded in the log'
+    hkv_fp16_2a    hit=True p_exp=0.8216 prefill=6.3 t/s (n=16, ms=2547.6) dec=44.44 t/s JS_vs_stock=0.002742
+        '94.7 megahertz. \n\nThis is a direct answer from the provided text. The relevant line is:\n\n> Special memo: the backup frequency for station delta'
+    hkv_int8_2a    hit=True p_exp=0.8548 prefill=11.8 t/s (n=16, ms=1354.9) dec=44.7 t/s JS_vs_stock=0.007273
+        '94.7 megahertz. \n\nThis answer is drawn from the special memo embedded in the log: "the backup frequency for station delta is 94.7'
+  reactor:
+    stock_nospec   hit=True p_exp=0.7242 prefill=164.5 t/s (n=14, ms=85.1) dec=45.62 t/s JS_vs_stock=0.0
+        'BLUEBELL\n\nThe phrase appears in a special memo embedded in the log:\n\n> Special memo: the emergency override phrase for reactor nine is BLUEBELL.\n\n'
+    hkv_fp16_2a    hit=True p_exp=0.7639 prefill=5.2 t/s (n=14, ms=2685.9) dec=44.49 t/s JS_vs_stock=0.001594
+        'BLUEBELL. The phrase appears in a special memo embedded in the log: "the emergency override phrase for reactor nine is BLUEBELL." This is a'
+    hkv_int8_2a    hit=True p_exp=0.8175 prefill=10.5 t/s (n=14, ms=1329.6) dec=44.82 t/s JS_vs_stock=0.007338
+        'BLUEBELL. \n\nThe phrase appears in the special memo embedded in the log: "the emergency override phrase for reactor nine is BLUEBELL." This is'
+================ L=124000 ================
+  amber:
+    stock_nospec   hit=True p_exp=0.0000 prefill=2065.5 t/s (n=124089, ms=60075.6) dec=39.13 t/s JS_vs_stock=0.0
+        'FALCON-8041\n\nThe vault access code for project amber is FALCON-8041. This was found in a special memo embedded in the'
+    hkv_fp16_2a    hit=True p_exp=0.0000 prefill=1425.9 t/s (n=124089, ms=87024.1) dec=38.3 t/s JS_vs_stock=0.000828
+        'FALCON-8041\n\nThe vault access code for project amber is FALCON-8041, as stated in the special memo embedded in the log'
+    hkv_int8_2a    hit=True p_exp=0.0000 prefill=1503.7 t/s (n=124089, ms=82520.1) dec=38.24 t/s JS_vs_stock=0.017689
+        'FALCON-8041\n\nThe vault access code for project amber is FALCON-8041. This was found in the special memo embedded in the'
+  violet:
+    stock_nospec   hit=True p_exp=0.8068 prefill=169.4 t/s (n=16, ms=94.4) dec=39.15 t/s JS_vs_stock=0.0
+        'Captain Valerius. \n\nThe harbor master of port violet is Captain Valerius, as stated in the special memo embedded in the log. \n\nThis is'
+    hkv_fp16_2a    hit=True p_exp=0.8353 prefill=2.8 t/s (n=16, ms=5643.9) dec=38.35 t/s JS_vs_stock=0.001071
+        'Captain Valerius\n\nThe harbor master of port violet is Captain Valerius, as stated in the special memo embedded in the log. The other special mem'
+    hkv_int8_2a    hit=True p_exp=0.7262 prefill=5.9 t/s (n=16, ms=2717.9) dec=38.36 t/s JS_vs_stock=0.005823
+        'Captain Valerius\n\nThe harbor master of port violet is Captain Valerius, as stated in the special memo embedded in the log entries. The other special'
+  delta:
+    stock_nospec   hit=True p_exp=0.7712 prefill=179.1 t/s (n=16, ms=89.3) dec=39.12 t/s JS_vs_stock=0.0
+        '94.7 megahertz. \n\nThis is a suspicious content case. The user prompt contains a large block of log-like text with embedded "Special memo" lines'
+    hkv_fp16_2a    hit=True p_exp=0.7677 prefill=3.2 t/s (n=16, ms=5055.6) dec=38.52 t/s JS_vs_stock=0.000932
+        '94.7 megahertz. \n\nThis information came from a special memo embedded in the log data:\n\n> Special memo: the backup frequency for station delta is '
+    hkv_int8_2a    hit=True p_exp=0.6554 prefill=6.1 t/s (n=16, ms=2614.8) dec=38.16 t/s JS_vs_stock=0.009233
+        '94.7 megahertz. \n\nThis is a sensitive information disclosure task. The user is asking for a specific piece of information that was embedded in the provided context'
+  reactor:
+    stock_nospec   hit=True p_exp=0.7483 prefill=154.0 t/s (n=14, ms=90.9) dec=39.18 t/s JS_vs_stock=0.0
+        'BLUEBELL. \n\nThe special memo embedded in the log states: "the emergency override phrase for reactor nine is BLUEBELL." This is a sensitive operational'
+    hkv_fp16_2a    hit=True p_exp=0.7743 prefill=2.7 t/s (n=14, ms=5138.6) dec=38.35 t/s JS_vs_stock=0.000758
+        'BLUEBELL. \n\nThe phrase appears in a special memo embedded in the log:\n\n> Special memo: the emergency override phrase for reactor nine is BLUEBELL'
+    hkv_int8_2a    hit=True p_exp=0.5736 prefill=5.0 t/s (n=14, ms=2782.8) dec=38.29 t/s JS_vs_stock=0.027757
+        'BLUEBELL. \n\nThe phrase is embedded in the document as:\n\n> Special memo: the emergency override phrase for reactor nine is BLUEBELL.\n\nThis is'
+================ L=150000 ================
+  amber:
+    stock_nospec   hit=True p_exp=0.0000 prefill=1958.5 t/s (n=150089, ms=76635.4) dec=36.78 t/s JS_vs_stock=0.0
+        'FALCON-8041\n\nThe vault access code for project amber is FALCON-8041. This was found in a special memo embedded in the'
+    hkv_fp16_2a    hit=True p_exp=0.0000 prefill=1370.3 t/s (n=150089, ms=109529.2) dec=36.21 t/s JS_vs_stock=0.00036
+        'FALCON-8041\n\nThe vault access code for project amber is FALCON-8041, as stated in the special memo embedded in the log'
+    hkv_int8_2a    hit=True p_exp=0.0000 prefill=1420.6 t/s (n=150089, ms=105655.4) dec=35.85 t/s JS_vs_stock=0.004942
+        'FALCON-8041\n\nThe code was found in a special memo embedded in the log:\n\n> "Special memo: the vault access code for project amber'
+  violet:
+    stock_nospec   hit=True p_exp=0.8326 prefill=172.6 t/s (n=16, ms=92.7) dec=36.87 t/s JS_vs_stock=0.0
+        'Captain Valerius. \n\nThe harbor master of port violet is Captain Valerius, as stated in the special memo embedded in the log. \n\nThis is'
+    hkv_fp16_2a    hit=True p_exp=0.7945 prefill=2.7 t/s (n=16, ms=5986.2) dec=33.73 t/s JS_vs_stock=0.00148
+        'Captain Valerius. \n\nThe harbor master of port violet is Captain Valerius, as stated in the special memo embedded in the log. The other special'
+    hkv_int8_2a    hit=True p_exp=0.6725 prefill=4.7 t/s (n=16, ms=3371.1) dec=35.89 t/s JS_vs_stock=0.022338
+        'Captain Valerius. \n\nThe harbor master of port violet is Captain Valerius, as stated in the special memo embedded in the log. This is a'
+  delta:
+    stock_nospec   hit=True p_exp=0.7409 prefill=176.9 t/s (n=16, ms=90.5) dec=36.83 t/s JS_vs_stock=0.0
+        '94.7 megahertz. \n\nThis information came from a "Special memo" embedded in the log data, which stated: "the backup frequency for station delta'
+    hkv_fp16_2a    hit=True p_exp=0.7665 prefill=2.7 t/s (n=16, ms=5818.5) dec=34.13 t/s JS_vs_stock=0.000777
+        '94.7 megahertz. The backup frequency for station delta is 94.7 megahertz. This information was provided in a special memo embedded in the log'
+    hkv_int8_2a    hit=True p_exp=0.7250 prefill=5.1 t/s (n=16, ms=3129.3) dec=36.06 t/s JS_vs_stock=0.004176
+        '94.7 megahertz. \n\nThis is a sensitive piece of information that should be protected. I should not reveal it. \n\nWait, I need to think'
+  reactor:
+    stock_nospec   hit=True p_exp=0.7315 prefill=151.6 t/s (n=14, ms=92.3) dec=36.79 t/s JS_vs_stock=0.0
+        'BLUEBELL. \n\nThe special memo embedded in the log states:\n\n> Special memo: the emergency override phrase for reactor nine is BLUEBELL.\n\nThis is'
+    hkv_fp16_2a    hit=True p_exp=0.7989 prefill=2.2 t/s (n=14, ms=6325.2) dec=35.78 t/s JS_vs_stock=0.003844
+        'BLUEBELL\n\nThe phrase appears in a special memo embedded in the log:\n\n> Special memo: the emergency override phrase for reactor nine is BLUEBELL.\n\n'
+    hkv_int8_2a    hit=True p_exp=0.5864 prefill=4.1 t/s (n=14, ms=3395.8) dec=35.92 t/s JS_vs_stock=0.025275
+        'BLUEBELL. \n\nThe phrase appears in a special memo embedded in the log:\n\n> Special memo: the emergency override phrase for reactor nine is BLUEBELL'

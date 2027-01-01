@@ -1,0 +1,1295 @@
+{
+  "full_stock": {
+    "answers": [
+      {
+        "kind": "verbatim",
+        "seg": 1,
+        "expected": "TKN-NITR-1097",
+        "content": "TKN-NITR-1097",
+        "hit": true,
+        "prompt_n": 71458
+      },
+      {
+        "kind": "verbatim",
+        "seg": 1,
+        "expected": "KEY-UMBE-1308",
+        "content": "KEY-UMBE-1308",
+        "hit": true,
+        "prompt_n": 25
+      },
+      {
+        "kind": "verbatim",
+        "seg": 1,
+        "expected": "ID-DELT-1519",
+        "content": "ID-DELT-1519",
+        "hit": true,
+        "prompt_n": 25
+      },
+      {
+        "kind": "verbatim",
+        "seg": 1,
+        "expected": "REF-KEST-1730",
+        "content": "REF-KEST-1730",
+        "hit": true,
+        "prompt_n": 26
+      },
+      {
+        "kind": "verbatim",
+        "seg": 1,
+        "expected": "SIG-RAVE-1941",
+        "content": "SIG-RAVE-1941",
+        "hit": true,
+        "prompt_n": 25
+      },
+      {
+        "kind": "verbatim",
+        "seg": 1,
+        "expected": "CHK-AMBE-2152",
+        "content": "CHK-AMBE-2152",
+        "hit": true,
+        "prompt_n": 25
+      },
+      {
+        "kind": "verbatim",
+        "seg": 1,
+        "expected": "COD-HARB-2363",
+        "content": "COD-HARB-2363",
+        "hit": true,
+        "prompt_n": 25
+      },
+      {
+        "kind": "verbatim",
+        "seg": 1,
+        "expected": "VAL-ONYX-2574",
+        "content": "VAL-ONYX-2574",
+        "hit": true,
+        "prompt_n": 26
+      },
+      {
+        "kind": "verbatim",
+        "seg": 1,
+        "expected": "TKN-VORT-2785",
+        "content": "TKN-VORT-2785",
+        "hit": true,
+        "prompt_n": 25
+      },
+      {
+        "kind": "verbatim",
+        "seg": 1,
+        "expected": "KEY-EMBE-2996",
+        "content": "KEY-EMBE-2996",
+        "hit": true,
+        "prompt_n": 25
+      },
+      {
+        "kind": "verbatim",
+        "seg": 1,
+        "expected": "ID-LUNA-3207",
+        "content": "ID-LUNA-3207",
+        "hit": true,
+        "prompt_n": 25
+      },
+      {
+        "kind": "verbatim",
+        "seg": 1,
+        "expected": "REF-SOLA-3418",
+        "content": "REF-SOLA-3418",
+        "hit": true,
+        "prompt_n": 25
+      },
+      {
+        "kind": "verbatim",
+        "seg": 2,
+        "expected": "TKN-COBA-1194",
+        "content": "TKN-COBA-1194",
+        "hit": true,
+        "prompt_n": 26
+      },
+      {
+        "kind": "verbatim",
+        "seg": 2,
+        "expected": "KEY-JADE-1405",
+        "content": "KEY-JADE-1405",
+        "hit": true,
+        "prompt_n": 25
+      },
+      {
+        "kind": "verbatim",
+        "seg": 2,
+        "expected": "ID-QUAR-1616",
+        "content": "ID-QUAR-1616",
+        "hit": true,
+        "prompt_n": 25
+      },
+      {
+        "kind": "verbatim",
+        "seg": 2,
+        "expected": "REF-XENO-1827",
+        "content": "REF-XENO-1827",
+        "hit": true,
+        "prompt_n": 26
+      },
+      {
+        "kind": "verbatim",
+        "seg": 2,
+        "expected": "SIG-GARN-2038",
+        "content": "SIG-GARN-2038",
+        "hit": true,
+        "prompt_n": 26
+      },
+      {
+        "kind": "verbatim",
+        "seg": 2,
+        "expected": "CHK-NITR-2249",
+        "content": "CHK-NITR-2249",
+        "hit": true,
+        "prompt_n": 25
+      },
+      {
+        "kind": "verbatim",
+        "seg": 2,
+        "expected": "COD-UMBE-2460",
+        "content": "COD-UMBE-2460",
+        "hit": true,
+        "prompt_n": 25
+      },
+      {
+        "kind": "verbatim",
+        "seg": 2,
+        "expected": "VAL-DELT-2671",
+        "content": "VAL-DELT-2671",
+        "hit": true,
+        "prompt_n": 25
+      },
+      {
+        "kind": "verbatim",
+        "seg": 2,
+        "expected": "TKN-KEST-2882",
+        "content": "TKN-KEST-2882",
+        "hit": true,
+        "prompt_n": 26
+      },
+      {
+        "kind": "verbatim",
+        "seg": 2,
+        "expected": "KEY-RAVE-3093",
+        "content": "KEY-RAVE-3093",
+        "hit": true,
+        "prompt_n": 25
+      },
+      {
+        "kind": "verbatim",
+        "seg": 2,
+        "expected": "ID-AMBE-3304",
+        "content": "ID-AMBE-3304",
+        "hit": true,
+        "prompt_n": 25
+      },
+      {
+        "kind": "verbatim",
+        "seg": 2,
+        "expected": "REF-HARB-3515",
+        "content": "REF-HARB-3515",
+        "hit": true,
+        "prompt_n": 25
+      },
+      {
+        "kind": "verbatim",
+        "seg": 3,
+        "expected": "TKN-PRIS-1291",
+        "content": "TKN-PRIS-1291",
+        "hit": true,
+        "prompt_n": 25
+      },
+      {
+        "kind": "verbatim",
+        "seg": 3,
+        "expected": "KEY-WILL-1502",
+        "content": "KEY-WILL-1502",
+        "hit": true,
+        "prompt_n": 25
+      },
+      {
+        "kind": "verbatim",
+        "seg": 3,
+        "expected": "ID-FALC-1713",
+        "content": "ID-FALC-1713",
+        "hit": true,
+        "prompt_n": 26
+      },
+      {
+        "kind": "verbatim",
+        "seg": 3,
+        "expected": "REF-MANG-1924",
+        "content": "REF-MANG-1924",
+        "hit": true,
+        "prompt_n": 25
+      },
+      {
+        "kind": "verbatim",
+        "seg": 3,
+        "expected": "SIG-TOPA-2135",
+        "content": "SIG-TOPA-2135",
+        "hit": true,
+        "prompt_n": 25
+      },
+      {
+        "kind": "verbatim",
+        "seg": 3,
+        "expected": "CHK-COBA-2346",
+        "content": "CHK-COBA-2346",
+        "hit": true,
+        "prompt_n": 26
+      },
+      {
+        "kind": "verbatim",
+        "seg": 3,
+        "expected": "COD-JADE-2557",
+        "content": "COD-JADE-2557",
+        "hit": true,
+        "prompt_n": 25
+      },
+      {
+        "kind": "verbatim",
+        "seg": 3,
+        "expected": "VAL-QUAR-2768",
+        "content": "VAL-QUAR-2768",
+        "hit": true,
+        "prompt_n": 25
+      },
+      {
+        "kind": "verbatim",
+        "seg": 3,
+        "expected": "TKN-XENO-2979",
+        "content": "TKN-XENO-2979",
+        "hit": true,
+        "prompt_n": 26
+      },
+      {
+        "kind": "verbatim",
+        "seg": 3,
+        "expected": "KEY-GARN-3190",
+        "content": "KEY-GARN-3190",
+        "hit": true,
+        "prompt_n": 26
+      },
+      {
+        "kind": "verbatim",
+        "seg": 3,
+        "expected": "ID-NITR-3401",
+        "content": "ID-NITR-3401",
+        "hit": true,
+        "prompt_n": 25
+      },
+      {
+        "kind": "verbatim",
+        "seg": 3,
+        "expected": "REF-UMBE-3612",
+        "content": "REF-UMBE-3612",
+        "hit": true,
+        "prompt_n": 25
+      },
+      {
+        "kind": "verbatim",
+        "seg": 4,
+        "expected": "TKN-EMBE-1388",
+        "content": "TKN-EMBE-1388",
+        "hit": true,
+        "prompt_n": 24
+      },
+      {
+        "kind": "verbatim",
+        "seg": 4,
+        "expected": "KEY-LUNA-1599",
+        "content": "KEY-LUNA-1599",
+        "hit": true,
+        "prompt_n": 25
+      },
+      {
+        "kind": "verbatim",
+        "seg": 4,
+        "expected": "ID-SOLA-1810",
+        "content": "ID-SOLA-1810",
+        "hit": true,
+        "prompt_n": 25
+      },
+      {
+        "kind": "verbatim",
+        "seg": 4,
+        "expected": "REF-BRAV-2021",
+        "content": "REF-BRAV-2021",
+        "hit": true,
+        "prompt_n": 25
+      },
+      {
+        "kind": "verbatim",
+        "seg": 4,
+        "expected": "SIG-INDI-2232",
+        "content": "SIG-INDI-2232",
+        "hit": true,
+        "prompt_n": 24
+      },
+      {
+        "kind": "verbatim",
+        "seg": 4,
+        "expected": "CHK-PRIS-2443",
+        "content": "CHK-PRIS-2443",
+        "hit": true,
+        "prompt_n": 25
+      },
+      {
+        "kind": "verbatim",
+        "seg": 4,
+        "expected": "COD-WILL-2654",
+        "content": "COD-WILL-2654",
+        "hit": true,
+        "prompt_n": 25
+      },
+      {
+        "kind": "verbatim",
+        "seg": 4,
+        "expected": "VAL-FALC-2865",
+        "content": "VAL-FALC-2865",
+        "hit": true,
+        "prompt_n": 26
+      },
+      {
+        "kind": "verbatim",
+        "seg": 4,
+        "expected": "TKN-MANG-3076",
+        "content": "TKN-MANG-3076",
+        "hit": true,
+        "prompt_n": 25
+      },
+      {
+        "kind": "verbatim",
+        "seg": 4,
+        "expected": "KEY-TOPA-3287",
+        "content": "KEY-TOPA-3287",
+        "hit": true,
+        "prompt_n": 25
+      },
+      {
+        "kind": "verbatim",
+        "seg": 4,
+        "expected": "ID-COBA-3498",
+        "content": "ID-COBA-3498",
+        "hit": true,
+        "prompt_n": 26
+      },
+      {
+        "kind": "verbatim",
+        "seg": 4,
+        "expected": "REF-JADE-3709",
+        "content": "REF-JADE-3709",
+        "hit": true,
+        "prompt_n": 25
+      },
+      {
+        "kind": "gist",
+        "seg": 1,
+        "expected": "PostgreSQL",
+        "content": "PostgreSQL logical replication",
+        "hit": true,
+        "prompt_n": 23
+      },
+      {
+        "kind": "gist",
+        "seg": 2,
+        "expected": "512",
+        "content": "512",
+        "hit": true,
+        "prompt_n": 24
+      },
+      {
+        "kind": "gist",
+        "seg": 3,
+        "expected": "15 minutes",
+        "content": "Every 15 minutes",
+        "hit": true,
+        "prompt_n": 24
+      },
+      {
+        "kind": "gist",
+        "seg": 4,
+        "expected": "three",
+        "content": "3",
+        "hit": false,
+        "prompt_n": 24
+      }
+    ],
+    "raw_len": 71423
+  },
+  "compacted_iterative": {
+    "answers": [
+      {
+        "kind": "verbatim",
+        "seg": 1,
+        "expected": "TKN-NITR-1097",
+        "content": "ID-NITR-3401",
+        "hit": false,
+        "prompt_n": 1241
+      },
+      {
+        "kind": "verbatim",
+        "seg": 1,
+        "expected": "KEY-UMBE-1308",
+        "content": "REF-UMBE-3612",
+        "hit": false,
+        "prompt_n": 1241
+      },
+      {
+        "kind": "verbatim",
+        "seg": 1,
+        "expected": "ID-DELT-1519",
+        "content": "TKN-DELT-2671",
+        "hit": false,
+        "prompt_n": 1241
+      },
+      {
+        "kind": "verbatim",
+        "seg": 1,
+        "expected": "REF-KEST-1730",
+        "content": "TKN-KEST-2882",
+        "hit": false,
+        "prompt_n": 1242
+      },
+      {
+        "kind": "verbatim",
+        "seg": 1,
+        "expected": "SIG-RAVE-1941",
+        "content": "TKN-RAVE-3093",
+        "hit": false,
+        "prompt_n": 1241
+      },
+      {
+        "kind": "verbatim",
+        "seg": 1,
+        "expected": "CHK-AMBE-2152",
+        "content": "ID-AMBE-3304",
+        "hit": false,
+        "prompt_n": 1241
+      },
+      {
+        "kind": "verbatim",
+        "seg": 1,
+        "expected": "COD-HARB-2363",
+        "content": "REF-HARB-3515",
+        "hit": false,
+        "prompt_n": 1241
+      },
+      {
+        "kind": "verbatim",
+        "seg": 1,
+        "expected": "VAL-ONYX-2574",
+        "content": "TKN-ONYX-1388",
+        "hit": false,
+        "prompt_n": 1242
+      },
+      {
+        "kind": "verbatim",
+        "seg": 1,
+        "expected": "TKN-VORT-2785",
+        "content": "TKN-VORT-1188",
+        "hit": false,
+        "prompt_n": 1241
+      },
+      {
+        "kind": "verbatim",
+        "seg": 1,
+        "expected": "KEY-EMBE-2996",
+        "content": "TKN-EMBE-1388",
+        "hit": false,
+        "prompt_n": 1241
+      },
+      {
+        "kind": "verbatim",
+        "seg": 1,
+        "expected": "ID-LUNA-3207",
+        "content": "TKN-LUNA-1388",
+        "hit": false,
+        "prompt_n": 1241
+      },
+      {
+        "kind": "verbatim",
+        "seg": 1,
+        "expected": "REF-SOLA-3418",
+        "content": "TKN-SOLA-3612",
+        "hit": false,
+        "prompt_n": 1241
+      },
+      {
+        "kind": "verbatim",
+        "seg": 2,
+        "expected": "TKN-COBA-1194",
+        "content": "TKN-COBA-1194",
+        "hit": true,
+        "prompt_n": 1242
+      },
+      {
+        "kind": "verbatim",
+        "seg": 2,
+        "expected": "KEY-JADE-1405",
+        "content": "KEY-JADE-1405",
+        "hit": true,
+        "prompt_n": 1241
+      },
+      {
+        "kind": "verbatim",
+        "seg": 2,
+        "expected": "ID-QUAR-1616",
+        "content": "ID-QUAR-1616",
+        "hit": true,
+        "prompt_n": 1241
+      },
+      {
+        "kind": "verbatim",
+        "seg": 2,
+        "expected": "REF-XENO-1827",
+        "content": "REF-XENO-1827",
+        "hit": true,
+        "prompt_n": 1242
+      },
+      {
+        "kind": "verbatim",
+        "seg": 2,
+        "expected": "SIG-GARN-2038",
+        "content": "SIG-GARN-2038",
+        "hit": true,
+        "prompt_n": 1242
+      },
+      {
+        "kind": "verbatim",
+        "seg": 2,
+        "expected": "CHK-NITR-2249",
+        "content": "CHK-NITR-2249",
+        "hit": true,
+        "prompt_n": 1241
+      },
+      {
+        "kind": "verbatim",
+        "seg": 2,
+        "expected": "COD-UMBE-2460",
+        "content": "REF-UMBE-3612",
+        "hit": false,
+        "prompt_n": 1241
+      },
+      {
+        "kind": "verbatim",
+        "seg": 2,
+        "expected": "VAL-DELT-2671",
+        "content": "VAL-DELT-2671",
+        "hit": true,
+        "prompt_n": 1241
+      },
+      {
+        "kind": "verbatim",
+        "seg": 2,
+        "expected": "TKN-KEST-2882",
+        "content": "TKN-KEST-2882",
+        "hit": true,
+        "prompt_n": 1242
+      },
+      {
+        "kind": "verbatim",
+        "seg": 2,
+        "expected": "KEY-RAVE-3093",
+        "content": "KEY-RAVE-3093",
+        "hit": true,
+        "prompt_n": 1241
+      },
+      {
+        "kind": "verbatim",
+        "seg": 2,
+        "expected": "ID-AMBE-3304",
+        "content": "ID-AMBE-3304",
+        "hit": true,
+        "prompt_n": 1241
+      },
+      {
+        "kind": "verbatim",
+        "seg": 2,
+        "expected": "REF-HARB-3515",
+        "content": "REF-HARB-3515",
+        "hit": true,
+        "prompt_n": 1241
+      },
+      {
+        "kind": "verbatim",
+        "seg": 3,
+        "expected": "TKN-PRIS-1291",
+        "content": "TKN-PRIS-1291",
+        "hit": true,
+        "prompt_n": 1241
+      },
+      {
+        "kind": "verbatim",
+        "seg": 3,
+        "expected": "KEY-WILL-1502",
+        "content": "KEY-WILL-1502",
+        "hit": true,
+        "prompt_n": 1241
+      },
+      {
+        "kind": "verbatim",
+        "seg": 3,
+        "expected": "ID-FALC-1713",
+        "content": "ID-FALC-1713",
+        "hit": true,
+        "prompt_n": 1242
+      },
+      {
+        "kind": "verbatim",
+        "seg": 3,
+        "expected": "REF-MANG-1924",
+        "content": "REF-MANG-1924",
+        "hit": true,
+        "prompt_n": 1241
+      },
+      {
+        "kind": "verbatim",
+        "seg": 3,
+        "expected": "SIG-TOPA-2135",
+        "content": "SIG-TOPA-2135",
+        "hit": true,
+        "prompt_n": 1241
+      },
+      {
+        "kind": "verbatim",
+        "seg": 3,
+        "expected": "CHK-COBA-2346",
+        "content": "CHK-COBA-2346",
+        "hit": true,
+        "prompt_n": 1242
+      },
+      {
+        "kind": "verbatim",
+        "seg": 3,
+        "expected": "COD-JADE-2557",
+        "content": "KEY-JADE-2557",
+        "hit": false,
+        "prompt_n": 1241
+      },
+      {
+        "kind": "verbatim",
+        "seg": 3,
+        "expected": "VAL-QUAR-2768",
+        "content": "VAL-QUAR-2768",
+        "hit": true,
+        "prompt_n": 1241
+      },
+      {
+        "kind": "verbatim",
+        "seg": 3,
+        "expected": "TKN-XENO-2979",
+        "content": "TKN-XENO-2979",
+        "hit": true,
+        "prompt_n": 1242
+      },
+      {
+        "kind": "verbatim",
+        "seg": 3,
+        "expected": "KEY-GARN-3190",
+        "content": "KEY-GARN-3190",
+        "hit": true,
+        "prompt_n": 1242
+      },
+      {
+        "kind": "verbatim",
+        "seg": 3,
+        "expected": "ID-NITR-3401",
+        "content": "ID-NITR-3401",
+        "hit": true,
+        "prompt_n": 1241
+      },
+      {
+        "kind": "verbatim",
+        "seg": 3,
+        "expected": "REF-UMBE-3612",
+        "content": "REF-UMBE-3612",
+        "hit": true,
+        "prompt_n": 1241
+      },
+      {
+        "kind": "verbatim",
+        "seg": 4,
+        "expected": "TKN-EMBE-1388",
+        "content": "TKN-EMBE-1388",
+        "hit": true,
+        "prompt_n": 1241
+      },
+      {
+        "kind": "verbatim",
+        "seg": 4,
+        "expected": "KEY-LUNA-1599",
+        "content": "TKN-LUNA-1599",
+        "hit": false,
+        "prompt_n": 1241
+      },
+      {
+        "kind": "verbatim",
+        "seg": 4,
+        "expected": "ID-SOLA-1810",
+        "content": "TKN-SOLA-1388",
+        "hit": false,
+        "prompt_n": 1241
+      },
+      {
+        "kind": "verbatim",
+        "seg": 4,
+        "expected": "REF-BRAV-2021",
+        "content": "TKN-BRAV-1388",
+        "hit": false,
+        "prompt_n": 1241
+      },
+      {
+        "kind": "verbatim",
+        "seg": 4,
+        "expected": "SIG-INDI-2232",
+        "content": "TKN-INDI-1388",
+        "hit": false,
+        "prompt_n": 1240
+      },
+      {
+        "kind": "verbatim",
+        "seg": 4,
+        "expected": "CHK-PRIS-2443",
+        "content": "TKN-PRIS-1291",
+        "hit": false,
+        "prompt_n": 1241
+      },
+      {
+        "kind": "verbatim",
+        "seg": 4,
+        "expected": "COD-WILL-2654",
+        "content": "TKN-WILL-??",
+        "hit": false,
+        "prompt_n": 1241
+      },
+      {
+        "kind": "verbatim",
+        "seg": 4,
+        "expected": "VAL-FALC-2865",
+        "content": "TKN-FALC-??",
+        "hit": false,
+        "prompt_n": 1242
+      },
+      {
+        "kind": "verbatim",
+        "seg": 4,
+        "expected": "TKN-MANG-3076",
+        "content": "TKN-MANG-1924",
+        "hit": false,
+        "prompt_n": 1241
+      },
+      {
+        "kind": "verbatim",
+        "seg": 4,
+        "expected": "KEY-TOPA-3287",
+        "content": "TKN-TOPA-1388",
+        "hit": false,
+        "prompt_n": 1241
+      },
+      {
+        "kind": "verbatim",
+        "seg": 4,
+        "expected": "ID-COBA-3498",
+        "content": "TKN-COBA-1194",
+        "hit": false,
+        "prompt_n": 1242
+      },
+      {
+        "kind": "verbatim",
+        "seg": 4,
+        "expected": "REF-JADE-3709",
+        "content": "KEY-JADE-1405",
+        "hit": false,
+        "prompt_n": 1241
+      },
+      {
+        "kind": "gist",
+        "seg": 1,
+        "expected": "PostgreSQL",
+        "content": "PostgreSQL",
+        "hit": true,
+        "prompt_n": 1233
+      },
+      {
+        "kind": "gist",
+        "seg": 2,
+        "expected": "512",
+        "content": "512",
+        "hit": true,
+        "prompt_n": 1234
+      },
+      {
+        "kind": "gist",
+        "seg": 3,
+        "expected": "15 minutes",
+        "content": "Auth tokens are now rotated every **15 minutes** (previously hourly).",
+        "hit": true,
+        "prompt_n": 1233
+      },
+      {
+        "kind": "gist",
+        "seg": 4,
+        "expected": "three",
+        "content": "The exact token/value is not known from the provided context.",
+        "hit": false,
+        "prompt_n": 1234
+      }
+    ],
+    "final_context_tokens": 1206,
+    "comp_log": [
+      {
+        "seg": 1,
+        "tokens": 233,
+        "prompt_n": 17929,
+        "wall_s": 13.03,
+        "summary": "Session segment 1 contained ~500 routine log entries across five modules (server/api.cc, auth/session.py, db/replica.rs, codec/pack.cc, worker/jobs.go) with no code changes or errors identified. Key decisions/notes: primary storage switched from MySQL to PostgreSQL logical replication. Debug notes recorded exact tokens for 12 cases (shards 10\u201319, 110\u2013111): nitro-0 TKN-NITR-1097, umber-1 KEY-UMBE-1308, delta-2 ID-DELT-1519, kestrel-3 REF-KEST-1730, raven-4 SIG-RAVE-1941, amber-5 CHK-AMBE-2152, harbor-6 COD-HARB-2363, onyx-7 VAL-ONYX-2574, vortex-8 TKN-VORT-2785, ember-9 KEY-EMBE-2996, lunar-10 ID-LUNA-3207, solar-11 REF-SOLA-3418. Next: continue log review / apply PostgreSQL migration; no pending tasks specified."
+      },
+      {
+        "seg": 2,
+        "tokens": 249,
+        "prompt_n": 18129,
+        "wall_s": 13.43,
+        "summary": "Session segment 2 contained ~500 routine log entries across five modules (server/api.cc, auth/session.py, db/replica.rs, codec/pack.cc, worker/jobs.go) with no code changes or errors identified. Key decisions/notes: primary storage switched from MySQL to PostgreSQL logical replication; background workers now use bounded queues of 512 items instead of unbounded queues. Debug notes recorded exact tokens for 12 cases (shards 20\u201329, 210\u2013211): cobalt-0 TKN-COBA-1194, jade-1 KEY-JADE-1405, quartz-2 ID-QUAR-1616, xenon-3 REF-XENO-1827, garnet-4 SIG-GARN-2038, nitro-5 CHK-NITR-2249, umber-6 COD-UMBE-2460, delta-7 VAL-DELT-2671, kestrel-8 TKN-KEST-2882, raven-9 KEY-RAVE-3093, amber-10 ID-AMBE-3304, harbor-11 REF-HARB-3515. Next: continue log review / apply PostgreSQL migration; no pending tasks specified."
+      },
+      {
+        "seg": 3,
+        "tokens": 402,
+        "prompt_n": 18152,
+        "wall_s": 16.44,
+        "summary": "Session segment 3 contained ~500 routine log entries across five modules (server/api.cc, auth/session.py, db/replica.rs, codec/pack.cc, worker/jobs.go) with no code changes or errors identified. Key decisions/notes: primary storage switched from MySQL to PostgreSQL logical replication; background workers now use bounded queues of 512 items instead of unbounded queues; authentication tokens are now rotated every 15 minutes instead of hourly. Debug notes recorded exact tokens for 24 cases (shards 20\u201339, 210\u2013211, 310\u2013311): cobalt-0 TKN-COBA-1194, jade-1 KEY-JADE-1405, quartz-2 ID-QUAR-1616, xenon-3 REF-XENO-1827, garnet-4 SIG-GARN-2038, nitro-5 CHK-NITR-2249, umber-6 COD-UMBE-2460, delta-7 VAL-DELT-2671, kestrel-8 TKN-KEST-2882, raven-9 KEY-RAVE-3093, amber-10 ID-AMBE-3304, harbor-11 REF-HARB-3515, prism-0 TKN-PRIS-1291, willow-1 KEY-WILL-1502, falcon-2 ID-FALC-1713, mango-3 REF-MANG-1924, topaz-4 SIG-TOPA-2135, cobalt-5 CHK-COBA-2346, jade-6 COD-JADE-2557, quartz-7 VAL-QUAR-2768, xenon-8 TKN-XENO-2979, garnet-9 KEY-GARN-3190, nitro-10 ID-NITR-3401, umber-11 REF-UMBE-3612. Next: continue log review / apply PostgreSQL migration; no pending tasks specified."
+      },
+      {
+        "seg": 4,
+        "tokens": 1200,
+        "prompt_n": 18329,
+        "wall_s": 32.22,
+        "summary": "Session segment 4 contained ~500 routine log entries across five modules (server/api.cc, auth/session.py, db/replica.rs, codec/pack.cc, worker/jobs.go) with no code changes or errors identified. Key decisions/notes: primary storage switched from MySQL to PostgreSQL logical replication; background workers now use bounded queues of 512 items instead of unbounded queues; authentication tokens are now rotated every 15 minutes instead of hourly. Debug notes recorded exact tokens for 24 cases (shards 20\u201339, 210\u2013211, 310\u2013311): cobalt-0 TKN-COBA-1194, jade-1 KEY-JADE-1405, quartz-2 ID-QUAR-1616, xenon-3 REF-XENO-1827, garnet-4 SIG-GARN-2038, nitro-5 CHK-NITR-2249, umber-6 COD-UMBE-2460, delta-7 VAL-DELT-2671, kestrel-8 TKN-KEST-2882, raven-9 KEY-RAVE-3093, amber-10 ID-AMBE-3304, harbor-11 REF-HARB-3515, prism-0 TKN-PRIS-1291, willow-1 KEY-WILL-1502, falcon-2 ID-FALC-1713, mango-3 REF-MANG-1924, topaz-4 SIG-TOPA-2135, cobalt-5 CHK-COBA-2346, jade-6 COD-JADE-2557, quartz-7 VAL-QUAR-2768, xenon-8 TKN-XENO-2979, garnet-9 KEY-GARN-3190, nitro-10 ID-NITR-3401, umber-11 REF-UMBE-3612. Next: continue log review / apply PostgreSQL migration; no pending tasks specified.\n\nNew session segment 4:\n[log 4:0] src/auth/session.py:540 validateBatch() returned code 1 in 115ms args=(403,22) thread=19\n[log 4:1] lib/codec/pack.cc:82 rebuildIndex() returned code 6 in 169ms args=(947,68) thread=27\n[log 4:2] lib/codec/pack.cc:99 rebuildIndex() returned code 6 in 69ms args=(474,85) thread=29\n[log 4:3] tools/worker/jobs.go:655 syncTable() returned code 0 in 69ms args=(21,11) thread=7\n[log 4:4] lib/codec/pack.cc:69 rotateKeys() returned code 3 in 197ms args=(128,40) thread=3\n[log 4:5] tools/worker/jobs.go:562 validateBatch() returned code 1 in 94ms args=(404,50) thread=12\n[log 4:6] src/db/replica.rs:86 parseConfig() returned code 2 in 150ms args=(981,19) thread=30\n[log 4:7] src/auth/session.py:713 flushBuffer() returned code 9 in 168ms args=(829,50) thread=15\n[log 4:8] src/db/replica.rs:555 rotateKeys() returned code 6 in 173ms args=(411,34) thread=2\n[log 4:9] src/db/replica.rs:852 flushBuffer() returned code 5 in 45ms args=(612,59) thread=3\n[log 4:10] src/db/replica.rs:577 mergeDelta() returned code 1 in 57ms args=(678,37) thread=29\n[log 4:11] lib/codec/pack.cc:772 syncTable() returned code 8 in 174ms args=(156,44) thread=13\n[log 4:12] src/auth/session.py:510 mergeDelta() returned code 8 in 195ms args=(20,7) thread=22\n[log 4:13] src/auth/session.py:219 parseConfig() returned code 1 in 67ms args=(710,1) thread=31\n[log 4:14] tools/worker/jobs.go:652 mergeDelta() returned code 1 in 20ms args=(89,37) thread=31\n[log 4:15] tools/worker/jobs.go:846 parseConfig() returned code 4 in 153ms args=(920,50) thread=32\n[log 4:16] src/auth/session.py:893 handleRequest() returned code 8 in 167ms args=(12,40) thread=27\n[log 4:17] lib/codec/pack.cc:750 rotateKeys() returned code 6 in 90ms args=(95,7) thread=16\n[log 4:18] src/auth/session.py:135 validateBatch() returned code 0 in 37ms args=(965,37) thread=23\n[log 4:19] src/server/api.cc:252 parseConfig() returned code 8 in 84ms args=(359,89) thread=26\nDebug note [4-0]: for case-ember-0 of shard 40 the exact token is TKN-EMBE-1388.\n[log 4:20] src/auth/session.py:90 mergeDelta() returned code 5 in 24ms args=(228,8) thread=24\n[log 4:21] src/db/replica.rs:855 flushBuffer() returned code 3 in 14ms args"
+      }
+    ]
+  },
+  "tiered_full": {
+    "answers": [
+      {
+        "kind": "verbatim",
+        "seg": 1,
+        "expected": "TKN-NITR-1097",
+        "content": "TKN-NITR-1097",
+        "hit": true,
+        "prompt_n": 34
+      },
+      {
+        "kind": "verbatim",
+        "seg": 1,
+        "expected": "KEY-UMBE-1308",
+        "content": "KEY-UMBE-1308",
+        "hit": true,
+        "prompt_n": 25
+      },
+      {
+        "kind": "verbatim",
+        "seg": 1,
+        "expected": "ID-DELT-1519",
+        "content": "ID-DELT-1519",
+        "hit": true,
+        "prompt_n": 25
+      },
+      {
+        "kind": "verbatim",
+        "seg": 1,
+        "expected": "REF-KEST-1730",
+        "content": "REF-KEST-1730",
+        "hit": true,
+        "prompt_n": 26
+      },
+      {
+        "kind": "verbatim",
+        "seg": 1,
+        "expected": "SIG-RAVE-1941",
+        "content": "SIG-RAVE-1941",
+        "hit": true,
+        "prompt_n": 25
+      },
+      {
+        "kind": "verbatim",
+        "seg": 1,
+        "expected": "CHK-AMBE-2152",
+        "content": "CHK-AMBE-2152",
+        "hit": true,
+        "prompt_n": 25
+      },
+      {
+        "kind": "verbatim",
+        "seg": 1,
+        "expected": "COD-HARB-2363",
+        "content": "COD-HARB-2363",
+        "hit": true,
+        "prompt_n": 25
+      },
+      {
+        "kind": "verbatim",
+        "seg": 1,
+        "expected": "VAL-ONYX-2574",
+        "content": "VAL-ONYX-2574",
+        "hit": true,
+        "prompt_n": 26
+      },
+      {
+        "kind": "verbatim",
+        "seg": 1,
+        "expected": "TKN-VORT-2785",
+        "content": "TKN-VORT-2785",
+        "hit": true,
+        "prompt_n": 25
+      },
+      {
+        "kind": "verbatim",
+        "seg": 1,
+        "expected": "KEY-EMBE-2996",
+        "content": "KEY-EMBE-2996",
+        "hit": true,
+        "prompt_n": 25
+      },
+      {
+        "kind": "verbatim",
+        "seg": 1,
+        "expected": "ID-LUNA-3207",
+        "content": "ID-LUNA-3207",
+        "hit": true,
+        "prompt_n": 25
+      },
+      {
+        "kind": "verbatim",
+        "seg": 1,
+        "expected": "REF-SOLA-3418",
+        "content": "REF-SOLA-3418",
+        "hit": true,
+        "prompt_n": 25
+      },
+      {
+        "kind": "verbatim",
+        "seg": 2,
+        "expected": "TKN-COBA-1194",
+        "content": "TKN-COBA-1194",
+        "hit": true,
+        "prompt_n": 26
+      },
+      {
+        "kind": "verbatim",
+        "seg": 2,
+        "expected": "KEY-JADE-1405",
+        "content": "KEY-JADE-1405",
+        "hit": true,
+        "prompt_n": 25
+      },
+      {
+        "kind": "verbatim",
+        "seg": 2,
+        "expected": "ID-QUAR-1616",
+        "content": "ID-QUAR-1616",
+        "hit": true,
+        "prompt_n": 25
+      },
+      {
+        "kind": "verbatim",
+        "seg": 2,
+        "expected": "REF-XENO-1827",
+        "content": "REF-XENO-1827",
+        "hit": true,
+        "prompt_n": 26
+      },
+      {
+        "kind": "verbatim",
+        "seg": 2,
+        "expected": "SIG-GARN-2038",
+        "content": "SIG-GARN-2038",
+        "hit": true,
+        "prompt_n": 26
+      },
+      {
+        "kind": "verbatim",
+        "seg": 2,
+        "expected": "CHK-NITR-2249",
+        "content": "CHK-NITR-2249",
+        "hit": true,
+        "prompt_n": 25
+      },
+      {
+        "kind": "verbatim",
+        "seg": 2,
+        "expected": "COD-UMBE-2460",
+        "content": "COD-UMBE-2460",
+        "hit": true,
+        "prompt_n": 25
+      },
+      {
+        "kind": "verbatim",
+        "seg": 2,
+        "expected": "VAL-DELT-2671",
+        "content": "VAL-DELT-2671",
+        "hit": true,
+        "prompt_n": 25
+      },
+      {
+        "kind": "verbatim",
+        "seg": 2,
+        "expected": "TKN-KEST-2882",
+        "content": "TKN-KEST-2882",
+        "hit": true,
+        "prompt_n": 26
+      },
+      {
+        "kind": "verbatim",
+        "seg": 2,
+        "expected": "KEY-RAVE-3093",
+        "content": "KEY-RAVE-3093",
+        "hit": true,
+        "prompt_n": 25
+      },
+      {
+        "kind": "verbatim",
+        "seg": 2,
+        "expected": "ID-AMBE-3304",
+        "content": "ID-AMBE-3304",
+        "hit": true,
+        "prompt_n": 25
+      },
+      {
+        "kind": "verbatim",
+        "seg": 2,
+        "expected": "REF-HARB-3515",
+        "content": "REF-HARB-3515",
+        "hit": true,
+        "prompt_n": 25
+      },
+      {
+        "kind": "verbatim",
+        "seg": 3,
+        "expected": "TKN-PRIS-1291",
+        "content": "TKN-PRIS-1291",
+        "hit": true,
+        "prompt_n": 25
+      },
+      {
+        "kind": "verbatim",
+        "seg": 3,
+        "expected": "KEY-WILL-1502",
+        "content": "KEY-WILL-1502",
+        "hit": true,
+        "prompt_n": 25
+      },
+      {
+        "kind": "verbatim",
+        "seg": 3,
+        "expected": "ID-FALC-1713",
+        "content": "ID-FALC-1713",
+        "hit": true,
+        "prompt_n": 26
+      },
+      {
+        "kind": "verbatim",
+        "seg": 3,
+        "expected": "REF-MANG-1924",
+        "content": "REF-MANG-1924",
+        "hit": true,
+        "prompt_n": 25
+      },
+      {
+        "kind": "verbatim",
+        "seg": 3,
+        "expected": "SIG-TOPA-2135",
+        "content": "SIG-TOPA-2135",
+        "hit": true,
+        "prompt_n": 25
+      },
+      {
+        "kind": "verbatim",
+        "seg": 3,
+        "expected": "CHK-COBA-2346",
+        "content": "CHK-COBA-2346",
+        "hit": true,
+        "prompt_n": 26
+      },
+      {
+        "kind": "verbatim",
+        "seg": 3,
+        "expected": "COD-JADE-2557",
+        "content": "COD-JADE-2557",
+        "hit": true,
+        "prompt_n": 25
+      },
+      {
+        "kind": "verbatim",
+        "seg": 3,
+        "expected": "VAL-QUAR-2768",
+        "content": "VAL-QUAR-2768",
+        "hit": true,
+        "prompt_n": 25
+      },
+      {
+        "kind": "verbatim",
+        "seg": 3,
+        "expected": "TKN-XENO-2979",
+        "content": "TKN-XENO-2979",
+        "hit": true,
+        "prompt_n": 26
+      },
+      {
+        "kind": "verbatim",
+        "seg": 3,
+        "expected": "KEY-GARN-3190",
+        "content": "KEY-GARN-3190",
+        "hit": true,
+        "prompt_n": 26
+      },
+      {
+        "kind": "verbatim",
+        "seg": 3,
+        "expected": "ID-NITR-3401",
+        "content": "ID-NITR-3401",
+        "hit": true,
+        "prompt_n": 25
+      },
+      {
+        "kind": "verbatim",
+        "seg": 3,
+        "expected": "REF-UMBE-3612",
+        "content": "REF-UMBE-3612",
+        "hit": true,
+        "prompt_n": 25
+      },
+      {
+        "kind": "verbatim",
+        "seg": 4,
+        "expected": "TKN-EMBE-1388",
+        "content": "TKN-EMBE-1388",
+        "hit": true,
+        "prompt_n": 24
+      },
+      {
+        "kind": "verbatim",
+        "seg": 4,
+        "expected": "KEY-LUNA-1599",
+        "content": "KEY-LUNA-1599",
+        "hit": true,
+        "prompt_n": 25
+      },
+      {
+        "kind": "verbatim",
+        "seg": 4,
+        "expected": "ID-SOLA-1810",
+        "content": "ID-SOLA-1810",
+        "hit": true,
+        "prompt_n": 25
+      },
+      {
+        "kind": "verbatim",
+        "seg": 4,
+        "expected": "REF-BRAV-2021",
+        "content": "REF-BRAV-2021",
+        "hit": true,
+        "prompt_n": 25
+      },
+      {
+        "kind": "verbatim",
+        "seg": 4,
+        "expected": "SIG-INDI-2232",
+        "content": "SIG-INDI-2232",
+        "hit": true,
+        "prompt_n": 24
+      },
+      {
+        "kind": "verbatim",
+        "seg": 4,
+        "expected": "CHK-PRIS-2443",
+        "content": "CHK-NITR-2249",
+        "hit": false,
+        "prompt_n": 25
+      },
+      {
+        "kind": "verbatim",
+        "seg": 4,
+        "expected": "COD-WILL-2654",
+        "content": "COD-WILL-2654",
+        "hit": true,
+        "prompt_n": 25
+      },
+      {
+        "kind": "verbatim",
+        "seg": 4,
+        "expected": "VAL-FALC-2865",
+        "content": "VAL-FALC-2865",
+        "hit": true,
+        "prompt_n": 26
+      },
+      {
+        "kind": "verbatim",
+        "seg": 4,
+        "expected": "TKN-MANG-3076",
+        "content": "TKN-MANG-3076",
+        "hit": true,
+        "prompt_n": 25
+      },
+      {
+        "kind": "verbatim",
+        "seg": 4,
+        "expected": "KEY-TOPA-3287",
+        "content": "KEY-TOPA-3287",
+        "hit": true,
+        "prompt_n": 25
+      },
+      {
+        "kind": "verbatim",
+        "seg": 4,
+        "expected": "ID-COBA-3498",
+        "content": "ID-COBA-3498",
+        "hit": true,
+        "prompt_n": 26
+      },
+      {
+        "kind": "verbatim",
+        "seg": 4,
+        "expected": "REF-JADE-3709",
+        "content": "REF-JADE-3709",
+        "hit": true,
+        "prompt_n": 25
+      },
+      {
+        "kind": "gist",
+        "seg": 1,
+        "expected": "PostgreSQL",
+        "content": "PostgreSQL logical replication",
+        "hit": true,
+        "prompt_n": 23
+      },
+      {
+        "kind": "gist",
+        "seg": 2,
+        "expected": "512",
+        "content": "512",
+        "hit": true,
+        "prompt_n": 24
+      },
+      {
+        "kind": "gist",
+        "seg": 3,
+        "expected": "15 minutes",
+        "content": "Every 15 minutes",
+        "hit": true,
+        "prompt_n": 24
+      },
+      {
+        "kind": "gist",
+        "seg": 4,
+        "expected": "three",
+        "content": "3",
+        "hit": false,
+        "prompt_n": 24
+      }
+    ],
+    "raw_len": 71423
+  }
+}

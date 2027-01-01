@@ -3,6 +3,7 @@
 This fork integrates **HorizonKV** (attention sinks + RAM hot ring + `int8`/`fp16` cold archive on SSD, plus bounded-VRAM **L2** sparse working-set mode and moment residuals) into a llama.cpp fork with SWA-aware memory and DFlash speculative decoding.
 
 - Full documentation, measured benchmarks (up to 1M-token context allocation and long-context recall/compaction/speed tests on an RTX 5080), CLI flags, and build/run scripts: **[`hkv/README.md`](hkv/README.md)**
+- Deep technical design & math: **[`hkv/DESIGN.md`](hkv/DESIGN.md)**  |  Raw proof of work, hashes & verification: **[`hkv/PROOF.md`](hkv/PROOF.md)** (`python hkv/evidence/verify_results.py`)
 - Base cache primitive port and fork support by **Glimmer**; HorizonKV graph/memory integration, L2/residual/rollback work, and benchmark suite in this branch.
 
 ---

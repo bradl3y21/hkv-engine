@@ -1,0 +1,63 @@
+================ L=64000 ================
+  amber (positions=1299):
+    stock_q4  : hit=True p_exp=0.8472 JS_vs_stockq4=0.000000 JS_vs_hkvfp16=0.00073 top1='F' wall=27.98s
+        content='FALCON-8041\n\nThe vault access code for project amber is F'
+    hkv_fp16  : hit=True p_exp=0.8615 JS_vs_stockq4=0.000730 JS_vs_hkvfp16=0.0 top1='F' wall=205.27s
+        content='FALCON-8041\n\nReasoning: The prompt contains a large log'
+    hkv_int8  : hit=True p_exp=0.8718 JS_vs_stockq4=0.001217 JS_vs_hkvfp16=0.000484 top1='F' wall=171.26s
+        content='FALCON-8041\n\nThe code was embedded in a "Special memo'
+  violet (positions=16035):
+    stock_q4  : hit=True p_exp=0.8154 JS_vs_stockq4=0.000000 JS_vs_hkvfp16=0.000716 top1='Captain' wall=0.45s
+        content='Captain Valerius\n\nThe harbor master of port violet is Captain Valerius'
+    hkv_fp16  : hit=True p_exp=0.8207 JS_vs_stockq4=0.000716 JS_vs_hkvfp16=0.0 top1='Captain' wall=46.8s
+        content='Captain Valerius\n\nThe harbor master of port violet is Captain Valerius'
+    hkv_int8  : hit=True p_exp=0.8187 JS_vs_stockq4=0.001130 JS_vs_hkvfp16=0.000734 top1='Captain' wall=33.03s
+        content='Captain Valerius\n\nThe harbor master of port violet is Captain Valerius'
+  delta (positions=38453):
+    stock_q4  : hit=True p_exp=0.7606 JS_vs_stockq4=0.000000 JS_vs_hkvfp16=0.002639 top1='94' wall=0.43s
+        content='94.7 megahertz. The backup frequency for station delta is 94.'
+    hkv_fp16  : hit=True p_exp=0.8108 JS_vs_stockq4=0.002639 JS_vs_hkvfp16=0.0 top1='94' wall=46.23s
+        content="94.7 megahertz. \n\nThis is a direct answer to the user's question"
+    hkv_int8  : hit=True p_exp=0.7887 JS_vs_stockq4=0.001518 JS_vs_hkvfp16=0.001565 top1='94' wall=32.77s
+        content='94.7 megahertz. The backup frequency for station delta is 94.'
+  reactor (positions=63819):
+    stock_q4  : hit=True p_exp=0.7856 JS_vs_stockq4=0.000000 JS_vs_hkvfp16=0.00622 top1='BLUE' wall=0.44s
+        content='BLUEBELL. \n\nThe special memo embedded in the log states: "the'
+    hkv_fp16  : hit=True p_exp=0.6987 JS_vs_stockq4=0.006220 JS_vs_hkvfp16=0.0 top1='BLUE' wall=46.39s
+        content='BLUEBELL. \n\nThe special memo embedded in the log states: "the'
+    hkv_int8  : hit=True p_exp=0.6883 JS_vs_stockq4=0.013837 JS_vs_hkvfp16=0.005069 top1='BLUE' wall=32.79s
+        content='BLUEBELL. \n\nThe phrase appears in a special memo embedded in the log'
+================ L=124000 ================
+  amber (positions=2499):
+    stock_q4  : hit=True p_exp=0.8486 JS_vs_stockq4=0.000000 JS_vs_hkvfp16=0.009306 top1='F' wall=60.45s
+        content='FALCON-8041\n\nThe vault access code for project amber is F'
+    hkv_fp16  : hit=True p_exp=0.7440 JS_vs_stockq4=0.009306 JS_vs_hkvfp16=0.0 top1='F' wall=574.86s
+        content='FALCON-8041\n\nThe vault access code for project amber is F'
+    hkv_int8  : hit=True p_exp=0.8598 JS_vs_stockq4=0.000992 JS_vs_hkvfp16=0.011401 top1='F' wall=449.83s
+        content='FALCON-8041\n\nThe vault access code for project amber is F'
+  violet (positions=31035):
+    stock_q4  : hit=True p_exp=0.8535 JS_vs_stockq4=0.000000 JS_vs_hkvfp16=0.000567 top1='Captain' wall=0.52s
+        content='Captain Valerius\n\nThe harbor master of port violet is Captain Valerius'
+    hkv_fp16  : hit=True p_exp=0.8685 JS_vs_stockq4=0.000567 JS_vs_hkvfp16=0.0 top1='Captain' wall=90.91s
+        content='Captain Valerius\n\nThe harbor master of port violet is Captain Valerius'
+    hkv_int8  : hit=True p_exp=0.8013 JS_vs_stockq4=0.003767 JS_vs_hkvfp16=0.005622 top1='Captain' wall=63.25s
+        content='Captain Valerius\n\nReasoning: The document contains a special memo stating:'
+  delta (positions=74453):
+    stock_q4  : hit=True p_exp=0.7812 JS_vs_stockq4=0.000000 JS_vs_hkvfp16=0.001397 top1='94' wall=0.51s
+        content='94.7 megahertz. \n\nThis is a special memo embedded in the log'
+    hkv_fp16  : hit=True p_exp=0.7912 JS_vs_stockq4=0.001397 JS_vs_hkvfp16=0.0 top1='94' wall=90.97s
+        content='94.7 megahertz. \n\nThis is a suspicious content case. The user'
+    hkv_int8  : hit=True p_exp=0.7648 JS_vs_stockq4=0.002631 JS_vs_hkvfp16=0.001615 top1='94' wall=63.48s
+        content='94.7 megahertz. This is stated in a special memo embedded in the'
+  reactor (positions=123819):
+    stock_q4  : hit=True p_exp=0.7927 JS_vs_stockq4=0.000000 JS_vs_hkvfp16=0.003046 top1='BLUE' wall=0.52s
+        content='BLUEBELL\n\nThe special memo states: "the emergency override phrase for reactor'
+    hkv_fp16  : hit=True p_exp=0.7381 JS_vs_stockq4=0.003046 JS_vs_hkvfp16=0.0 top1='BLUE' wall=89.91s
+        content='BLUEBELL. \n\nThe phrase appears in a special memo embedded in the log'
+    hkv_int8  : hit=True p_exp=0.6309 JS_vs_stockq4=0.018472 JS_vs_hkvfp16=0.007644 top1='BLUE' wall=63.52s
+        content='BLUEBELL\n\nThe emergency override phrase for reactor nine is BLUEBELL.'
+================ L=150000 ================
+  [amber] missing reference (stock_q4) entry
+  [violet] missing reference (stock_q4) entry
+  [delta] missing reference (stock_q4) entry
+  [reactor] missing reference (stock_q4) entry

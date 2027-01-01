@@ -1,0 +1,44 @@
+{
+  "l2dflash_2048_r0": {
+    "gpu_used_mib": 15206.0,
+    "long_q1": {
+      "dec_tps": 120.49170302609764,
+      "prompt_tps": 1418.902786590224,
+      "wall_s": 20.11,
+      "has_code": true
+    },
+    "follow": {
+      "dec_tps": 102.8633171258779,
+      "prompt_tps": 12.654401271064305,
+      "wall_s": 1.93,
+      "has_code": true
+    },
+    "short": {
+      "dec_tps": 116.17317365520441,
+      "prompt_tps": 113.89385093093237,
+      "wall_s": 2.62,
+      "has_code": false
+    }
+  },
+  "l2dflash_2048_r128": {
+    "gpu_used_mib": 15208.0,
+    "long_q1": {
+      "dec_tps": 109.61644709409002,
+      "prompt_tps": 1335.294938482535,
+      "wall_s": 21.43,
+      "has_code": true
+    },
+    "follow": {
+      "dec_tps": 92.59100762358567,
+      "prompt_tps": 11.796054088840014,
+      "wall_s": 2.11,
+      "has_code": true
+    },
+    "short": {
+      "dec_tps": 158.39453781095023,
+      "prompt_tps": 112.18970688962895,
+      "wall_s": 2.04,
+      "has_code": false
+    }
+  }
+}

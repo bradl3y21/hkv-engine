@@ -1,0 +1,11 @@
+UTC timestamp of run: 2027-01-01T10:00:02.606853Z
+Command: C:\Users\<you>\Documents\Default Project\hkv-engine\build\bin\test-tiered-cache.exe
+test-tiered-cache.exe SHA-256: a720206cdd9c40a4f03ce32aa7c30b9053e0838d9e322ef517153201de064aa5
+llama-server.exe SHA-256 (tested binary): f69a146ca3880dd940a3bf4b4e2f54fb838a3b83d5bd34e546e8aa6f9545a545
+Exit code: 0
+
+stdout:
+test-tiered-cache: all checks passed
+
+stderr:
+

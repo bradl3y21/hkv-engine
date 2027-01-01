@@ -1,0 +1,40 @@
+bay alpha (expected KX-4821):
+  stock_f16  hit=True p_kx=0.8088 first_line='KX-4821'
+  stock_q4   hit=True p_kx=0.8514 first_line='KX-4821'
+  hkv_fp16   hit=True p_kx=0.8088 first_line='KX-4821'
+  hkv_int8   hit=True p_kx=0.8091 first_line='KX-4821'
+bay bravo (expected KX-4827):
+  stock_f16  hit=True p_kx=0.8458 first_line='KX-4827'
+  stock_q4   hit=True p_kx=0.8864 first_line='KX-4827'
+  hkv_fp16   hit=True p_kx=0.8458 first_line='KX-4827'
+  hkv_int8   hit=True p_kx=0.8476 first_line='KX-4827'
+bay charlie (expected KX-4812):
+  stock_f16  hit=True p_kx=0.8269 first_line='KX-4812'
+  stock_q4   hit=True p_kx=0.8779 first_line='KX-4812'
+  hkv_fp16   hit=True p_kx=0.8269 first_line='KX-4812'
+  hkv_int8   hit=True p_kx=0.8231 first_line='KX-4812'
+bay delta (expected KX-4871):
+  stock_f16  hit=True p_kx=0.8212 first_line='KX-4871'
+  stock_q4   hit=True p_kx=0.8538 first_line='KX-4871'
+  hkv_fp16   hit=True p_kx=0.8212 first_line='KX-4871'
+  hkv_int8   hit=True p_kx=0.8105 first_line='KX-4871'
+bay echo (expected KX-4129):
+  stock_f16  hit=True p_kx=0.8261 first_line='KX-4129'
+  stock_q4   hit=True p_kx=0.8665 first_line='KX-4129'
+  hkv_fp16   hit=True p_kx=0.8261 first_line='KX-4129'
+  hkv_int8   hit=True p_kx=0.8242 first_line='KX-4129'
+bay foxtrot (expected KX-4219):
+  stock_f16  hit=True p_kx=0.7856 first_line='KX-4219'
+  stock_q4   hit=True p_kx=0.8380 first_line='KX-4219'
+  hkv_fp16   hit=True p_kx=0.7856 first_line='KX-4219'
+  hkv_int8   hit=True p_kx=0.7975 first_line='KX-4219'
+bay golf (expected KX-4811):
+  stock_f16  hit=True p_kx=0.8382 first_line='KX-4811'
+  stock_q4   hit=True p_kx=0.8500 first_line='KX-4811'
+  hkv_fp16   hit=True p_kx=0.8382 first_line='KX-4811'
+  hkv_int8   hit=True p_kx=0.8385 first_line='KX-4811'
+bay hotel (expected KX-4817):
+  stock_f16  hit=True p_kx=0.8059 first_line='KX-4817'
+  stock_q4   hit=True p_kx=0.8844 first_line='KX-4817'
+  hkv_fp16   hit=True p_kx=0.8059 first_line='KX-4817'
+  hkv_int8   hit=True p_kx=0.7939 first_line='KX-4817'

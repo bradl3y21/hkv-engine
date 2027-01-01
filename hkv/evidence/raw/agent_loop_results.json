@@ -1,0 +1,193 @@
+{
+  "full_stock": {
+    "raw_recall_label": false,
+    "raw_recall_meta": false,
+    "main_turns": 9,
+    "main_prompt_n": 41297,
+    "main_wall_s": 65.88,
+    "main_gate_pass": true,
+    "main_chat_only_pass": true,
+    "main_detail": {
+      "meta_ok": true,
+      "label_ok": true,
+      "test_out": "..\n----------------------------------------------------------------------\nRan 2 tests in 0.000s\n\nOK\n"
+    },
+    "partial_review": {
+      "verdict": {
+        "pass": true,
+        "issues": ""
+      },
+      "fix_turns": 3,
+      "wall_s": 40.25,
+      "prompt_n_used": 43826,
+      "gate_pass": true,
+      "chat_only_pass": true,
+      "detail": {
+        "meta_ok": true,
+        "label_ok": true,
+        "test_out": "..\n----------------------------------------------------------------------\nRan 2 tests in 0.000s\n\nOK\n"
+      }
+    },
+    "full_review": {
+      "verdict": {
+        "pass": true,
+        "issues": ""
+      },
+      "fix_turns": 3,
+      "wall_s": 37.15,
+      "prompt_n_used": 43866,
+      "gate_pass": true,
+      "chat_only_pass": true,
+      "detail": {
+        "meta_ok": true,
+        "label_ok": true,
+        "test_out": "..\n----------------------------------------------------------------------\nRan 2 tests in 0.000s\n\nOK\n"
+      }
+    },
+    "compactions": []
+  },
+  "compaction": {
+    "raw_recall_label": false,
+    "raw_recall_meta": false,
+    "main_turns": 7,
+    "main_prompt_n": 43759,
+    "main_wall_s": 67.56,
+    "main_gate_pass": true,
+    "main_chat_only_pass": true,
+    "main_detail": {
+      "meta_ok": true,
+      "label_ok": true,
+      "test_out": "..\n----------------------------------------------------------------------\nRan 2 tests in 0.000s\n\nOK\n"
+    },
+    "partial_review": {
+      "verdict": {
+        "pass": true,
+        "issues": ""
+      },
+      "fix_turns": 3,
+      "wall_s": 19.76,
+      "prompt_n_used": 4228,
+      "gate_pass": true,
+      "chat_only_pass": true,
+      "detail": {
+        "meta_ok": true,
+        "label_ok": true,
+        "test_out": "..\n----------------------------------------------------------------------\nRan 2 tests in 0.000s\n\nOK\n"
+      }
+    },
+    "full_review": {
+      "verdict": {
+        "pass": true,
+        "issues": ""
+      },
+      "fix_turns": 3,
+      "wall_s": 16.68,
+      "prompt_n_used": 4268,
+      "gate_pass": true,
+      "chat_only_pass": true,
+      "detail": {
+        "meta_ok": true,
+        "label_ok": true,
+        "test_out": "..\n----------------------------------------------------------------------\nRan 2 tests in 0.000s\n\nOK\n"
+      }
+    },
+    "compactions": [
+      {
+        "after_step": 5,
+        "wall_s": 15.5,
+        "prompt_n": 1064
+      }
+    ]
+  },
+  "tiered_full": {
+    "raw_recall_label": false,
+    "raw_recall_meta": false,
+    "main_turns": 9,
+    "main_prompt_n": 42189,
+    "main_wall_s": 106.76,
+    "main_gate_pass": true,
+    "main_chat_only_pass": true,
+    "main_detail": {
+      "meta_ok": true,
+      "label_ok": true,
+      "test_out": "..\n----------------------------------------------------------------------\nRan 2 tests in 0.000s\n\nOK\n"
+    },
+    "partial_review": {
+      "verdict": {},
+      "fix_turns": 3,
+      "wall_s": 47.06,
+      "prompt_n_used": 44717,
+      "gate_pass": true,
+      "chat_only_pass": true,
+      "detail": {
+        "meta_ok": true,
+        "label_ok": true,
+        "test_out": "..\n----------------------------------------------------------------------\nRan 2 tests in 0.000s\n\nOK\n"
+      }
+    },
+    "full_review": {
+      "verdict": {
+        "pass": true,
+        "issues": ""
+      },
+      "fix_turns": 3,
+      "wall_s": 39.01,
+      "prompt_n_used": 44757,
+      "gate_pass": true,
+      "chat_only_pass": true,
+      "detail": {
+        "meta_ok": true,
+        "label_ok": true,
+        "test_out": "..\n----------------------------------------------------------------------\nRan 2 tests in 0.000s\n\nOK\n"
+      }
+    },
+    "compactions": []
+  },
+  "tiered_l2": {
+    "raw_recall_label": false,
+    "raw_recall_meta": false,
+    "main_turns": 9,
+    "main_prompt_n": 41266,
+    "main_wall_s": 79.21,
+    "main_gate_pass": true,
+    "main_chat_only_pass": true,
+    "main_detail": {
+      "meta_ok": true,
+      "label_ok": true,
+      "test_out": "..\n----------------------------------------------------------------------\nRan 2 tests in 0.000s\n\nOK\n"
+    },
+    "partial_review": {
+      "verdict": {
+        "pass": true,
+        "issues": ""
+      },
+      "fix_turns": 3,
+      "wall_s": 57.82,
+      "prompt_n_used": 43850,
+      "gate_pass": true,
+      "chat_only_pass": true,
+      "detail": {
+        "meta_ok": true,
+        "label_ok": true,
+        "test_out": "..\n----------------------------------------------------------------------\nRan 2 tests in 0.000s\n\nOK\n"
+      }
+    },
+    "full_review": {
+      "verdict": {
+        "pass": true,
+        "issues": ""
+      },
+      "fix_turns": 3,
+      "wall_s": 59.12,
+      "prompt_n_used": 43890,
+      "gate_pass": true,
+      "chat_only_pass": true,
+      "detail": {
+        "meta_ok": true,
+        "label_ok": true,
+        "test_out": "..\n----------------------------------------------------------------------\nRan 2 tests in 0.000s\n\nOK\n"
+      }
+    },
+    "compactions": []
+  }
+}

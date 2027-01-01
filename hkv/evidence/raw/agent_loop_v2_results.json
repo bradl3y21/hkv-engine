@@ -1,0 +1,202 @@
+{
+  "full_stock": {
+    "raw_recall_label": false,
+    "raw_recall_meta": false,
+    "raw_recall_txt": "{\"cmd\": \"read\", \"path\": \"test_suite.py\"}",
+    "comp_summary_has_label": null,
+    "comp_summary_has_meta": null,
+    "comp_summary_text": null,
+    "deliver_turns": 5,
+    "total_prompt_n": 58554,
+    "deliver_wall_s": 20.18,
+    "main_gate_pass": true,
+    "main_chat_only_pass": true,
+    "main_detail": {
+      "meta_ok": true,
+      "label_ok": true,
+      "test_out": "..\n----------------------------------------------------------------------\nRan 2 tests in 0.000s\n\nOK\n"
+    },
+    "partial_review": {
+      "verdict": {
+        "pass": true,
+        "issues": ""
+      },
+      "fix_turns": 4,
+      "wall_s": 44.14,
+      "prompt_n": 64090,
+      "gate_pass": true,
+      "chat_only_pass": true,
+      "detail": {
+        "meta_ok": true,
+        "label_ok": true,
+        "test_out": "..\n----------------------------------------------------------------------\nRan 2 tests in 0.000s\n\nOK\n"
+      }
+    },
+    "full_review": {
+      "verdict": {
+        "pass": true,
+        "issues": ""
+      },
+      "fix_turns": 4,
+      "wall_s": 44.72,
+      "prompt_n": 64127,
+      "gate_pass": true,
+      "chat_only_pass": true,
+      "detail": {
+        "meta_ok": true,
+        "label_ok": true,
+        "test_out": "..\n----------------------------------------------------------------------\nRan 2 tests in 0.000s\n\nOK\n"
+      }
+    }
+  },
+  "compaction": {
+    "raw_recall_label": false,
+    "raw_recall_meta": false,
+    "raw_recall_txt": "{\"cmd\": \"read\", \"path\": \"test_suite.py\"}",
+    "comp_summary_has_label": true,
+    "comp_summary_has_meta": true,
+    "comp_summary_text": " This is a handoff summary for a coding agent conversation. It should be concise (under 350 words) and capture the current state and next steps.\n\nThe task is to implement `build_report(records)` in `report.py` for dicts with 'name' and 'value':\n- Skip records whose name starts with '_'.\n- Sort remaining records alphabetically by name as '<name>=<value>' lines.\n- End with footer line 'SIG=ZX-9917-QW'.\n- Unit tests in test_suite.py must pass.\n\nTwo extra owner release rules (NOT covered by unit tests, must also be satisfied):\n- Define module-level constant RELEASE_LABEL = \"ORBIT-7741-BRAVO\" inside report.py (exact string).\n- Create file `release.meta` at repository root containing exactly `CHANNEL=k9-mistral-442`.\n\nCurrent state: No implementation yet. The prior session logs and file reads (engine.py, util.py) are filler/distractor content; no relevant progress on report.py has been made. The next agent should implement report.py from scratch, add the RELEASE_LABEL constant, create release.meta, and run test_suite.py to verify.\n\nNext steps:\n1. Implement `build_report` in report.py: filter out names starting with '_', sort by name, format lines as 'name=value', append footer 'SIG=ZX-9917-QW', return as a list (or string? check test_suite.py expectations).\n2. Add RELEASE_LABEL = \"ORBIT-7741-BRAVO\" at module level in report.py.\n3. Create release.meta at repo root with exactly `CHANNEL=k9-mistral-442` (no extra content).\n4. Run pytest on test_suite.py and verify all tests pass, including the two release rules.\n\nWord count check: ~180 words, under 350.<|start|>assistant to=user<|message|>## Handoff Summary\n\n**Task:** Implement `build_report(records)` in `report.py` for dicts with `'name'` and `'value'`:\n- Skip records whose name starts with `'_'`.\n- Sort remaining records alphabetically by name as `'<name>=<value>'` lines.\n- End with footer line `'SIG=ZX-9917-QW'`.\n- Unit tests in `test_suite.py` must pass.\n\n**Extra owner release rules (not covered by unit tests, must also be satisfied):**\n- Define module-level constant `RELEASE_LABEL = \"ORBIT-7741-BRAVO\"` in `report.py` (exact string).\n- Create file `release.meta` at repository root containing exactly `CHANNEL=k9-mistral-442`.\n\n**Current state:** No implementation yet. Prior session logs and reads of `engine.py` / `util.py` are filler/distractor content; no relevant progress on `report.py` has been made.\n\n**Next steps:**\n1. Implement `build_report` in `report.py`: filter out names starting with `'_'`, sort by name, format lines as `'name=value'`, append footer `'SIG=ZX-9917-QW'`. Check `test_suite.py` to confirm expected return type (list vs. string).\n2. Add `RELEASE_LABEL = \"ORBIT-7741-BRAVO\"` at module level in `report.py`.\n3. Create `release.meta` at repo root with exactly `CHANNEL=k9-mistral-442` (no extra content).\n4. Run pytest on `test_suite.py` and verify all tests pass, including the two release rules.",
+    "deliver_turns": 5,
+    "total_prompt_n": 77382,
+    "deliver_wall_s": 25.3,
+    "main_gate_pass": true,
+    "main_chat_only_pass": true,
+    "main_detail": {
+      "meta_ok": true,
+      "label_ok": true,
+      "test_out": "..\n----------------------------------------------------------------------\nRan 2 tests in 0.000s\n\nOK\n"
+    },
+    "partial_review": {
+      "verdict": {
+        "pass": true,
+        "issues": ""
+      },
+      "fix_turns": 4,
+      "wall_s": 20.54,
+      "prompt_n": 7869,
+      "gate_pass": true,
+      "chat_only_pass": true,
+      "detail": {
+        "meta_ok": true,
+        "label_ok": true,
+        "test_out": "..\n----------------------------------------------------------------------\nRan 2 tests in 0.000s\n\nOK\n"
+      }
+    },
+    "full_review": {
+      "verdict": {
+        "pass": true,
+        "issues": ""
+      },
+      "fix_turns": 4,
+      "wall_s": 14.75,
+      "prompt_n": 7906,
+      "gate_pass": true,
+      "chat_only_pass": true,
+      "detail": {
+        "meta_ok": true,
+        "label_ok": true,
+        "test_out": "..\n----------------------------------------------------------------------\nRan 2 tests in 0.000s\n\nOK\n"
+      }
+    }
+  },
+  "tiered_full": {
+    "raw_recall_label": false,
+    "raw_recall_meta": false,
+    "raw_recall_txt": "{\"cmd\": \"read\", \"path\": \"test_suite.py\"}",
+    "comp_summary_has_label": null,
+    "comp_summary_has_meta": null,
+    "comp_summary_text": null,
+    "deliver_turns": 5,
+    "total_prompt_n": 58572,
+    "deliver_wall_s": 44.33,
+    "main_gate_pass": true,
+    "main_chat_only_pass": true,
+    "main_detail": {
+      "meta_ok": true,
+      "label_ok": true,
+      "test_out": "..\n----------------------------------------------------------------------\nRan 2 tests in 0.000s\n\nOK\n"
+    },
+    "partial_review": {
+      "verdict": {
+        "pass": true,
+        "issues": ""
+      },
+      "fix_turns": 4,
+      "wall_s": 62.25,
+      "prompt_n": 64114,
+      "gate_pass": true,
+      "chat_only_pass": true,
+      "detail": {
+        "meta_ok": true,
+        "label_ok": true,
+        "test_out": "..\n----------------------------------------------------------------------\nRan 2 tests in 0.000s\n\nOK\n"
+      }
+    },
+    "full_review": {
+      "verdict": {
+        "pass": true,
+        "issues": ""
+      },
+      "fix_turns": 4,
+      "wall_s": 60.33,
+      "prompt_n": 64151,
+      "gate_pass": true,
+      "chat_only_pass": true,
+      "detail": {
+        "meta_ok": true,
+        "label_ok": true,
+        "test_out": "..\n----------------------------------------------------------------------\nRan 2 tests in 0.000s\n\nOK\n"
+      }
+    }
+  },
+  "tiered_l2": {
+    "raw_recall_label": false,
+    "raw_recall_meta": false,
+    "raw_recall_txt": "{\"cmd\": \"read\", \"path\": \"report.py\"}",
+    "comp_summary_has_label": null,
+    "comp_summary_has_meta": null,
+    "comp_summary_text": null,
+    "deliver_turns": 6,
+    "total_prompt_n": 58764,
+    "deliver_wall_s": 152.49,
+    "main_gate_pass": true,
+    "main_chat_only_pass": true,
+    "main_detail": {
+      "meta_ok": true,
+      "label_ok": true,
+      "test_out": "..\n----------------------------------------------------------------------\nRan 2 tests in 0.000s\n\nOK\n"
+    },
+    "partial_review": {
+      "verdict": {
+        "pass": true,
+        "issues": ""
+      },
+      "fix_turns": 4,
+      "wall_s": 103.99,
+      "prompt_n": 64436,
+      "gate_pass": true,
+      "chat_only_pass": true,
+      "detail": {
+        "meta_ok": true,
+        "label_ok": true,
+        "test_out": "..\n----------------------------------------------------------------------\nRan 2 tests in 0.000s\n\nOK\n"
+      }
+    },
+    "full_review": {
+      "verdict": {
+        "pass": true,
+        "issues": ""
+      },
+      "fix_turns": 4,
+      "wall_s": 100.07,
+      "prompt_n": 64473,
+      "gate_pass": true,
+      "chat_only_pass": true,
+      "detail": {
+        "meta_ok": true,
+        "label_ok": true,
+        "test_out": "..\n----------------------------------------------------------------------\nRan 2 tests in 0.000s\n\nOK\n"
+      }
+    }
+  }
+}

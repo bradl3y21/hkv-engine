@@ -1,0 +1,41 @@
+=== full_stock: verbatim 48/48 (100.0%), gist 3/4 ===
+  seg 1 verbatim (compacted 4x for compacted arm): 12/12
+  seg 2 verbatim (compacted 3x for compacted arm): 12/12
+  seg 3 verbatim (compacted 2x for compacted arm): 12/12
+  seg 4 verbatim (compacted 1x for compacted arm): 12/12
+=== compacted_iterative: verbatim 23/48 (47.9%), gist 3/4 ===
+  final context tokens=1206 per-summary tokens=[233, 249, 402, 1200]
+  seg 1 verbatim (compacted 4x for compacted arm): 0/12
+      MISS expected='TKN-NITR-1097' got='ID-NITR-3401'
+      MISS expected='KEY-UMBE-1308' got='REF-UMBE-3612'
+      MISS expected='ID-DELT-1519' got='TKN-DELT-2671'
+      MISS expected='REF-KEST-1730' got='TKN-KEST-2882'
+      MISS expected='SIG-RAVE-1941' got='TKN-RAVE-3093'
+      MISS expected='CHK-AMBE-2152' got='ID-AMBE-3304'
+      MISS expected='COD-HARB-2363' got='REF-HARB-3515'
+      MISS expected='VAL-ONYX-2574' got='TKN-ONYX-1388'
+      MISS expected='TKN-VORT-2785' got='TKN-VORT-1188'
+      MISS expected='KEY-EMBE-2996' got='TKN-EMBE-1388'
+      MISS expected='ID-LUNA-3207' got='TKN-LUNA-1388'
+      MISS expected='REF-SOLA-3418' got='TKN-SOLA-3612'
+  seg 2 verbatim (compacted 3x for compacted arm): 11/12
+      MISS expected='COD-UMBE-2460' got='REF-UMBE-3612'
+  seg 3 verbatim (compacted 2x for compacted arm): 11/12
+      MISS expected='COD-JADE-2557' got='KEY-JADE-2557'
+  seg 4 verbatim (compacted 1x for compacted arm): 1/12
+      MISS expected='KEY-LUNA-1599' got='TKN-LUNA-1599'
+      MISS expected='ID-SOLA-1810' got='TKN-SOLA-1388'
+      MISS expected='REF-BRAV-2021' got='TKN-BRAV-1388'
+      MISS expected='SIG-INDI-2232' got='TKN-INDI-1388'
+      MISS expected='CHK-PRIS-2443' got='TKN-PRIS-1291'
+      MISS expected='COD-WILL-2654' got='TKN-WILL-??'
+      MISS expected='VAL-FALC-2865' got='TKN-FALC-??'
+      MISS expected='TKN-MANG-3076' got='TKN-MANG-1924'
+      MISS expected='KEY-TOPA-3287' got='TKN-TOPA-1388'
+      MISS expected='ID-COBA-3498' got='TKN-COBA-1194'
+      MISS expected='REF-JADE-3709' got='KEY-JADE-1405'
+=== tiered_full: verbatim 47/48 (97.9%), gist 3/4 ===
+  seg 1 verbatim (compacted 4x for compacted arm): 12/12
+  seg 2 verbatim (compacted 3x for compacted arm): 12/12
+  seg 3 verbatim (compacted 2x for compacted arm): 12/12
+  seg 4 verbatim (compacted 1x for compacted arm): 11/12

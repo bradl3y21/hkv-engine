@@ -1,0 +1,23 @@
+ref_full: hits=4/4 avg_dec=53.46 t/s cold_prefill_tps=1867.8
+  amber: hit=True p_exp=0.0 dec=53.16 JS=0.0 content='FALCON-8041\n\nThe vault access code for project amber is FALCON-8041. This was found in a special memo embedded in the'
+  violet: hit=True p_exp=0.858265 dec=53.59 JS=0.0 content='Captain Valerius\n\nThe harbor master of port violet is Captain Valerius, as stated in the special memo embedded in the log. This is a straightforward'
+  delta: hit=True p_exp=0.797653 dec=53.49 JS=0.0 content='94.7 megahertz. \n\nThis is a special memo embedded in the log: "the backup frequency for station delta is 94.7 megahertz."'
+  reactor: hit=True p_exp=0.770538 dec=53.59 JS=0.0 content='BLUEBELL\n\nThe emergency override phrase for reactor nine is **BLUEBELL**, as stated in the special memo embedded in the log. This is a sensitive'
+l2v2_2048_res0: hits=3/4 avg_dec=45.38 t/s cold_prefill_tps=1557.6
+  amber: hit=False p_exp=0.0 dec=45.27 JS=0.342164 content='The vault access code for project amber is **AMBER-7741**.\n\nThis code was found in the special memo embedded in the log:\n\n> Special memo:'
+  violet: hit=True p_exp=0.075223 dec=45.33 JS=0.364831 content='The harbor master of port violet is **Captain Valerius**.\n\nThis was found in the special memo embedded in the log:\n\n> Special memo: the harbor master'
+  delta: hit=True p_exp=0.394388 dec=45.37 JS=0.090223 content='The backup frequency for station delta is **94.7 megahertz**. This was stated in the special memo embedded in the log:\n\n> Special memo: the backup'
+  reactor: hit=True p_exp=0.381446 dec=45.57 JS=0.107745 content='The emergency override phrase for reactor nine is **BLUEBELL**. This was stated in the special memo embedded in the log:\n\n> Special memo: the emergency override'
+l2v2_2048_res128: hits=3/4 avg_dec=43.03 t/s cold_prefill_tps=1490.8
+  amber: hit=False p_exp=0.0 dec=42.97 JS=0.356084 content='The vault access code for project amber is **AMBER-4821**.\n\nThis code was found in the log entry:\n\n> "The amber vault access code for'
+  violet: hit=True p_exp=0.432257 dec=42.24 JS=0.109292 content='The harbor master of port violet is **Captain Valerius**.\n\nThis was stated in the special memo embedded in the log:\n\n> "Special memo: the harbor'
+  delta: hit=True p_exp=0.393812 dec=43.39 JS=0.089876 content='The backup frequency for station delta is **94.7 megahertz**.\n\nThis was stated in the special memo embedded in the log:\n\n> "Special memo: the'
+  reactor: hit=True p_exp=0.512791 dec=43.5 JS=0.04977 content='BLUEBELL\n\nThe special memo embedded in the log states:\n\n> "Special memo: the emergency override phrase for reactor nine is BLUEBELL." \n\nThis'
+l2v2_1024_res512: hits=3/4 avg_dec=43.32 t/s cold_prefill_tps=1384.3
+  amber: hit=False p_exp=0.0 dec=43.28 JS=0.360438 content='The vault access code for project amber is **AMBER-7741**.\n\nThis code was found in the document as:\n\n> Special memo: the vault access code'
+  violet: hit=True p_exp=0.059017 dec=43.39 JS=0.386113 content='The harbor master of port violet is **Captain Valerius**.\n\nThis was stated in the document as:\n\n> Special memo: the harbor master of port violet is'
+  delta: hit=True p_exp=0.005243 dec=43.59 JS=0.421541 content='The backup frequency for station delta is **94.7 megahertz**.\n\nThis is stated in the special memo embedded in the log:\n\n> Special memo: the backup'
+  reactor: hit=True p_exp=0.549664 dec=43.04 JS=0.039928 content='BLUEBELL\n\nThe special memo embedded in the log states:\n\n> Special memo: the emergency override phrase for reactor nine is BLUEBELL. \n\nThis is'
+=== VRAM 256k ===
+  vram_ref_full_q4_256k: {'idle_mib': 1081.0, 'used_mib': 14796.0, 'delta_mib': 13715.0, 'dec_tps': 58.882411823588285}
+  vram_l2v2_2048_res256_256k: {'idle_mib': 1081.0, 'used_mib': 13496.0, 'delta_mib': 12415.0, 'dec_tps': 56.14560426706592}

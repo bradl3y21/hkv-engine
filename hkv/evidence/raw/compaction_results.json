@@ -1,0 +1,661 @@
+{
+  "full_stock": {
+    "answers": [
+      {
+        "kind": "verbatim",
+        "seg": 1,
+        "key": "gateway_token",
+        "expected": "ZT-8QW2ER-9917",
+        "content": "ZT-8QW2ER-9917",
+        "hit": true,
+        "wall_s": 39.92,
+        "prompt_n": 81228
+      },
+      {
+        "kind": "verbatim",
+        "seg": 1,
+        "key": "manifest_path",
+        "expected": "worker_manifest_4193.json",
+        "content": "worker_manifest_4193.json",
+        "hit": true,
+        "wall_s": 0.27,
+        "prompt_n": 29
+      },
+      {
+        "kind": "verbatim",
+        "seg": 1,
+        "key": "err_code",
+        "expected": "ZX-40917-PLUM",
+        "content": "ZX-40917-PLUM",
+        "hit": true,
+        "wall_s": 0.26,
+        "prompt_n": 27
+      },
+      {
+        "kind": "verbatim",
+        "seg": 1,
+        "key": "shard_key",
+        "expected": "639-ABC-77",
+        "content": "639-ABC-77",
+        "hit": true,
+        "wall_s": 0.24,
+        "prompt_n": 28
+      },
+      {
+        "kind": "gist",
+        "seg": 1,
+        "key": "gist_1",
+        "expected": "outbox",
+        "content": "event-sourcing with PostgreSQL outbox",
+        "hit": true,
+        "wall_s": 0.3,
+        "prompt_n": 28
+      },
+      {
+        "kind": "verbatim",
+        "seg": 2,
+        "key": "build_tag",
+        "expected": "SIG-44BN7Q-2210",
+        "content": "SIG-44BN7Q-2210",
+        "hit": true,
+        "wall_s": 0.32,
+        "prompt_n": 27
+      },
+      {
+        "kind": "verbatim",
+        "seg": 2,
+        "key": "cfg_flag",
+        "expected": "--strict-page-quota-928",
+        "content": "--strict-page-quota-928",
+        "hit": true,
+        "wall_s": 0.28,
+        "prompt_n": 25
+      },
+      {
+        "kind": "verbatim",
+        "seg": 2,
+        "key": "db_conn",
+        "expected": "16483",
+        "content": "16483",
+        "hit": true,
+        "wall_s": 0.18,
+        "prompt_n": 31
+      },
+      {
+        "kind": "verbatim",
+        "seg": 2,
+        "key": "nonce",
+        "expected": "NONCE-P8M3V6-5521",
+        "content": "NONCE-P8M3V6-5521",
+        "hit": true,
+        "wall_s": 0.36,
+        "prompt_n": 28
+      },
+      {
+        "kind": "gist",
+        "seg": 2,
+        "key": "gist_2",
+        "expected": "gRPC",
+        "content": "gRPC over HTTP/2",
+        "hit": true,
+        "wall_s": 0.26,
+        "prompt_n": 32
+      },
+      {
+        "kind": "verbatim",
+        "seg": 3,
+        "key": "crate_hash",
+        "expected": "a91f0c7e44b2",
+        "content": "a91f0c7e44b2",
+        "hit": true,
+        "wall_s": 0.36,
+        "prompt_n": 31
+      },
+      {
+        "kind": "verbatim",
+        "seg": 3,
+        "key": "queue_name",
+        "expected": "lane_pulsar_north_07",
+        "content": "lane_pulsar_north_07",
+        "hit": true,
+        "wall_s": 0.27,
+        "prompt_n": 24
+      },
+      {
+        "kind": "verbatim",
+        "seg": 3,
+        "key": "timeout",
+        "expected": "38417",
+        "content": "38417",
+        "hit": true,
+        "wall_s": 0.17,
+        "prompt_n": 25
+      },
+      {
+        "kind": "verbatim",
+        "seg": 3,
+        "key": "probe_id",
+        "expected": "PRB-7731-KIT-06",
+        "content": "PRB-7731-KIT-06",
+        "hit": true,
+        "wall_s": 0.32,
+        "prompt_n": 24
+      },
+      {
+        "kind": "gist",
+        "seg": 3,
+        "key": "gist_3",
+        "expected": "Sentinel",
+        "content": "Redis Sentinel quorum",
+        "hit": true,
+        "wall_s": 0.19,
+        "prompt_n": 28
+      },
+      {
+        "kind": "verbatim",
+        "seg": 4,
+        "key": "vault_pin",
+        "expected": "LP-5029-QQZ",
+        "content": "LP-5029-QQZ",
+        "hit": true,
+        "wall_s": 0.27,
+        "prompt_n": 28
+      },
+      {
+        "kind": "verbatim",
+        "seg": 4,
+        "key": "env_var",
+        "expected": "HKV_SPILL_MODE_441",
+        "content": "HKV_SPILL_MODE_441",
+        "hit": true,
+        "wall_s": 0.28,
+        "prompt_n": 30
+      },
+      {
+        "kind": "verbatim",
+        "seg": 4,
+        "key": "cert_fp",
+        "expected": "9E:41:BB:77:C3",
+        "content": "9E:41:BB:77:C3",
+        "hit": true,
+        "wall_s": 0.34,
+        "prompt_n": 28
+      },
+      {
+        "kind": "verbatim",
+        "seg": 4,
+        "key": "ticket",
+        "expected": "INC-884120",
+        "content": "INC-884120",
+        "hit": true,
+        "wall_s": 0.23,
+        "prompt_n": 30
+      },
+      {
+        "kind": "gist",
+        "seg": 4,
+        "key": "gist_4",
+        "expected": "blue-green",
+        "content": "The rollout strategy is a blue-green cutover with 15-minute canary checks.",
+        "hit": true,
+        "wall_s": 0.5,
+        "prompt_n": 26
+      }
+    ],
+    "qa_total_prompt_n": 81757,
+    "context_tokens": 81197
+  },
+  "compaction_details": [
+    {
+      "seg": 1,
+      "summary_chars": 852,
+      "summary_tokens": 234,
+      "summary_text": "## Session Summary\n\n### Key Decisions / Facts Preserved\n\n- **Staging gateway API key:** `ZT-8QW2ER-9917`\n- **Worker manifest:** `worker_manifest_4193.json` in release 7\n- **Importer error:** `ZX-40917-PLUM` raised twice yesterday\n- **Billing rewrite decision:** event-sourcing with PostgreSQL outbox\n- **Shard nine partition key:** `639-ABC-77`\n\n### Trace Activity (seg1, #0\u2013#519)\n\nAll 520 trace entries reported `status ok`. Activity covered six files:\n\n- `src/net/session_pool.cpp`\n- `tools/worker/pipeline.rs`\n- `internal/auth/token.go`\n- `libs/compress/lz4.rs`\n- `src/kv/arena.cc`\n- `scripts/migrate.py`\n\nOperations included: reloaded, validated, indexed, scanned, patched, uploaded, compiled, linked, parsed. Workers ranged 1\u201348; heap usage up to ~4075 KiB; durations 1\u2013478 ms.\n\nNo errors, failures, or pending tasks were recorded in this segment.",
+      "wall_s": 13.14
+    },
+    {
+      "seg": 2,
+      "summary_chars": 1386,
+      "summary_tokens": 389,
+      "summary_text": "## Session Summary\n\n### Key Decisions / Facts Preserved\n\n- **Staging gateway API key:** `ZT-8QW2ER-9917`\n- **Worker manifest:** `worker_manifest_4193.json` in release 7\n- **Importer error:** `ZX-40917-PLUM` raised twice yesterday\n- **Billing rewrite decision:** event-sourcing with PostgreSQL outbox\n- **Shard nine partition key:** `639-ABC-77`\n- **Release signing tag:** `SIG-44BN7Q-2210`\n- **Scheduler test flag:** `--strict-page-quota-928`\n- **Read replica pool:** TCP port `16483`, pool size `73`\n- **RPC layer decision:** replace custom RPC layer with gRPC over HTTP/2\n- **Test fixture nonce:** `NONCE-P8M3V6-5521`\n\n### Trace Activity (seg1, #0\u2013#519)\n\nAll 520 trace entries reported `status ok`. Activity covered six files:\n\n- `src/net/session_pool.cpp`\n- `tools/worker/pipeline.rs`\n- `internal/auth/token.go`\n- `libs/compress/lz4.rs`\n- `src/kv/arena.cc`\n- `scripts/migrate.py`\n\nOperations included: reloaded, validated, indexed, scanned, patched, uploaded, compiled, linked, parsed. Workers ranged 1\u201348; heap usage up to ~4075 KiB; durations 1\u2013478 ms.\n\nNo errors, failures, or pending tasks were recorded in this segment.\n\n### Trace Activity (seg2, #0\u2013#519)\n\nAll 520 trace entries reported `status ok`. Same six files and operations as seg1. Workers ranged 1\u201348; heap usage up to ~4095 KiB; durations 1\u2013480 ms.\n\nNo errors, failures, or pending tasks were recorded in this segment.",
+      "wall_s": 16.03
+    },
+    {
+      "seg": 3,
+      "summary_chars": 1955,
+      "summary_tokens": 548,
+      "summary_text": "## Session Summary\n\n### Key Decisions / Facts Preserved\n\n- **Staging gateway API key:** `ZT-8QW2ER-9917`\n- **Worker manifest:** `worker_manifest_4193.json` in release 7\n- **Importer error:** `ZX-40917-PLUM` raised twice yesterday\n- **Billing rewrite decision:** event-sourcing with PostgreSQL outbox\n- **Shard nine partition key:** `639-ABC-77`\n- **Release signing tag:** `SIG-44BN7Q-2210`\n- **Scheduler test flag:** `--strict-page-quota-928`\n- **Read replica pool:** TCP port `16483`, pool size `73`\n- **RPC layer decision:** replace custom RPC layer with gRPC over HTTP/2\n- **Test fixture nonce:** `NONCE-P8M3V6-5521`\n- **Checksum sheet:** package `alpine-bundle` sha256 prefix `a91f0c7e44b2`\n- **Queue config:** priority lane name `lane_pulsar_north_07`\n- **Timeout config:** watchdog timeout `38417 ms`\n- **Session state failover decision:** Redis Sentinel quorum\n- **Probe config:** synthetic probe ID `PRB-7731-KIT-06`\n\n### Trace Activity (seg1, #0\u2013#519)\n\nAll 520 trace entries reported `status ok`. Activity covered six files:\n\n- `src/net/session_pool.cpp`\n- `tools/worker/pipeline.rs`\n- `internal/auth/token.go`\n- `libs/compress/lz4.rs`\n- `src/kv/arena.cc`\n- `scripts/migrate.py`\n\nOperations included: reloaded, validated, indexed, scanned, patched, uploaded, compiled, linked, parsed. Workers ranged 1\u201348; heap usage up to ~4075 KiB; durations 1\u2013478 ms.\n\nNo errors, failures, or pending tasks were recorded in this segment.\n\n### Trace Activity (seg2, #0\u2013#519)\n\nAll 520 trace entries reported `status ok`. Same six files and operations as seg1. Workers ranged 1\u201348; heap usage up to ~4095 KiB; durations 1\u2013480 ms.\n\nNo errors, failures, or pending tasks were recorded in this segment.\n\n### Trace Activity (seg3, #0\u2013#519)\n\nAll 520 trace entries reported `status ok`. Same six files and operations as seg1/seg2. Workers ranged 1\u201348; heap usage up to ~4092 KiB; durations 3\u2013480 ms.\n\nNo errors, failures, or pending tasks were recorded in this segment.",
+      "wall_s": 19.01
+    },
+    {
+      "seg": 4,
+      "summary_chars": 2526,
+      "summary_tokens": 708,
+      "summary_text": "## Session Summary\n\n### Key Decisions / Facts Preserved\n\n- **Staging gateway API key:** `ZT-8QW2ER-9917`\n- **Worker manifest:** `worker_manifest_4193.json` in release 7\n- **Importer error:** `ZX-40917-PLUM` raised twice yesterday\n- **Billing rewrite decision:** event-sourcing with PostgreSQL outbox\n- **Shard nine partition key:** `639-ABC-77`\n- **Release signing tag:** `SIG-44BN7Q-2210`\n- **Scheduler test flag:** `--strict-page-quota-928`\n- **Read replica pool:** TCP port `16483`, pool size `73`\n- **RPC layer decision:** replace custom RPC layer with gRPC over HTTP/2\n- **Test fixture nonce:** `NONCE-P8M3V6-5521`\n- **Checksum sheet:** package `alpine-bundle` sha256 prefix `a91f0c7e44b2`\n- **Queue config:** priority lane name `lane_pulsar_north_07`\n- **Timeout config:** watchdog timeout `38417 ms`\n- **Session state failover decision:** Redis Sentinel quorum\n- **Probe config:** synthetic probe ID `PRB-7731-KIT-06`\n- **Temporary audit locker pin:** `LP-5029-QQZ`\n- **Environment override:** `HKV_SPILL_MODE_441` to `strict`\n- **Leaf certificate fingerprint suffix:** `9E:41:BB:77:C3`\n- **Rollout strategy decision:** blue-green cutover with 15-minute canary checks\n- **Incident ticket to close after patch:** `INC-884120`\n\n### Trace Activity (seg1, #0\u2013#519)\n\nAll 520 trace entries reported `status ok`. Activity covered six files:\n\n- `src/net/session_pool.cpp`\n- `tools/worker/pipeline.rs`\n- `internal/auth/token.go`\n- `libs/compress/lz4.rs`\n- `src/kv/arena.cc`\n- `scripts/migrate.py`\n\nOperations included: reloaded, validated, indexed, scanned, patched, uploaded, compiled, linked, parsed. Workers ranged 1\u201348; heap usage up to ~4075 KiB; durations 1\u2013478 ms.\n\nNo errors, failures, or pending tasks were recorded in this segment.\n\n### Trace Activity (seg2, #0\u2013#519)\n\nAll 520 trace entries reported `status ok`. Same six files and operations as seg1. Workers ranged 1\u201348; heap usage up to ~4095 KiB; durations 1\u2013480 ms.\n\nNo errors, failures, or pending tasks were recorded in this segment.\n\n### Trace Activity (seg3, #0\u2013#519)\n\nAll 520 trace entries reported `status ok`. Same six files and operations as seg1/seg2. Workers ranged 1\u201348; heap usage up to ~4092 KiB; durations 3\u2013480 ms.\n\nNo errors, failures, or pending tasks were recorded in this segment.\n\n### Trace Activity (seg4, #0\u2013#519)\n\nAll 520 trace entries reported `status ok`. Same six files and operations as seg1\u2013seg3. Workers ranged 1\u201348; heap usage up to ~4092 KiB; durations 2\u2013479 ms.\n\nNo errors, failures, or pending tasks were recorded in this segment.",
+      "wall_s": 22.21
+    }
+  ],
+  "compacted": {
+    "answers": [
+      {
+        "kind": "verbatim",
+        "seg": 1,
+        "key": "gateway_token",
+        "expected": "ZT-8QW2ER-9917",
+        "content": "ZT-8QW2ER-9917",
+        "hit": true,
+        "wall_s": 0.57,
+        "prompt_n": 763
+      },
+      {
+        "kind": "verbatim",
+        "seg": 1,
+        "key": "manifest_path",
+        "expected": "worker_manifest_4193.json",
+        "content": "worker_manifest_4193.json",
+        "hit": true,
+        "wall_s": 0.48,
+        "prompt_n": 767
+      },
+      {
+        "kind": "verbatim",
+        "seg": 1,
+        "key": "err_code",
+        "expected": "ZX-40917-PLUM",
+        "content": "ZX-40917-PLUM",
+        "hit": true,
+        "wall_s": 0.48,
+        "prompt_n": 763
+      },
+      {
+        "kind": "verbatim",
+        "seg": 1,
+        "key": "shard_key",
+        "expected": "639-ABC-77",
+        "content": "639-ABC-77",
+        "hit": true,
+        "wall_s": 0.46,
+        "prompt_n": 764
+      },
+      {
+        "kind": "gist",
+        "seg": 1,
+        "key": "gist_1",
+        "expected": "outbox",
+        "content": "event-sourcing with PostgreSQL outbox",
+        "hit": true,
+        "wall_s": 0.51,
+        "prompt_n": 764
+      },
+      {
+        "kind": "verbatim",
+        "seg": 2,
+        "key": "build_tag",
+        "expected": "SIG-44BN7Q-2210",
+        "content": "SIG-44BN7Q-2210",
+        "hit": true,
+        "wall_s": 0.54,
+        "prompt_n": 763
+      },
+      {
+        "kind": "verbatim",
+        "seg": 2,
+        "key": "cfg_flag",
+        "expected": "--strict-page-quota-928",
+        "content": "--strict-page-quota-928",
+        "hit": true,
+        "wall_s": 0.5,
+        "prompt_n": 764
+      },
+      {
+        "kind": "verbatim",
+        "seg": 2,
+        "key": "db_conn",
+        "expected": "16483",
+        "content": "16483",
+        "hit": true,
+        "wall_s": 0.4,
+        "prompt_n": 766
+      },
+      {
+        "kind": "verbatim",
+        "seg": 2,
+        "key": "nonce",
+        "expected": "NONCE-P8M3V6-5521",
+        "content": "NONCE-P8M3V6-5521",
+        "hit": true,
+        "wall_s": 0.57,
+        "prompt_n": 763
+      },
+      {
+        "kind": "gist",
+        "seg": 2,
+        "key": "gist_2",
+        "expected": "gRPC",
+        "content": "gRPC over HTTP/2",
+        "hit": true,
+        "wall_s": 0.48,
+        "prompt_n": 768
+      },
+      {
+        "kind": "verbatim",
+        "seg": 3,
+        "key": "crate_hash",
+        "expected": "a91f0c7e44b2",
+        "content": "a91f0c7e44b2",
+        "hit": true,
+        "wall_s": 0.56,
+        "prompt_n": 767
+      },
+      {
+        "kind": "verbatim",
+        "seg": 3,
+        "key": "queue_name",
+        "expected": "lane_pulsar_north_07",
+        "content": "lane_pulsar_north_07",
+        "hit": true,
+        "wall_s": 0.51,
+        "prompt_n": 763
+      },
+      {
+        "kind": "verbatim",
+        "seg": 3,
+        "key": "timeout",
+        "expected": "38417",
+        "content": "38417",
+        "hit": true,
+        "wall_s": 0.42,
+        "prompt_n": 764
+      },
+      {
+        "kind": "verbatim",
+        "seg": 3,
+        "key": "probe_id",
+        "expected": "PRB-7731-KIT-06",
+        "content": "PRB-7731-KIT-06",
+        "hit": true,
+        "wall_s": 0.54,
+        "prompt_n": 763
+      },
+      {
+        "kind": "gist",
+        "seg": 3,
+        "key": "gist_3",
+        "expected": "Sentinel",
+        "content": "Redis Sentinel quorum",
+        "hit": true,
+        "wall_s": 0.43,
+        "prompt_n": 764
+      },
+      {
+        "kind": "verbatim",
+        "seg": 4,
+        "key": "vault_pin",
+        "expected": "LP-5029-QQZ",
+        "content": "LP-5029-QQZ",
+        "hit": true,
+        "wall_s": 0.51,
+        "prompt_n": 764
+      },
+      {
+        "kind": "verbatim",
+        "seg": 4,
+        "key": "env_var",
+        "expected": "HKV_SPILL_MODE_441",
+        "content": "`HKV_SPILL_MODE_441`",
+        "hit": true,
+        "wall_s": 0.52,
+        "prompt_n": 765
+      },
+      {
+        "kind": "verbatim",
+        "seg": 4,
+        "key": "cert_fp",
+        "expected": "9E:41:BB:77:C3",
+        "content": "9E:41:BB:77:C3",
+        "hit": true,
+        "wall_s": 0.56,
+        "prompt_n": 763
+      },
+      {
+        "kind": "verbatim",
+        "seg": 4,
+        "key": "ticket",
+        "expected": "INC-884120",
+        "content": "INC-884120",
+        "hit": true,
+        "wall_s": 0.43,
+        "prompt_n": 765
+      },
+      {
+        "kind": "gist",
+        "seg": 4,
+        "key": "gist_4",
+        "expected": "blue-green",
+        "content": "blue-green cutover with 15-minute canary checks",
+        "hit": true,
+        "wall_s": 0.55,
+        "prompt_n": 761
+      }
+    ],
+    "context_tokens_after_4_compactions": 732,
+    "compaction_total_prompt_n": 82768,
+    "compaction_total_gen_n": 1883,
+    "qa_total_prompt_n": 15284,
+    "raw_session_tokens": 81197
+  },
+  "tiered_full": {
+    "answers": [
+      {
+        "kind": "verbatim",
+        "seg": 1,
+        "key": "gateway_token",
+        "expected": "ZT-8QW2ER-9917",
+        "content": "ZT-8QW2ER-9917",
+        "hit": true,
+        "wall_s": 52.29,
+        "prompt_n": 81228
+      },
+      {
+        "kind": "verbatim",
+        "seg": 1,
+        "key": "manifest_path",
+        "expected": "worker_manifest_4193.json",
+        "content": "worker_manifest_4193.json",
+        "hit": true,
+        "wall_s": 1.85,
+        "prompt_n": 29
+      },
+      {
+        "kind": "verbatim",
+        "seg": 1,
+        "key": "err_code",
+        "expected": "ZX-40917-PLUM",
+        "content": "ZX-40917-PLUM",
+        "hit": true,
+        "wall_s": 1.84,
+        "prompt_n": 27
+      },
+      {
+        "kind": "verbatim",
+        "seg": 1,
+        "key": "shard_key",
+        "expected": "639-ABC-77",
+        "content": "639-ABC-77",
+        "hit": true,
+        "wall_s": 1.82,
+        "prompt_n": 28
+      },
+      {
+        "kind": "gist",
+        "seg": 1,
+        "key": "gist_1",
+        "expected": "outbox",
+        "content": "event-sourcing with PostgreSQL outbox",
+        "hit": true,
+        "wall_s": 1.89,
+        "prompt_n": 28
+      },
+      {
+        "kind": "verbatim",
+        "seg": 2,
+        "key": "build_tag",
+        "expected": "SIG-44BN7Q-2210",
+        "content": "SIG-44BN7Q-2210",
+        "hit": true,
+        "wall_s": 1.91,
+        "prompt_n": 27
+      },
+      {
+        "kind": "verbatim",
+        "seg": 2,
+        "key": "cfg_flag",
+        "expected": "--strict-page-quota-928",
+        "content": "`--strict-page-quota-928`",
+        "hit": true,
+        "wall_s": 1.89,
+        "prompt_n": 25
+      },
+      {
+        "kind": "verbatim",
+        "seg": 2,
+        "key": "db_conn",
+        "expected": "16483",
+        "content": "16483",
+        "hit": true,
+        "wall_s": 1.79,
+        "prompt_n": 31
+      },
+      {
+        "kind": "verbatim",
+        "seg": 2,
+        "key": "nonce",
+        "expected": "NONCE-P8M3V6-5521",
+        "content": "NONCE-P8M3V6-5521",
+        "hit": true,
+        "wall_s": 1.94,
+        "prompt_n": 28
+      },
+      {
+        "kind": "gist",
+        "seg": 2,
+        "key": "gist_2",
+        "expected": "gRPC",
+        "content": "gRPC over HTTP/2",
+        "hit": true,
+        "wall_s": 1.82,
+        "prompt_n": 32
+      },
+      {
+        "kind": "verbatim",
+        "seg": 3,
+        "key": "crate_hash",
+        "expected": "a91f0c7e44b2",
+        "content": "a91f0c7e44b2",
+        "hit": true,
+        "wall_s": 1.94,
+        "prompt_n": 31
+      },
+      {
+        "kind": "verbatim",
+        "seg": 3,
+        "key": "queue_name",
+        "expected": "lane_pulsar_north_07",
+        "content": "lane_pulsar_north_07",
+        "hit": true,
+        "wall_s": 1.9,
+        "prompt_n": 24
+      },
+      {
+        "kind": "verbatim",
+        "seg": 3,
+        "key": "timeout",
+        "expected": "38417",
+        "content": "38417",
+        "hit": true,
+        "wall_s": 1.73,
+        "prompt_n": 25
+      },
+      {
+        "kind": "verbatim",
+        "seg": 3,
+        "key": "probe_id",
+        "expected": "PRB-7731-KIT-06",
+        "content": "PRB-7731-KIT-06",
+        "hit": true,
+        "wall_s": 1.93,
+        "prompt_n": 24
+      },
+      {
+        "kind": "gist",
+        "seg": 3,
+        "key": "gist_3",
+        "expected": "Sentinel",
+        "content": "Redis Sentinel quorum",
+        "hit": true,
+        "wall_s": 1.78,
+        "prompt_n": 28
+      },
+      {
+        "kind": "verbatim",
+        "seg": 4,
+        "key": "vault_pin",
+        "expected": "LP-5029-QQZ",
+        "content": "LP-5029-QQZ",
+        "hit": true,
+        "wall_s": 1.88,
+        "prompt_n": 28
+      },
+      {
+        "kind": "verbatim",
+        "seg": 4,
+        "key": "env_var",
+        "expected": "HKV_SPILL_MODE_441",
+        "content": "HKV_SPILL_MODE_441",
+        "hit": true,
+        "wall_s": 1.88,
+        "prompt_n": 30
+      },
+      {
+        "kind": "verbatim",
+        "seg": 4,
+        "key": "cert_fp",
+        "expected": "9E:41:BB:77:C3",
+        "content": "9E:41:BB:77:C3",
+        "hit": true,
+        "wall_s": 1.94,
+        "prompt_n": 28
+      },
+      {
+        "kind": "verbatim",
+        "seg": 4,
+        "key": "ticket",
+        "expected": "INC-884120",
+        "content": "INC-884120",
+        "hit": true,
+        "wall_s": 1.81,
+        "prompt_n": 30
+      },
+      {
+        "kind": "gist",
+        "seg": 4,
+        "key": "gist_4",
+        "expected": "blue-green",
+        "content": "The rollout strategy is a blue-green cutover with 15-minute canary checks.",
+        "hit": true,
+        "wall_s": 2.08,
+        "prompt_n": 26
+      }
+    ],
+    "ingest_wall_total_s": 55.18,
+    "ingest_prompt_n_total": 81302,
+    "ingest_prompt_n_per_turn": [
+      20322,
+      20306,
+      20292,
+      20382
+    ],
+    "qa_total_prompt_n": 81757,
+    "raw_session_tokens": 81197
+  }
+}
