@@ -19,6 +19,8 @@ struct llama_memory_params {
     // kv cache
     ggml_type type_k;
     ggml_type type_v;
+    ggml_type type_k_swa;
+    ggml_type type_v_swa;
 
     // use full-size SWA cache
     bool swa_full;
@@ -93,6 +95,9 @@ struct llama_memory_context_i {
     // rebuild derived per-ubatch state without applying the ubatch again
     // layer-major revisits an already applied ubatch for each later layer
     virtual void refresh() {}
+
+    // called on CPU after the current ubatch graph has finished compute
+    virtual void post_ubatch(llama_context * /*lctx*/) {}
 
     // get the current ubatch
     virtual const llama_ubatch & get_ubatch() const = 0;

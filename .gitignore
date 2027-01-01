@@ -152,3 +152,9 @@ a.out.*
 
 AGENTS.local.md
 .pi/SYSTEM.md
+
+# HorizonKV local test outputs and cold archives
+scratch/
+hkv/scratch/
+hkv/tiered-cache/
+*.kv

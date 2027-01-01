@@ -35,6 +35,7 @@ class llama_kv_cache_msa_context;
 class llama_kv_cache_dsv4_raw_context;
 class llama_kv_cache_dsv4_context;
 class llama_kv_cache_iswa_context;
+class llama_memory_tiered_context;
 class llama_memory_recurrent_context;
 class llama_memory_hybrid_context;
 class llama_memory_hybrid_iswa_context;
@@ -610,6 +611,25 @@ public:
     const llama_cparams cparams;
 
     const llama_kv_cache_iswa_context * mctx;
+};
+
+class llm_graph_input_attn_tiered : public llm_graph_input_attn_kv_iswa {
+public:
+    llm_graph_input_attn_tiered(
+            const llama_hparams & hparams,
+            const llama_cparams & cparams,
+            const llama_memory_tiered_context * mctx_tiered,
+            const llama_kv_cache_context * mctx_swa) :
+        llm_graph_input_attn_kv_iswa(hparams, cparams, nullptr),
+        mctx_tiered(mctx_tiered),
+        mctx_swa(mctx_swa) {
+    }
+
+    void set_input(const llama_ubatch * ubatch) override;
+    bool can_reuse(const llm_graph_params & params) override;
+
+    const llama_memory_tiered_context * mctx_tiered;
+    const llama_kv_cache_context * mctx_swa;
 };
 
 class llm_graph_input_attn_k_iswa : public llm_graph_input_i {

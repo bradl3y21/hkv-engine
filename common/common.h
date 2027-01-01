@@ -626,10 +626,22 @@ struct common_params {
     ggml_type cache_type_k = GGML_TYPE_F16; // KV cache data type for the K
     ggml_type cache_type_v = GGML_TYPE_F16; // KV cache data type for the V
 
+    ggml_type cache_type_k_swa = GGML_TYPE_COUNT; // KV cache data type for the K of the SWA layers, COUNT = same as cache_type_k
+    ggml_type cache_type_v_swa = GGML_TYPE_COUNT; // KV cache data type for the V of the SWA layers, COUNT = same as cache_type_v
+
     size_t moe_cache_size      = 0;     // GPU cache size in bytes for the MoE experts kept in the CPU, split among the GPUs like the layers
     float  moe_cache_cpu_share = 0.0f;  // share of the MoE cache misses computed on the CPU instead of uploaded
     bool   moe_cache_fit       = false; // pick the MoE cache parameters that are not set, see common_moe_cache_fit
     std::string moe_pack_path;          // index-mode .moe expert pack, empty = host memory
+
+    bool        hkv_tiered = false;     // enable HorizonKV tiered cache on non-SWA layers
+    std::string hkv_cold_dtype = "int8"; // "int8" or "fp16" (fp16 = unquantized control for degradation tests)
+    uint32_t    hkv_sink = 4;           // pinned attention-sink tokens
+    uint32_t    hkv_hot_window = 512;   // hot ring capacity in tokens
+    uint32_t    hkv_l2_tokens = 0;      // >0 enables bounded GPU working set (L2) with N cold-token slots on GPU per non-SWA layer
+    uint32_t    hkv_residual_tokens = 0; // number of moment-residual summary rows for unfetched cold blocks in L2 mode (0 = off)
+    std::string hkv_dir;                // directory for cold archive files (empty = default)
+    std::string hkv_stage_dtype = "f16"; // staging tensor dtype for non-SWA attention: "f16" or "cache"
 
     // parameters set by the user, which moe_cache_fit keeps
     struct {

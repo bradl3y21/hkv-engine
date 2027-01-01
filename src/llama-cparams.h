@@ -64,6 +64,15 @@ struct llama_cparams {
     std::string moe_pack_path;
     std::string moe_source_path;
 
+    bool hkv_tiered = false;
+    std::string hkv_cold_dtype = "int8";
+    uint32_t hkv_sink = 4;
+    uint32_t hkv_hot_window = 512;
+    uint32_t hkv_l2_tokens = 0;
+    uint32_t hkv_residual_tokens = 0;
+    std::string hkv_dir;
+    std::string hkv_stage_dtype = "f16";
+
     std::vector<bool> embeddings_layer_inp; // [n_layer()] extract input embeddings for layer
     bool embeddings_layer_inp_dev;  // write enabled layer inputs to a device buffer instead of host
     bool embeddings_layer_inp_attn; // extract the input of the layer's attention instead of the layer input

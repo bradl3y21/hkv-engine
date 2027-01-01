@@ -2237,13 +2237,24 @@ struct llama_context_params common_context_params_to_llama(const common_params &
     cparams.swa_full          = params.swa_full;
     cparams.kv_unified        = params.kv_unified;
 
-    cparams.type_k = params.cache_type_k;
-    cparams.type_v = params.cache_type_v;
+    cparams.type_k     = params.cache_type_k;
+    cparams.type_v     = params.cache_type_v;
+    cparams.type_k_swa = params.cache_type_k_swa;
+    cparams.type_v_swa = params.cache_type_v_swa;
 
     cparams.moe_cache_size      = params.moe_cache_size;
     cparams.moe_cache_cpu_share = params.moe_cache_cpu_share;
     cparams.moe_pack_path   = params.moe_pack_path.empty() ? nullptr : params.moe_pack_path.c_str();
     cparams.moe_source_path = params.model.path.empty() ? nullptr : params.model.path.c_str();
+
+    cparams.hkv_tiered     = params.hkv_tiered;
+    cparams.hkv_cold_dtype = params.hkv_cold_dtype.c_str();
+    cparams.hkv_sink       = params.hkv_sink;
+    cparams.hkv_hot_window = params.hkv_hot_window;
+    cparams.hkv_l2_tokens  = params.hkv_l2_tokens;
+    cparams.hkv_residual_tokens = params.hkv_residual_tokens;
+    cparams.hkv_dir        = params.hkv_dir.empty() ? nullptr : params.hkv_dir.c_str();
+    cparams.hkv_stage_dtype = params.hkv_stage_dtype.c_str();
 
     return cparams;
 }

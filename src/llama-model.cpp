@@ -14,6 +14,7 @@
 #include "llama-memory-hybrid-iswa.h"
 #include "llama-memory-hybrid-idx.h"
 #include "llama-memory-recurrent.h"
+#include "llama-memory-tiered.h"
 
 #include "llama.h"
 #include "models/models.h"
@@ -3126,6 +3127,8 @@ llama_memory_i * llama_model::create_memory(const llama_memory_params & params, 
             /* no_alloc          */ params.no_alloc,
             /* attn_type_k       */ params.type_k,
             /* attn_type_v       */ params.type_v,
+            /* attn_type_k_swa   */ params.type_k_swa,
+            /* attn_type_v_swa   */ params.type_v_swa,
             /* attn_v_trans      */ !cparams.flash_attn,
             /* attn_swa_full     */ params.swa_full,
             /* attn_kv_size      */ cparams.n_ctx_seq,
@@ -3203,6 +3206,10 @@ llama_memory_i * llama_model::create_memory_attn(const llama_memory_params & par
         }
     }
 
+    if (cparams.hkv_tiered) {
+        return new llama_memory_tiered(*this, params, cparams, filter);
+    }
+
     if (hparams.swa_type != LLAMA_SWA_TYPE_NONE) {
         GGML_ASSERT(hparams.is_swa_any());
 
@@ -3211,6 +3218,8 @@ llama_memory_i * llama_model::create_memory_attn(const llama_memory_params & par
                 params.no_alloc,
                 params.type_k,
                 params.type_v,
+                params.type_k_swa,
+                params.type_v_swa,
                 !cparams.flash_attn,
                 cparams.offload_kqv,
                 params.swa_full,

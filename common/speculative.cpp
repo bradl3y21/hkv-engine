@@ -1086,10 +1086,16 @@ protected:
         const int32_t n_swa_dft = llama_model_n_swa(model_dft);
 
         {
-            const bool is_swa_bounded = n_swa_dft > 1 && llama_model_meta_val_str(model_dft, "dflash.hyper_connection.count", nullptr, 0) >= 0;
+            const char * env_swa = getenv("LLAMA_DFLASH_SWA_BOUND");
+            const bool allow_pure_swa = env_swa != nullptr && atoi(env_swa) != 0;
+            const bool is_swa_bounded = n_swa_dft > 1 && (
+                llama_model_meta_val_str(model_dft, "dflash.hyper_connection.count", nullptr, 0) >= 0 ||
+                (allow_pure_swa && llama_model_n_layer(model_dft) == llama_model_n_layer_swa(model_dft))
+            );
             if (is_swa_bounded) {
                 GGML_ASSERT(llama_model_n_layer(model_dft) == llama_model_n_layer_swa(model_dft));
                 swa_bound = n_swa_dft - 1 + (int32_t) llama_n_rs_seq(ctx_tgt);
+                LOG_INF("%s: DFlash SWA-bounded prefill enabled (swa_bound=%d)\n", __func__, swa_bound);
             }
         }
 
@@ -1264,7 +1270,7 @@ public:
                         (int64_t) pos_max - (int64_t) batch_in.tokens[i_batch_beg[seq_id] + start_offset - 1].pos[0] < swa_bound) {
                     --start_offset;
                 }
-                if (start_offset > 0) {
+                if (start_offset < n_rows) {
                     const llama_pos p_first = batch_in.tokens[i_batch_beg[seq_id] + start_offset].pos[0];
                     const llama_pos p_last  = llama_memory_seq_pos_max(llama_get_memory(ctx_dft), seq_id);
                     if (p_last >= 0 && p_first != p_last + 1) {
@@ -1285,7 +1291,19 @@ public:
                         batch_inject.add_embd_row(row, pos_arr, seq_id, false);
                     }
 
+                    const int64_t t_inj0 = ggml_time_us();
                     const int32_t rc = llama_process(ctx_dft, LLAMA_PROCESS_TYPE_DECODE, batch_inject.get());
+                    static const bool dflash_prof = getenv("LLAMA_DFLASH_PROF") != nullptr && atoi(getenv("LLAMA_DFLASH_PROF")) != 0;
+                    if (dflash_prof) {
+                        static int64_t inj_sum = 0, inj_cnt = 0, inj_tok = 0;
+                        inj_sum += (ggml_time_us() - t_inj0);
+                        inj_cnt++;
+                        inj_tok += n_chunk;
+                        if (inj_cnt % 50 == 0) {
+                            LOG_INF("DFLASH_PROF inject: avg=%.2f ms/call (avg_tok=%.1f, n=%lld)\n",
+                                    (double) inj_sum / (1000.0 * inj_cnt), (double) inj_tok / inj_cnt, (long long) inj_cnt);
+                        }
+                    }
                     if (rc != 0) {
                         LOG_ERR("%s: llama_process(ctx_dft) failed rc=%d (n_tokens=%d, offset=%d)\n",
                                 __func__, rc, (int) n_chunk, (int) offset);
@@ -1752,11 +1770,20 @@ struct common_speculative_impl_draft_dflash2 final : public common_speculative_i
         }
 
         // decode all sequence's noise block in a single batch
+        const int64_t t_dft0 = ggml_time_us();
         int ret = llama_process(ctx_dft, LLAMA_PROCESS_TYPE_DECODE, batch.get());
+        static const bool dflash2_prof = getenv("LLAMA_DFLASH_PROF") != nullptr && atoi(getenv("LLAMA_DFLASH_PROF")) != 0;
+        const int64_t t_dft1 = ggml_time_us();
         if (ret != 0) {
             LOG_WRN("%s: llama_process returned %d\n", __func__, ret);
             return;
         }
+
+        const int64_t t_lat0 = ggml_time_us();
+        static const float bellman_gamma = []() {
+            const char * env = getenv("LLAMA_DFLASH2_BELLMAN_GAMMA");
+            return env ? (float) atof(env) : 0.0f;
+        }();
 
         for (llama_seq_id seq_id = 0; seq_id < (llama_seq_id) n_seq; ++seq_id) {
             if (i_block_beg[seq_id] < 0) {
@@ -1787,54 +1814,160 @@ struct common_speculative_impl_draft_dflash2 final : public common_speculative_i
             std::vector<float>   probs;
             std::vector<int32_t> sorted_idx;
 
-            int32_t predecessor = 0;
-            for (int32_t i = 1; i < n_block_tokens; ++i) {
-                const float * row = lattice + (size_t) (beg + i) * n_embd_dec;
+            if (!sample && bellman_gamma > 0.0f && n_block_tokens > 2 && selector_top_k > 0) {
+                // Exact Expected-Accepted-Length Bellman DP over the DFlash2 selector lattice:
+                // E[i][prev] = max_k p(k | i, prev) * (1 + gamma * E[i+1][k])
                 const int32_t top_k = selector_top_k;
-                const float * scores = row + top_k + (size_t) predecessor * top_k;
+                std::vector<float> dp_next(top_k, 0.0f);
+                std::vector<float> dp_curr(top_k, 0.0f);
+                std::vector<int32_t> best_k((size_t) n_block_tokens * top_k, 0);
+                std::vector<float>   best_p((size_t) n_block_tokens * top_k, 0.0f);
+                probs.resize(top_k);
 
-                predecessor = (int32_t) std::distance(scores,
-                        std::max_element(scores, scores + top_k));
-                if (params.p_min > 0.0f || sample) {
-                    // softmax(scores / temp) at the argmax, i.e. 1 / sum(exp((s_k - s_max) / temp))
-                    probs.resize(top_k);
-                    float sum = 0.0f;
-                    for (int32_t k = 0; k < top_k; ++k) {
-                        probs[k] = std::exp((scores[k] - scores[predecessor]) / temp);
-                        sum += probs[k];
+                for (int32_t i = n_block_tokens - 1; i >= 1; --i) {
+                    const float * row = lattice + (size_t) (beg + i) * n_embd_dec;
+                    const int32_t n_prev = (i == 1) ? 1 : top_k;
+                    for (int32_t prev = 0; prev < n_prev; ++prev) {
+                        const float * scores = row + top_k + (size_t) prev * top_k;
+                        float s_max = scores[0];
+                        for (int32_t k = 1; k < top_k; ++k) {
+                            if (scores[k] > s_max) s_max = scores[k];
+                        }
+                        float sum = 0.0f;
+                        for (int32_t k = 0; k < top_k; ++k) {
+                            probs[k] = std::exp((scores[k] - s_max) / temp);
+                            sum += probs[k];
+                        }
+                        const float inv_sum = 1.0f / sum;
+                        float best_val = -1.0f;
+                        int32_t arg_k = 0;
+                        float arg_p = 0.0f;
+                        for (int32_t k = 0; k < top_k; ++k) {
+                            const float pk = probs[k] * inv_sum;
+                            const float val = pk * (1.0f + bellman_gamma * dp_next[k]);
+                            if (val > best_val) {
+                                best_val = val;
+                                arg_k = k;
+                                arg_p = pk;
+                            }
+                        }
+                        dp_curr[prev] = best_val;
+                        best_k[(size_t) i * top_k + prev] = arg_k;
+                        best_p[(size_t) i * top_k + prev] = arg_p;
                     }
-                    if (1.0f / sum < params.p_min) {
+                    dp_next.swap(dp_curr);
+                }
+
+                int32_t predecessor = 0;
+                for (int32_t i = 1; i < n_block_tokens; ++i) {
+                    const float * row = lattice + (size_t) (beg + i) * n_embd_dec;
+                    const int32_t chosen = best_k[(size_t) i * top_k + predecessor];
+                    const float   p_ch   = best_p[(size_t) i * top_k + predecessor];
+                    if (params.p_min > 0.0f && p_ch < params.p_min) {
                         break;
                     }
-                    for (int32_t k = 0; k < top_k; ++k) {
-                        probs[k] /= sum;
-                    }
+                    predecessor = chosen;
+                    result.push_back((llama_token) row[predecessor]);
                 }
-                if (sample) {
-                    // ggml_top_k leaves candidates unordered, so walk them by token id to keep a seed's draft stable
-                    sorted_idx.resize(top_k);
-                    for (int32_t k = 0; k < top_k; ++k) {
-                        sorted_idx[k] = k;
-                    }
-                    std::sort(sorted_idx.begin(), sorted_idx.end(), [row](int32_t a, int32_t b) { return row[a] < row[b]; });
+            } else {
+                static const float prob_temp_scale = []() {
+                    const char * env = getenv("LLAMA_DFLASH2_PROB_TEMP_SCALE");
+                    return env ? (float) atof(env) : 1.0f;
+                }();
+                static const float prob_top_p = []() {
+                    const char * env = getenv("LLAMA_DFLASH2_PROB_TOP_P");
+                    return env ? (float) atof(env) : 1.0f;
+                }();
+                static const float cum_p_min = []() {
+                    const char * env = getenv("LLAMA_DFLASH2_CUM_P_MIN");
+                    return env ? (float) atof(env) : 0.0f;
+                }();
+                const float eff_temp = sample ? std::max(1e-4f, temp * prob_temp_scale) : 1.0f;
+                float cum_p = 1.0f;
+                int32_t predecessor = 0;
+                for (int32_t i = 1; i < n_block_tokens; ++i) {
+                    const float * row = lattice + (size_t) (beg + i) * n_embd_dec;
+                    const int32_t top_k = selector_top_k;
+                    const float * scores = row + top_k + (size_t) predecessor * top_k;
 
-                    // a round-off overshoot keeps the argmax, which has q > 0
-                    double u = std::uniform_real_distribution<double>(0.0, 1.0)(dflash2_rng[seq_id]);
-                    for (const int32_t k : sorted_idx) {
-                        u -= probs[k];
-                        if (u < 0.0) {
-                            predecessor = k;
+                    predecessor = (int32_t) std::distance(scores,
+                            std::max_element(scores, scores + top_k));
+                    if (params.p_min > 0.0f || sample || cum_p_min > 0.0f) {
+                        // softmax(scores / eff_temp) at the argmax
+                        probs.resize(top_k);
+                        float sum = 0.0f;
+                        for (int32_t k = 0; k < top_k; ++k) {
+                            probs[k] = std::exp((scores[k] - scores[predecessor]) / eff_temp);
+                            sum += probs[k];
+                        }
+                        if (params.p_min > 0.0f && 1.0f / sum < params.p_min) {
+                            break;
+                        }
+                        for (int32_t k = 0; k < top_k; ++k) {
+                            probs[k] /= sum;
+                        }
+                    }
+                    if (sample) {
+                        // Optional mathematically lossless nucleus truncation of proposal q(x)
+                        if (prob_top_p > 0.0f && prob_top_p < 1.0f) {
+                            sorted_idx.resize(top_k);
+                            for (int32_t k = 0; k < top_k; ++k) {
+                                sorted_idx[k] = k;
+                            }
+                            std::sort(sorted_idx.begin(), sorted_idx.end(), [&probs](int32_t a, int32_t b) { return probs[a] > probs[b]; });
+                            float acc_p = 0.0f;
+                            bool cut = false;
+                            for (const int32_t k : sorted_idx) {
+                                if (cut) {
+                                    probs[k] = 0.0f;
+                                } else {
+                                    acc_p += probs[k];
+                                    if (acc_p >= prob_top_p) {
+                                        cut = true;
+                                    }
+                                }
+                            }
+                            if (acc_p > 0.0f) {
+                                for (int32_t k = 0; k < top_k; ++k) {
+                                    probs[k] /= acc_p;
+                                }
+                            }
+                        }
+
+                        // ggml_top_k leaves candidates unordered, so walk them by token id to keep a seed's draft stable
+                        sorted_idx.resize(top_k);
+                        for (int32_t k = 0; k < top_k; ++k) {
+                            sorted_idx[k] = k;
+                        }
+                        std::sort(sorted_idx.begin(), sorted_idx.end(), [row](int32_t a, int32_t b) { return row[a] < row[b]; });
+
+                        // a round-off overshoot keeps the argmax, which has q > 0
+                        double u = std::uniform_real_distribution<double>(0.0, 1.0)(dflash2_rng[seq_id]);
+                        for (const int32_t k : sorted_idx) {
+                            if (probs[k] <= 0.0f) {
+                                continue;
+                            }
+                            u -= probs[k];
+                            if (u < 0.0) {
+                                predecessor = k;
+                                break;
+                            }
+                        }
+
+                        auto & q = dp.result_q->emplace_back();
+                        q.reserve(top_k);
+                        for (int32_t k = 0; k < top_k; ++k) {
+                            q.push_back({ (llama_token) row[k], scores[k], probs[k] });
+                        }
+                    }
+                    result.push_back((llama_token) row[predecessor]);
+                    if (cum_p_min > 0.0f) {
+                        cum_p *= probs[predecessor];
+                        if (cum_p < cum_p_min) {
                             break;
                         }
                     }
-
-                    auto & q = dp.result_q->emplace_back();
-                    q.reserve(top_k);
-                    for (int32_t k = 0; k < top_k; ++k) {
-                        q.push_back({ (llama_token) row[k], scores[k], probs[k] });
-                    }
                 }
-                result.push_back((llama_token) row[predecessor]);
             }
 
             if (result.size() < (size_t) params.n_min) {
@@ -1842,6 +1975,17 @@ struct common_speculative_impl_draft_dflash2 final : public common_speculative_i
                 if (sample) {
                     dp.result_q->clear();
                 }
+            }
+        }
+        if (dflash2_prof) {
+            static int64_t dft_sum = 0, lat_sum = 0, dft_cnt = 0;
+            dft_sum += (t_dft1 - t_dft0);
+            lat_sum += (ggml_time_us() - t_lat0);
+            dft_cnt++;
+            if (dft_cnt % 50 == 0) {
+                LOG_INF("DFLASH_PROF draft: avg=%.2f ms/call, lattice=%.3f ms/call (gamma=%.2f, n=%lld)\n",
+                        (double) dft_sum / (1000.0 * dft_cnt), (double) lat_sum / (1000.0 * dft_cnt),
+                        bellman_gamma, (long long) dft_cnt);
             }
         }
     }
@@ -3575,8 +3719,10 @@ common_params common_base_params_to_speculative(const common_params & params) {
         }
     }
 
-    result.cache_type_k  = params_spec.cache_type_k;
-    result.cache_type_v  = params_spec.cache_type_v;
+    result.cache_type_k     = params_spec.cache_type_k;
+    result.cache_type_v     = params_spec.cache_type_v;
+    result.cache_type_k_swa = GGML_TYPE_COUNT;
+    result.cache_type_v_swa = GGML_TYPE_COUNT;
     result.n_outputs_max = params.n_parallel;
     result.n_outputs_max_per_seq = 1;
 
@@ -3584,9 +3730,10 @@ common_params common_base_params_to_speculative(const common_params & params) {
         result.n_ubatch = params_spec.n_ubatch;
     }
 
-    // the MoE cache is only used by the target context
+    // the MoE cache and tiered KV cache are only used by the target context
     result.moe_cache_size = 0;
     result.moe_cache_fit  = false;
+    result.hkv_tiered     = false;
 
     // dflash/dspark decode the whole noise block in a single pass and sample every block position on the backend
     // TODO: refactor such properties to be announced by the speculative types

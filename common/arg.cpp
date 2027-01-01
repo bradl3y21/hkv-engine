@@ -2504,6 +2504,30 @@ common_params_context common_params_parser_init(common_params & params, llama_ex
         }
     ).set_env("LLAMA_ARG_CACHE_TYPE_V"));
     add_opt(common_arg(
+        {"--cache-type-k-swa"}, "TYPE",
+        string_format(
+            "KV cache data type for K of the SWA layers, ignored by models without a separate SWA cache\n"
+            "allowed values: %s\n"
+            "(default: same as --cache-type-k)",
+            get_all_kv_cache_types().c_str()
+        ),
+        [](common_params & params, const std::string & value) {
+            params.cache_type_k_swa = kv_cache_type_from_str(value);
+        }
+    ).set_env("LLAMA_ARG_CACHE_TYPE_K_SWA"));
+    add_opt(common_arg(
+        {"--cache-type-v-swa"}, "TYPE",
+        string_format(
+            "KV cache data type for V of the SWA layers, ignored by models without a separate SWA cache\n"
+            "allowed values: %s\n"
+            "(default: same as --cache-type-v)",
+            get_all_kv_cache_types().c_str()
+        ),
+        [](common_params & params, const std::string & value) {
+            params.cache_type_v_swa = kv_cache_type_from_str(value);
+        }
+    ).set_env("LLAMA_ARG_CACHE_TYPE_V_SWA"));
+    add_opt(common_arg(
         {"--hellaswag"},
         "compute HellaSwag score over random tasks from datafile supplied with -f",
         [](common_params & params) {
@@ -2826,6 +2850,80 @@ common_params_context common_params_parser_init(common_params & params, llama_ex
             params.moe_pack_path = value;
         }
     ).set_env("LLAMA_ARG_MOE_PACK"));
+    add_opt(common_arg(
+        {"--hkv-tiered"},
+        "enable HorizonKV tiered KV cache on non-SWA full-attention layers (SWA layers stay on stock cache)",
+        [](common_params & params) {
+            params.hkv_tiered = true;
+        }
+    ).set_env("LLAMA_ARG_HKV_TIERED"));
+    add_opt(common_arg(
+        {"--hkv-cold-dtype"}, "DTYPE",
+        "cold archive storage format for --hkv-tiered: int8 or fp16 (fp16 disables cold quantization loss for debugging) (default: int8)",
+        [](common_params & params, const std::string & value) {
+            if (value != "int8" && value != "fp16") {
+                throw std::invalid_argument("invalid hkv cold dtype, expected int8 or fp16");
+            }
+            params.hkv_cold_dtype = value;
+        }
+    ).set_env("LLAMA_ARG_HKV_COLD_DTYPE"));
+    add_opt(common_arg(
+        {"--hkv-sink"}, "N",
+        "number of pinned attention-sink tokens kept exactly for --hkv-tiered (default: 4)",
+        [](common_params & params, int value) {
+            if (value < 0) {
+                throw std::invalid_argument("hkv sink must be >= 0");
+            }
+            params.hkv_sink = (uint32_t) value;
+        }
+    ).set_env("LLAMA_ARG_HKV_SINK"));
+    add_opt(common_arg(
+        {"--hkv-hot-window"}, "N",
+        "hot ring capacity in tokens for --hkv-tiered (default: 512)",
+        [](common_params & params, int value) {
+            if (value < 1) {
+                throw std::invalid_argument("hkv hot window must be > 0");
+            }
+            params.hkv_hot_window = (uint32_t) value;
+        }
+    ).set_env("LLAMA_ARG_HKV_HOT_WINDOW"));
+    add_opt(common_arg(
+        {"--hkv-l2-tokens"}, "N",
+        "bounded GPU working set mode for --hkv-tiered: keep only sinks + hot ring + N cold-token slots per non-SWA layer on GPU (0 = full staging of all positions, default: 0)",
+        [](common_params & params, int value) {
+            if (value < 0) {
+                throw std::invalid_argument("hkv l2 tokens must be >= 0");
+            }
+            params.hkv_l2_tokens = (uint32_t) value;
+        }
+    ).set_env("LLAMA_ARG_HKV_L2_TOKENS"));
+    add_opt(common_arg(
+        {"--hkv-residual-tokens"}, "R",
+        "L2 mode: number of moment-residual summary rows for unfetched cold blocks, weighted by log(block size) (0 = off, default: 0)",
+        [](common_params & params, int value) {
+            if (value < 0) {
+                throw std::invalid_argument("hkv residual tokens must be >= 0");
+            }
+            params.hkv_residual_tokens = (uint32_t) value;
+        }
+    ).set_env("LLAMA_ARG_HKV_RESIDUAL_TOKENS"));
+    add_opt(common_arg(
+        {"--hkv-dir"}, "PATH",
+        "directory for HorizonKV cold archive .kv files (default: ./hkv-tiered-cache)",
+        [](common_params & params, const std::string & value) {
+            params.hkv_dir = value;
+        }
+    ).set_env("LLAMA_ARG_HKV_DIR"));
+    add_opt(common_arg(
+        {"--hkv-stage-dtype"}, "DTYPE",
+        "staging tensor dtype for non-SWA attention in --hkv-tiered: f16 (exact staging, default) or cache (match -ctk/-ctv type to save VRAM)",
+        [](common_params & params, const std::string & value) {
+            if (value != "f16" && value != "cache") {
+                throw std::invalid_argument("invalid hkv stage dtype, expected f16 or cache");
+            }
+            params.hkv_stage_dtype = value;
+        }
+    ).set_env("LLAMA_ARG_HKV_STAGE_DTYPE"));
     add_opt(common_arg(
         {"--moe-cache-cpu-share"}, "F",
         string_format("share of the MoE cache misses that the CPU computes from the host experts instead of uploading them to the GPU once the cache is full, from 0 to 1 (default: %.2f)", (double) params.moe_cache_cpu_share),

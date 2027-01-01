@@ -28,6 +28,8 @@ set(LLAMA_CORE_SOURCES
     llama-kv-cache-msa.cpp
     llama-kv-cache-dsv4.cpp
     llama-memory.cpp
+    llama-tiered-cache.cpp
+    llama-memory-tiered.cpp
     llama-moe-cache.cpp
     llama-moe-pack.cpp
     llama-memory-hybrid.cpp

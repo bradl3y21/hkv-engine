@@ -9,6 +9,7 @@
 
 #include "llama-kv-cache.h"
 #include "llama-kv-cache-iswa.h"
+#include "llama-memory-tiered.h"
 #include "llama-kv-cache-dsa.h"
 #include "llama-kv-cache-dsa-iswa.h"
 #include "llama-kv-cache-msa.h"
@@ -940,6 +941,53 @@ bool llm_graph_input_attn_kv_iswa::can_reuse(const llm_graph_params & params) {
 
     if (self_attn_mask_swa.raw && self_attn_mask_swa.raw->buffer) {
         res &= can_reuse_attn_mask(self_attn_mask_swa, mctx->get_swa(), params.ubatch, params.cparams);
+    }
+
+    return res;
+}
+
+void llm_graph_input_attn_tiered::set_input(const llama_ubatch * ubatch) {
+    // SWA layers use the stock SWA KV cache context
+    if (self_k_idxs_swa && self_k_idxs_swa->buffer) {
+        mctx_swa->set_input_k_idxs(self_k_idxs_swa, ubatch);
+        if (self_v_idxs_swa) {
+            mctx_swa->set_input_v_idxs(self_v_idxs_swa, ubatch);
+        }
+    }
+
+    mctx_swa->set_input_attn_mask(self_attn_mask_swa, ubatch, cparams.causal_attn);
+
+    // non-SWA layers read from tiered staging tensors
+    mctx_tiered->set_inputs_tiered(self_k_idxs, self_v_idxs, self_attn_mask, ubatch);
+}
+
+bool llm_graph_input_attn_tiered::can_reuse(const llm_graph_params & params) {
+    const auto * mctx_t = dynamic_cast<const llama_memory_tiered_context *>(params.mctx);
+    if (!mctx_t) {
+        return false;
+    }
+
+    mctx_tiered = mctx_t;
+    mctx_swa = mctx_t->get_swa_ctx();
+
+    bool res = true;
+
+    if (self_k_idxs && self_k_idxs->buffer) {
+        res &= self_k_idxs->ne[0] == params.ubatch.n_tokens;
+    }
+
+    if (self_attn_mask.raw && self_attn_mask.raw->buffer) {
+        const int64_t n_stream = cparams.kv_unified ? 1 : params.ubatch.n_seqs_unq;
+        res &= self_attn_mask.raw->ne[0] == (int64_t) mctx_tiered->get_n_kv();
+        res &= self_attn_mask.raw->ne[1] == (int64_t) (params.ubatch.n_tokens / n_stream);
+    }
+
+    if (self_k_idxs_swa && self_k_idxs_swa->buffer) {
+        res &= self_k_idxs_swa->ne[0] == params.ubatch.n_tokens;
+    }
+
+    if (self_attn_mask_swa.raw && self_attn_mask_swa.raw->buffer && mctx_swa) {
+        res &= can_reuse_attn_mask(self_attn_mask_swa, mctx_swa, params.ubatch, params.cparams);
     }
 
     return res;
@@ -3912,6 +3960,10 @@ static ggml_tensor * build_attn_iswa_impl(
 
     const bool is_swa = hparams.is_swa(il);
 
+    const auto * inp_tiered = dynamic_cast<const llm_graph_input_attn_tiered *>(inp);
+    const bool use_tiered = (inp_tiered != nullptr) && !is_swa;
+    const llama_memory_tiered_context * mctx_tiered = use_tiered ? inp_tiered->mctx_tiered : nullptr;
+
     auto * k_rot = is_swa ? inp->self_k_rot_swa[il] : inp->self_k_rot[il];
     auto * v_rot = is_swa ? inp->self_v_rot_swa[il] : inp->self_v_rot[il];
 
@@ -3927,10 +3979,19 @@ static ggml_tensor * build_attn_iswa_impl(
         }
     }
 
-    const auto * mctx_iswa = inp->mctx;
-    const auto * mctx_cur = is_swa ? mctx_iswa->get_swa() : mctx_iswa->get_base();
+    const llama_kv_cache_context * mctx_cur;
+    if (use_tiered) {
+        mctx_cur = nullptr;
+    } else if (inp_tiered) {
+        mctx_cur = inp_tiered->mctx_swa;
+    } else {
+        const auto * mctx_iswa = inp->mctx;
+        mctx_cur = is_swa ? mctx_iswa->get_swa() : mctx_iswa->get_base();
+    }
 
-    build_attn_scale_kv_inputs(ctx0, mctx_cur, k_cur, v_cur, il);
+    if (mctx_cur) {
+        build_attn_scale_kv_inputs(ctx0, mctx_cur, k_cur, v_cur, il);
+    }
 
     // these nodes are added to the graph together so that they are not reordered
     // by doing so, the number of splits in the graph is reduced
@@ -3945,7 +4006,7 @@ static ggml_tensor * build_attn_iswa_impl(
     }
 
     // whole seq fits into batch in training mode
-    const bool use_kv_cur = cparams.training && k_cur && v_cur;
+    const bool use_kv_cur = !use_tiered && cparams.training && k_cur && v_cur;
     if (use_kv_cur) {
         GGML_ASSERT(mctx_cur->get_n_kv() == gctx.n_tokens);
     }
@@ -3956,21 +4017,28 @@ static ggml_tensor * build_attn_iswa_impl(
     if (store_kv && k_cur) {
         const auto & k_idxs = is_swa ? inp->get_k_idxs_swa() : inp->get_k_idxs();
 
-        ggml_build_forward_expand(gf, mctx_cur->cpy_k(ctx0, k_cur, k_idxs, il));
+        if (use_tiered) {
+            ggml_build_forward_expand(gf, mctx_tiered->cpy_k(ctx0, k_cur, k_idxs, il));
+        } else {
+            ggml_build_forward_expand(gf, mctx_cur->cpy_k(ctx0, k_cur, k_idxs, il));
+        }
     }
 
     if (store_kv && v_cur) {
         const auto & v_idxs = is_swa ? inp->get_v_idxs_swa() : inp->get_v_idxs();
 
-        ggml_build_forward_expand(gf, mctx_cur->cpy_v(ctx0, v_cur, v_idxs, il));
+        if (use_tiered) {
+            ggml_build_forward_expand(gf, mctx_tiered->cpy_v(ctx0, v_cur, v_idxs, il));
+        } else {
+            ggml_build_forward_expand(gf, mctx_cur->cpy_v(ctx0, v_cur, v_idxs, il));
+        }
     }
 
     ggml_tensor * q = q_cur;
-    ggml_tensor * k = use_kv_cur ? k_cur : mctx_cur->get_k(ctx0, il);
-    ggml_tensor * v = use_kv_cur ? v_cur : mctx_cur->get_v(ctx0, il);
-
-    ggml_tensor * cur = gctx.build_attn_mha(q, k, v, kq_mask, kv_rows, bias, bias_idxs, sinks, v_mla, 0, kq_scale, il,
-            mctx_cur->get_k_scale(il), mctx_cur->get_v_scale(il));
+    ggml_tensor * k = use_kv_cur ? k_cur : (use_tiered ? mctx_tiered->get_k(ctx0, il, (uint32_t) kq_mask->ne[0]) : mctx_cur->get_k(ctx0, il));
+    ggml_tensor * v = use_kv_cur ? v_cur : (use_tiered ? mctx_tiered->get_v(ctx0, il, (uint32_t) kq_mask->ne[0]) : mctx_cur->get_v(ctx0, il));
+    ggml_tensor * cur = gctx.build_attn_mha(q, k, v, kq_mask, use_tiered ? nullptr : kv_rows, bias, bias_idxs, sinks, v_mla, 0, kq_scale, il,
+            use_tiered ? nullptr : mctx_cur->get_k_scale(il), use_tiered ? nullptr : mctx_cur->get_v_scale(il));
     gctx.cb(cur, "kqv_out", il);
 
     if (v_rot) {
@@ -4218,6 +4286,38 @@ llm_graph_input_attn_kv_msa * llm_graph_context::build_attn_inp_kv_msa(bool msa_
 //       like with the non-sliding window equivalent
 //       once sliding-window hybrid caches are a thing.
 llm_graph_input_attn_kv_iswa * llm_graph_context::build_attn_inp_kv_iswa() const {
+    if (const auto * mctx_tiered = dynamic_cast<const llama_memory_tiered_context *>(mctx)) {
+        const auto * mctx_swa = mctx_tiered->get_swa_ctx();
+        auto inp = std::make_unique<llm_graph_input_attn_tiered>(hparams, cparams, mctx_tiered, mctx_swa);
+
+        inp->self_k_idxs = ggml_new_tensor_1d(ctx0, GGML_TYPE_I64, ubatch.n_tokens);
+        ggml_set_input(inp->self_k_idxs);
+        ggml_set_name(inp->self_k_idxs, "attn_inp_k_idxs");
+
+        inp->self_v_idxs = ggml_new_tensor_1d(ctx0, GGML_TYPE_I64, ubatch.n_tokens);
+        ggml_set_input(inp->self_v_idxs);
+        ggml_set_name(inp->self_v_idxs, "attn_inp_v_idxs");
+
+        const auto type_mask = cparams.flash_attn ? GGML_TYPE_F16 : GGML_TYPE_F32;
+        const uint32_t n_kv = mctx_tiered->get_n_kv();
+        inp->self_attn_mask.rows = nullptr;
+        inp->self_attn_mask.n_kv = n_kv;
+        inp->self_attn_mask.raw = ggml_new_tensor_4d(ctx0, type_mask, n_kv, ubatch.n_tokens, 1, 1);
+        ggml_set_input(inp->self_attn_mask.raw);
+        ggml_set_name(inp->self_attn_mask.raw, "attn_inp_kq_mask");
+
+        inp->self_k_idxs_swa = mctx_swa->build_input_k_idxs(ctx0, ubatch);
+        inp->self_v_idxs_swa = mctx_swa->build_input_v_idxs(ctx0, ubatch);
+        inp->self_attn_mask_swa = build_attn_inp_attn_mask(ctx0, mctx_swa, ubatch, cparams);
+
+        inp->self_k_rot.assign(hparams.n_layer_all, nullptr);
+        inp->self_v_rot.assign(hparams.n_layer_all, nullptr);
+        inp->self_k_rot_swa = mctx_swa->get_k_rot();
+        inp->self_v_rot_swa = mctx_swa->get_v_rot();
+
+        return (llm_graph_input_attn_kv_iswa *) res->add_input(std::move(inp));
+    }
+
     const auto * mctx_cur = static_cast<const llama_kv_cache_iswa_context *>(mctx);
 
     auto inp = std::make_unique<llm_graph_input_attn_kv_iswa>(hparams, cparams, mctx_cur);

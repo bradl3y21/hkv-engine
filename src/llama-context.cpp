@@ -419,6 +419,15 @@ llama_context::llama_context(
     cparams.moe_pack_path       = params.moe_pack_path ? params.moe_pack_path : "";
     cparams.moe_source_path     = params.moe_source_path ? params.moe_source_path : "";
 
+    cparams.hkv_tiered     = params.hkv_tiered;
+    cparams.hkv_cold_dtype = params.hkv_cold_dtype ? params.hkv_cold_dtype : "int8";
+    cparams.hkv_sink       = params.hkv_sink;
+    cparams.hkv_hot_window = params.hkv_hot_window;
+    cparams.hkv_l2_tokens  = params.hkv_l2_tokens;
+    cparams.hkv_residual_tokens = params.hkv_residual_tokens;
+    cparams.hkv_dir        = params.hkv_dir ? params.hkv_dir : "";
+    cparams.hkv_stage_dtype = params.hkv_stage_dtype ? params.hkv_stage_dtype : "f16";
+
     // resolved after flash attention, see resolve_fused_ops()
     {
         cparams.fused_kv_rows = false;
@@ -433,6 +442,11 @@ llama_context::llama_context(
             LLAMA_LOG_INFO("%s: LLAMA_KV_ROWS_DISABLE set, disabling kv_rows\n", __func__);
             cparams.auto_fkvr = false;
         }
+    }
+
+    if (cparams.hkv_tiered) {
+        cparams.fused_kv_rows = false;
+        cparams.auto_fkvr = false;
     }
 
     // initialized later
@@ -584,12 +598,14 @@ llama_context::llama_context(
     // init the memory module
     if (!hparams.vocab_only) {
         params_mem = {
-            /*.type_k    =*/ params.type_k,
-            /*.type_v    =*/ params.type_v,
-            /*.swa_full  =*/ params.swa_full,
-            /*.ctx_type  =*/ cparams.ctx_type,
-            /*.mem_other =*/ llama_get_memory(cparams.ctx_other),
-            /*.no_alloc  =*/ model.no_alloc(),
+            /*.type_k     =*/ params.type_k,
+            /*.type_v     =*/ params.type_v,
+            /*.type_k_swa =*/ params.type_k_swa,
+            /*.type_v_swa =*/ params.type_v_swa,
+            /*.swa_full   =*/ params.swa_full,
+            /*.ctx_type   =*/ cparams.ctx_type,
+            /*.mem_other  =*/ llama_get_memory(cparams.ctx_other),
+            /*.no_alloc   =*/ model.no_alloc(),
         };
 
         memory.reset(model.create_memory(params_mem, cparams));
@@ -668,7 +684,7 @@ llama_context::llama_context(
         sched_reserve();
 
         if (!cparams.flash_attn) {
-            if (ggml_is_quantized(params.type_v)) {
+            if (ggml_is_quantized(params.type_v) || ggml_is_quantized(params.type_v_swa)) {
                 throw std::runtime_error("quantized V cache was requested, but this requires Flash Attention");
             }
         }
@@ -2215,6 +2231,10 @@ llm_graph_result * llama_context::process_ubatch(const llama_ubatch & ubatch, ll
         LLAMA_LOG_ERROR("%s: failed to compute graph, compute status: %d\n", __func__, status);
         ret = status;
         return nullptr;
+    }
+
+    if (mctx && apply_mctx) {
+        mctx->post_ubatch(this);
     }
 
     ret = GGML_STATUS_SUCCESS;
@@ -5272,10 +5292,19 @@ llama_context_params llama_context_default_params() {
         /*.cb_eval_user_data           =*/ nullptr,
         /*.type_k                      =*/ GGML_TYPE_F16,
         /*.type_v                      =*/ GGML_TYPE_F16,
+        /*.type_k_swa                  =*/ GGML_TYPE_COUNT,
+        /*.type_v_swa                  =*/ GGML_TYPE_COUNT,
         /*.moe_cache_size              =*/ 0,
         /*.moe_cache_cpu_share         =*/ 0.0f,
         /*.moe_pack_path               =*/ nullptr,
         /*.moe_source_path             =*/ nullptr,
+        /*.hkv_cold_dtype              =*/ "int8",
+        /*.hkv_sink                    =*/ 4,
+        /*.hkv_hot_window              =*/ 512,
+        /*.hkv_l2_tokens               =*/ 0,
+        /*.hkv_residual_tokens          =*/ 0,
+        /*.hkv_dir                     =*/ nullptr,
+        /*.hkv_stage_dtype             =*/ "f16",
         /*.abort_callback              =*/ nullptr,
         /*.abort_callback_data         =*/ nullptr,
         /*.embeddings                  =*/ false,
@@ -5283,6 +5312,7 @@ llama_context_params llama_context_default_params() {
         /*.no_perf                     =*/ true,
         /*.op_offload                  =*/ true,
         /*.swa_full                    =*/ true,
+        /*.hkv_tiered                  =*/ false,
         /*.kv_unified                  =*/ false,
         /*.sampler                     =*/ nullptr,
         /*.n_sampler                   =*/ 0,
@@ -5329,12 +5359,32 @@ llama_context * llama_init_from_model(
         }
     }
 
-    if ((model->hparams.is_mla() || model->arch == LLM_ARCH_DEEPSEEK4 || model->arch == LLM_ARCH_DEEPSEEK41) && params.type_k != params.type_v) {
-        LLAMA_LOG_ERROR("%s: model does not support different K (%s) and V (%s) cache types\n", __func__, ggml_type_name(params.type_k), ggml_type_name(params.type_v));
-        return nullptr;
+    if (!model->hparams.is_swa_any() && (params.type_k_swa != GGML_TYPE_COUNT || params.type_v_swa != GGML_TYPE_COUNT)) {
+        LLAMA_LOG_WARN("%s: the model has no SWA layers - ignoring the SWA cache types\n", __func__);
+        params.type_k_swa = GGML_TYPE_COUNT;
+        params.type_v_swa = GGML_TYPE_COUNT;
     }
 
-    const bool fp8_cache = params.type_k == GGML_TYPE_F8_E4M3 || params.type_v == GGML_TYPE_F8_E4M3;
+    if (params.type_k_swa == GGML_TYPE_COUNT) {
+        params.type_k_swa = params.type_k;
+    }
+    if (params.type_v_swa == GGML_TYPE_COUNT) {
+        params.type_v_swa = params.type_v;
+    }
+
+    if (model->hparams.is_mla() || model->arch == LLM_ARCH_DEEPSEEK4 || model->arch == LLM_ARCH_DEEPSEEK41) {
+        if (params.type_k != params.type_v) {
+            LLAMA_LOG_ERROR("%s: model does not support different K (%s) and V (%s) cache types\n", __func__, ggml_type_name(params.type_k), ggml_type_name(params.type_v));
+            return nullptr;
+        }
+        if (params.type_k_swa != params.type_v_swa) {
+            LLAMA_LOG_ERROR("%s: model does not support different SWA K (%s) and V (%s) cache types\n", __func__, ggml_type_name(params.type_k_swa), ggml_type_name(params.type_v_swa));
+            return nullptr;
+        }
+    }
+
+    const bool fp8_cache = params.type_k == GGML_TYPE_F8_E4M3 || params.type_v == GGML_TYPE_F8_E4M3 ||
+                           params.type_k_swa == GGML_TYPE_F8_E4M3 || params.type_v_swa == GGML_TYPE_F8_E4M3;
     // Direct cache consumers do not use the shared attention scaling helpers.
     if (fp8_cache && (model->hparams.is_mla() ||
             model->arch == LLM_ARCH_DEEPSEEK32 ||
@@ -5373,7 +5423,7 @@ llama_context * llama_init_from_model(
         }
     }
 
-    if (ggml_is_quantized(params.type_v) && params.flash_attn_type != LLAMA_FLASH_ATTN_TYPE_ENABLED) {
+    if ((ggml_is_quantized(params.type_v) || ggml_is_quantized(params.type_v_swa)) && params.flash_attn_type != LLAMA_FLASH_ATTN_TYPE_ENABLED) {
         if (params.flash_attn_type == LLAMA_FLASH_ATTN_TYPE_AUTO) {
             LLAMA_LOG_INFO("%s: enabling flash_attn since it is required for quantized V cache\n", __func__);
             params.flash_attn_type = LLAMA_FLASH_ATTN_TYPE_ENABLED;
@@ -5384,23 +5434,21 @@ llama_context * llama_init_from_model(
         }
     }
 
-    if (params.flash_attn_type != LLAMA_FLASH_ATTN_TYPE_DISABLED && ggml_is_quantized(params.type_k)) {
-        const uint32_t blck_size = ggml_blck_size(params.type_k);
+    if (params.flash_attn_type != LLAMA_FLASH_ATTN_TYPE_DISABLED) {
         for (uint32_t il = 0; il < model->hparams.n_layer(); ++il) {
-            if (model->hparams.n_embd_head_k(il) % blck_size != 0) {
-                LLAMA_LOG_ERROR("%s: K cache type %s with block size %u does not divide n_embd_head_k=%u\n",
-                    __func__, ggml_type_name(params.type_k), blck_size, model->hparams.n_embd_head_k(il));
+            const bool is_swa = model->hparams.is_swa(il);
+
+            const ggml_type type_k = is_swa ? params.type_k_swa : params.type_k;
+            const ggml_type type_v = is_swa ? params.type_v_swa : params.type_v;
+
+            if (model->hparams.n_embd_head_k(il) % ggml_blck_size(type_k) != 0) {
+                LLAMA_LOG_ERROR("%s: K cache type %s with block size %" PRId64 " does not divide n_embd_head_k=%u\n",
+                    __func__, ggml_type_name(type_k), ggml_blck_size(type_k), model->hparams.n_embd_head_k(il));
                 return nullptr;
             }
-        }
-    }
-
-    if (params.flash_attn_type != LLAMA_FLASH_ATTN_TYPE_DISABLED && ggml_is_quantized(params.type_v)) {
-        const uint32_t blck_size = ggml_blck_size(params.type_v);
-        for (uint32_t il = 0; il < model->hparams.n_layer(); ++il) {
-            if (model->hparams.n_embd_head_v(il) % blck_size != 0) {
-                LLAMA_LOG_ERROR("%s: V cache type %s with block size %u does not divide n_embd_head_v=%u\n",
-                    __func__, ggml_type_name(params.type_v), blck_size, model->hparams.n_embd_head_v(il));
+            if (model->hparams.n_embd_head_v(il) % ggml_blck_size(type_v) != 0) {
+                LLAMA_LOG_ERROR("%s: V cache type %s with block size %" PRId64 " does not divide n_embd_head_v=%u\n",
+                    __func__, ggml_type_name(type_v), ggml_blck_size(type_v), model->hparams.n_embd_head_v(il));
                 return nullptr;
             }
         }

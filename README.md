@@ -1,3 +1,12 @@
+# HorizonKV tiered KV cache (fork of llama.cpp)
+
+This fork integrates **HorizonKV** (attention sinks + RAM hot ring + `int8`/`fp16` cold archive on SSD, plus bounded-VRAM **L2** sparse working-set mode and moment residuals) into a llama.cpp fork with SWA-aware memory and DFlash speculative decoding.
+
+- Full documentation, measured benchmarks (up to 1M-token context allocation and long-context recall/compaction/speed tests on an RTX 5080), CLI flags, and build/run scripts: **[`hkv/README.md`](hkv/README.md)**
+- Base cache primitive port and fork support by **Glimmer**; HorizonKV graph/memory integration, L2/residual/rollback work, and benchmark suite in this branch.
+
+---
+
 # llama.cpp
 
 ![llama.cpp](https://raw.githubusercontent.com/ggml-org/llama-brand/refs/heads/master/logo/svg/cover/llama-cpp/cover-llama-cpp-dark.svg)
