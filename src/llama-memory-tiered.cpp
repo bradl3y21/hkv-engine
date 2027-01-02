@@ -887,7 +887,14 @@ void llama_memory_tiered::prepare_l2_inputs(
     const uint32_t hot_n = layers[0].cache->hot_n();
     const uint32_t full_blocks = cold_n / L2_BLOCK;
     const uint32_t n_tokens = ubatch->n_tokens;
-    if (l2_turn_frozen && n_tokens > 1 && !l2_force_warm_once) {
+    uint32_t l2_n_out = 0;
+    if (ubatch && ubatch->output) {
+        for (uint32_t i = 0; i < n_tokens; ++i) l2_n_out += (ubatch->output[i] != 0);
+    } else {
+        l2_n_out = n_tokens;
+    }
+    const bool l2_is_decode_like = (n_tokens > 0 && l2_n_out == n_tokens);
+    if (l2_turn_frozen && n_tokens > 1 && !l2_is_decode_like && !l2_force_warm_once) {
         l2_turn_frozen = false;
     }
     const uint32_t n_res_rows = hkv_residual_tokens;

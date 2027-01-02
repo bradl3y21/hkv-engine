@@ -1,0 +1,215 @@
+{
+  "stock_dflash": {
+    "args_tail": [
+      "--cache-type-v-swa",
+      "f16",
+      "--flash-attn",
+      "on",
+      "--fit",
+      "off",
+      "-np",
+      "1",
+      "-t",
+      "20",
+      "-tb",
+      "20",
+      "--host",
+      "127.0.0.1",
+      "--port",
+      "8095",
+      "--jinja",
+      "--no-warmup",
+      "-lv",
+      "4"
+    ],
+    "healthy": true,
+    "load_s": 6.7,
+    "m128k_turn1": {
+      "wall_s": 70.16,
+      "prompt_n": 124582,
+      "cache_n": 0,
+      "prompt_tps": 1783.1,
+      "dec_tps": 27.5,
+      "hit_zephyr": true,
+      "content": "ZEPHYR-6641"
+    },
+    "m128k_turn2_cached": {
+      "wall_s": 0.28,
+      "prompt_n": 23,
+      "cache_n": 124558,
+      "dec_tps": 76.7,
+      "hit_kx": true,
+      "content": "KX-90427-B"
+    },
+    "m32k_longdecode": {
+      "wall_s": 14.58,
+      "prompt_n": 30030,
+      "cache_n": 0,
+      "prompt_tps": 2103.8,
+      "dec_tps": 77.6,
+      "predicted_n": 11
+    },
+    "gpu": {
+      "max_gpu": 15667.0,
+      "min_free": 311.0,
+      "guard": false
+    },
+    "gpu_after_stop": [
+      960.0,
+      15018.0
+    ],
+    "log_stats": {
+      "turn_warm_fires": 0,
+      "draft_acceptance_mean": 0.1074,
+      "draft_acceptance_last": 0.1,
+      "eval_tps_last3": [
+        76.7,
+        2103.8,
+        77.6
+      ],
+      "slow_loop_fires": 0
+    }
+  },
+  "l2fixed_dflash": {
+    "args_tail": [
+      "-lv",
+      "4",
+      "--hkv-tiered",
+      "--hkv-cold-dtype",
+      "int8",
+      "--hkv-stage-dtype",
+      "f16",
+      "--hkv-l2-tokens",
+      "8192",
+      "--hkv-sink",
+      "4",
+      "--hkv-hot-window",
+      "512",
+      "--hkv-l2-turn-warm",
+      "--hkv-layer-max-agg",
+      "--hkv-l2-slow-loop",
+      "--hkv-l2-slow-loop-interval",
+      "16",
+      "--hkv-dir",
+      "C:\\Users\\magnu\\Documents\\Default Project\\hkv-engine\\scratch\\ab-cold-l2fixed_dflash"
+    ],
+    "healthy": true,
+    "load_s": 5.2,
+    "m128k_turn1": {
+      "wall_s": 65.94,
+      "prompt_n": 124582,
+      "cache_n": 0,
+      "prompt_tps": 1898.4,
+      "dec_tps": 26.8,
+      "hit_zephyr": true,
+      "content": "ZEPHYR-6641"
+    },
+    "m128k_turn2_cached": {
+      "wall_s": 0.77,
+      "prompt_n": 23,
+      "cache_n": 124558,
+      "dec_tps": 53.0,
+      "hit_kx": true,
+      "content": "KX-90427-B"
+    },
+    "m32k_longdecode": {
+      "wall_s": 17.15,
+      "prompt_n": 30030,
+      "cache_n": 0,
+      "prompt_tps": 1904.8,
+      "dec_tps": 66.6,
+      "predicted_n": 11
+    },
+    "gpu": {
+      "max_gpu": 15299.0,
+      "min_free": 679.0,
+      "guard": false
+    },
+    "gpu_after_stop": [
+      960.0,
+      15018.0
+    ],
+    "log_stats": {
+      "turn_warm_fires": 3,
+      "draft_acceptance_mean": 0.0722,
+      "draft_acceptance_last": 0.1,
+      "eval_tps_last3": [
+        53.0,
+        1904.8,
+        66.7
+      ],
+      "slow_loop_fires": 0
+    }
+  },
+  "l2fixed_nodraft": {
+    "args_tail": [
+      "-lv",
+      "4",
+      "--hkv-tiered",
+      "--hkv-cold-dtype",
+      "int8",
+      "--hkv-stage-dtype",
+      "f16",
+      "--hkv-l2-tokens",
+      "8192",
+      "--hkv-sink",
+      "4",
+      "--hkv-hot-window",
+      "512",
+      "--hkv-l2-turn-warm",
+      "--hkv-layer-max-agg",
+      "--hkv-l2-slow-loop",
+      "--hkv-l2-slow-loop-interval",
+      "16",
+      "--hkv-dir",
+      "C:\\Users\\magnu\\Documents\\Default Project\\hkv-engine\\scratch\\ab-cold-l2fixed_nodraft"
+    ],
+    "healthy": true,
+    "load_s": 4.7,
+    "m128k_turn1": {
+      "wall_s": 66.38,
+      "prompt_n": 124582,
+      "cache_n": 0,
+      "prompt_tps": 1883.3,
+      "dec_tps": 41.9,
+      "hit_zephyr": true,
+      "content": "ZEPHYR-6641"
+    },
+    "m128k_turn2_cached": {
+      "wall_s": 0.82,
+      "prompt_n": 23,
+      "cache_n": 124558,
+      "dec_tps": 42.6,
+      "hit_kx": true,
+      "content": "KX-90427-B"
+    },
+    "m32k_longdecode": {
+      "wall_s": 17.03,
+      "prompt_n": 30030,
+      "cache_n": 0,
+      "prompt_tps": 1908.0,
+      "dec_tps": 43.6,
+      "predicted_n": 9
+    },
+    "gpu": {
+      "max_gpu": 13377.0,
+      "min_free": 2601.0,
+      "guard": false
+    },
+    "gpu_after_stop": [
+      960.0,
+      15018.0
+    ],
+    "log_stats": {
+      "turn_warm_fires": 3,
+      "draft_acceptance_mean": null,
+      "draft_acceptance_last": null,
+      "eval_tps_last3": [
+        42.5,
+        1908.0,
+        43.6
+      ],
+      "slow_loop_fires": 0
+    }
+  }
+}

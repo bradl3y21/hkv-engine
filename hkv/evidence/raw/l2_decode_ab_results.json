@@ -1,0 +1,98 @@
+{
+  "stock_dflash": {
+    "ctx32k_decode256": {
+      "prompt_n": 30029,
+      "cache_n": 0,
+      "prompt_tps": 2109.6,
+      "predicted_n": 256,
+      "dec_tps": 68.32,
+      "predicted_ms": 3732.164
+    },
+    "ctx100k_decode256": {
+      "prompt_n": 70261,
+      "cache_n": 29768,
+      "prompt_tps": 1756.9,
+      "predicted_n": 256,
+      "dec_tps": 79.61,
+      "predicted_ms": 3203.084
+    },
+    "gpu": {
+      "max_gpu": 15614.0,
+      "min_free": 364.0,
+      "guard": false
+    },
+    "gpu_after_stop": [
+      907.0,
+      15071.0
+    ],
+    "log_stats": {
+      "turn_warm_fires": 0,
+      "slow_loop_fires": 0,
+      "draft_accept_mean": 0.0972
+    }
+  },
+  "l2fixed_dflash": {
+    "ctx32k_decode256": {
+      "prompt_n": 30029,
+      "cache_n": 0,
+      "prompt_tps": 1901.8,
+      "predicted_n": 256,
+      "dec_tps": 57.47,
+      "predicted_ms": 4436.847
+    },
+    "ctx100k_decode256": {
+      "prompt_n": 70261,
+      "cache_n": 29768,
+      "prompt_tps": 1494.9,
+      "predicted_n": 256,
+      "dec_tps": 45.18,
+      "predicted_ms": 5644.421
+    },
+    "gpu": {
+      "max_gpu": 15244.0,
+      "min_free": 734.0,
+      "guard": false
+    },
+    "gpu_after_stop": [
+      907.0,
+      15071.0
+    ],
+    "log_stats": {
+      "turn_warm_fires": 2,
+      "slow_loop_fires": 12,
+      "draft_accept_mean": 0.0976
+    }
+  },
+  "l2fixed_nodraft": {
+    "ctx32k_decode256": {
+      "prompt_n": 30029,
+      "cache_n": 0,
+      "prompt_tps": 1899.8,
+      "predicted_n": 256,
+      "dec_tps": 41.22,
+      "predicted_ms": 6187.035
+    },
+    "ctx100k_decode256": {
+      "prompt_n": 70261,
+      "cache_n": 29768,
+      "prompt_tps": 1499.1,
+      "predicted_n": 256,
+      "dec_tps": 40.23,
+      "predicted_ms": 6339.277
+    },
+    "gpu": {
+      "max_gpu": 13324.0,
+      "min_free": 2654.0,
+      "guard": false
+    },
+    "gpu_after_stop": [
+      907.0,
+      15071.0
+    ],
+    "log_stats": {
+      "turn_warm_fires": 2,
+      "slow_loop_fires": 30,
+      "draft_accept_mean": null
+    }
+  }
+}

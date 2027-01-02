@@ -1,0 +1,63 @@
+{
+  "source": "Portside logs/server-8094.log (live Portside GUI run window ending 2027-01-02 09:14; server verbosity=3 so LLAMA_LOG_INFO L2 lines suppressed)",
+  "n_ctx_slot": 1000448,
+  "max_stop_processing_n_tokens": 144536,
+  "n_prompt_eval_timings": 104,
+  "n_decode_eval_timings": 104,
+  "prompt_eval_tps_for_chunks_ge_50k_tokens": {
+    "count": 20,
+    "min": 1186.59,
+    "median": 1432.37,
+    "max": 1532.71
+  },
+  "prompt_eval_examples_80k_tokens": [
+    {
+      "ms": 57197.1,
+      "tokens": 87566,
+      "tps": 1530.95
+    },
+    {
+      "ms": 67561.56,
+      "tokens": 80573,
+      "tps": 1192.59
+    },
+    {
+      "ms": 68629.71,
+      "tokens": 81821,
+      "tps": 1192.21
+    },
+    {
+      "ms": 69065.88,
+      "tokens": 81953,
+      "tps": 1186.59
+    },
+    {
+      "ms": 70025.21,
+      "tokens": 83335,
+      "tps": 1190.07
+    }
+  ],
+  "decode_eval_tps_all_requests": {
+    "min": 55.1,
+    "median": 167.25,
+    "max": 392.16
+  },
+  "decode_eval_examples_tps_180_to_205_tokens_ge_100": [
+    {
+      "tokens": 173,
+      "tps": 186.22
+    },
+    {
+      "tokens": 142,
+      "tps": 203.13
+    },
+    {
+      "tokens": 174,
+      "tps": 180.44
+    },
+    {
+      "tokens": 111,
+      "tps": 187.4
+    }
+  ]
+}

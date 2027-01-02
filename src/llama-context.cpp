@@ -2319,38 +2319,46 @@ llm_graph_result * llama_context::process_ubatch(const llama_ubatch & ubatch, ll
         mctx->post_ubatch(this);
     }
 
-    // Per-turn L2 warm-up (and optional slow-loop bounded refresh during decode).
-    // Recomputes use set_inputs + graph_compute WITHOUT calling post_ubatch again, so K/V are never appended twice.
+    // Per-turn L2 warm-up (once per prompt, on final prefill ubatch only) and slow-loop on decode/verify.
+    // Uses set_inputs + graph_compute WITHOUT post_ubatch again so K/V are never appended twice.
     if (mctx && apply_mctx && cparams.hkv_tiered && cparams.hkv_l2_tokens > 0 &&
         (cparams.hkv_l2_turn_warm || cparams.hkv_l2_slow_loop)) {
-        if (ubatch.n_tokens > 1) {
+        uint32_t l2_out_count = 0;
+        if (ubatch.output) {
+            for (uint32_t i = 0; i < ubatch.n_tokens; ++i) l2_out_count += (ubatch.output[i] != 0);
+        } else {
+            l2_out_count = ubatch.n_tokens;
+        }
+        // Prompt prefill has only final token(s) marked for logits; decode and spec-verify mark all positions.
+        const bool is_prompt_tail = (ubatch.n_tokens >= 4 && l2_out_count > 0 && l2_out_count < ubatch.n_tokens);
+        const bool is_decode_ub   = (ubatch.n_tokens > 0 && l2_out_count == ubatch.n_tokens);
+
+        if (cparams.hkv_l2_turn_warm && is_prompt_tail) {
             hkv_l2_sl_dec_seen = 0;
-            if (cparams.hkv_l2_turn_warm && ubatch.n_tokens >= 4 && ubatch.n_tokens <= 256) {
-                mctx->warm_l2_for_turn(this);
-                res->set_inputs(&ubatch);
-                const auto warm_status = graph_compute(res->get_gf(), ubatch.n_tokens > 1);
-                if (warm_status != GGML_STATUS_SUCCESS) {
-                    LLAMA_LOG_ERROR("%s: L2 turn warm recompute failed with status %d\n", __func__, (int) warm_status);
-                    ret = warm_status;
-                    return nullptr;
-                }
-                LLAMA_LOG_INFO("%s: hkv L2 turn warm recompute done for ubatch n_tokens=%u\n", __func__, ubatch.n_tokens);
+            mctx->warm_l2_for_turn(this);
+            res->set_inputs(&ubatch);
+            const auto warm_status = graph_compute(res->get_gf(), ubatch.n_tokens > 1);
+            if (warm_status != GGML_STATUS_SUCCESS) {
+                LLAMA_LOG_ERROR("%s: L2 turn warm recompute failed with status %d\n", __func__, (int) warm_status);
+                ret = warm_status;
+                return nullptr;
             }
-        } else if (cparams.hkv_l2_slow_loop) {
+            LLAMA_LOG_INFO("%s: hkv L2 turn warm once-per-prompt done (n_tokens=%u)\n", __func__, ubatch.n_tokens);
+        } else if (cparams.hkv_l2_slow_loop && is_decode_ub) {
             const int32_t interval = std::max(8, cparams.hkv_l2_slow_loop_interval);
             hkv_l2_sl_dec_seen++;
             if (hkv_l2_sl_dec_seen >= interval && hkv_l2_sl_dec_seen % interval == 0) {
-                auto qmap = l2_read_probe_q(res->get_gf(), model.hparams, ubatch.n_tokens, 1);
+                auto qmap = l2_read_probe_q(res->get_gf(), model.hparams, ubatch.n_tokens, 2);
                 if (!qmap.empty()) {
                     mctx->set_l2_turn_q(qmap);
                     mctx->slow_refresh_l2_bounded(this);
                     res->set_inputs(&ubatch);
-                    const auto st = graph_compute(res->get_gf(), false);
+                    const auto st = graph_compute(res->get_gf(), ubatch.n_tokens > 1);
                     if (st != GGML_STATUS_SUCCESS) {
                         ret = st;
                         return nullptr;
                     }
-                    LLAMA_LOG_INFO("%s: hkv L2 slow-loop bounded refresh at decode count %d\n", __func__, hkv_l2_sl_dec_seen);
+                    LLAMA_LOG_INFO("%s: hkv L2 slow-loop bounded refresh at decode step %d\n", __func__, hkv_l2_sl_dec_seen);
                 }
             }
         }

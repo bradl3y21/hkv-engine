@@ -1,0 +1,95 @@
+{
+  "source": "local Portside session chat-1798863876-20684-0 (project 636f5b58a7fb1b6f), aggregate metrics only; raw chat JSON remains local and private",
+  "n_msgs": 659,
+  "team": false,
+  "reasoning_effort": "xhigh",
+  "first_created_epoch": 1798863876,
+  "chat_updated_epoch": 1798881260,
+  "total_span_seconds": 17384,
+  "tool_call_counts": {
+    "mission": 10,
+    "shell": 97,
+    "mcp__blender__get_addon_status": 1,
+    "mcp__blender__execute_blender_code": 15,
+    "write": 8,
+    "read": 294,
+    "edit": 5,
+    "mcp__blender__get_scene_info": 4,
+    "apply_patch": 2,
+    "lsp_status": 1,
+    "blender_look": 2,
+    "blender_run_file": 3
+  },
+  "write_tool_call_msg_indices": [
+    15,
+    15,
+    33,
+    33,
+    33,
+    47,
+    85,
+    85
+  ],
+  "edit_tool_call_msg_indices": [
+    92,
+    94,
+    100,
+    100,
+    109
+  ],
+  "apply_patch_calls": [
+    {
+      "msg_index": 451,
+      "args_keys": [],
+      "args_chars": 2
+    },
+    {
+      "msg_index": 506,
+      "args_keys": [
+        "path"
+      ],
+      "args_chars": 33
+    }
+  ],
+  "last_real_write_or_edit_msg_index": 109,
+  "write_or_edit_tool_calls_after_index_110": 0,
+  "max_repeat_identical_batch": 6,
+  "identical_batches_repeated_gt2": 7,
+  "shell_calls_total": 97,
+  "bash_style_shell_calls": 25,
+  "foreign_path_arg_calls": 18,
+  "mission_tool_calls": 10,
+  "assistant_messages_containing_resuming": 138,
+  "pruned_tool_result_msgs_in_saved_view": 314,
+  "compaction_markers": 0,
+  "turns": [
+    {
+      "turn": 0,
+      "created_epoch": 1798863876,
+      "seconds_since_prev_user_turn": null,
+      "user_chars": 194,
+      "edits_recorded_count": 13
+    },
+    {
+      "turn": 1,
+      "created_epoch": 1798870040,
+      "seconds_since_prev_user_turn": 6164,
+      "user_chars": 8,
+      "edits_recorded_count": 0
+    },
+    {
+      "turn": 2,
+      "created_epoch": 1798876413,
+      "seconds_since_prev_user_turn": 6373,
+      "user_chars": 754,
+      "edits_recorded_count": 0
+    },
+    {
+      "turn": 3,
+      "created_epoch": 1798879514,
+      "seconds_since_prev_user_turn": 3101,
+      "user_chars": 6,
+      "edits_recorded_count": 0
+    }
+  ]
+}
