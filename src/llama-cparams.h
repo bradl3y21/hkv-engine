@@ -67,6 +67,8 @@ struct llama_cparams {
     bool hkv_tiered = false;
 bool hkv_l2_turn_warm = false;
 bool hkv_layer_max_agg = false;
+bool hkv_l2_slow_loop = false;
+int32_t hkv_l2_slow_loop_interval = 64;
     std::string hkv_cold_dtype = "int8";
     uint32_t hkv_sink = 4;
     uint32_t hkv_hot_window = 512;

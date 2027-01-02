@@ -1,0 +1,597 @@
+{
+  "mode": "l2_warm_maxl",
+  "args": "peakrq2k",
+  "checks": [
+    {
+      "ctx_end": 128000,
+      "hits": 5,
+      "total": 23,
+      "avg_dec_tps": 50.87975826043007,
+      "by_kind": {
+        "frequency": [
+          1,
+          3
+        ],
+        "tcp_port": [
+          1,
+          5
+        ],
+        "vault_token": [
+          0,
+          4
+        ],
+        "keeper_name": [
+          1,
+          6
+        ],
+        "override_phrase": [
+          2,
+          3
+        ],
+        "serial": [
+          0,
+          2
+        ]
+      },
+      "details": [
+        {
+          "key": "needle_02_raven6_frequency",
+          "kind": "frequency",
+          "hit": true,
+          "expect": "51.4",
+          "content": "The backup relay frequency for station raven6 is **51.4 megahertz**.\n\nThis value is given in the network note in the log"
+        },
+        {
+          "key": "needle_04_otter13_tcp_port",
+          "kind": "tcp_port",
+          "hit": false,
+          "expect": "31713",
+          "content": "The diagnostic listening port for node **otter13** is **33168**.\n\nThis value was found in the log entry:\n\n> Network note"
+        },
+        {
+          "key": "needle_06_quartz_vault_token",
+          "kind": "vault_token",
+          "hit": false,
+          "expect": "SBPQTFA",
+          "content": "The storage vault token for site quartz is **QZV-9K2M4**.\n\nThis was found in the Harbor registry note embedded in the lo"
+        },
+        {
+          "key": "needle_07_onyx_keeper_name",
+          "kind": "keeper_name",
+          "hit": false,
+          "expect": "Vale",
+          "content": "Nilsa Voss"
+        },
+        {
+          "key": "needle_09_raven2_override_phrase",
+          "kind": "override_phrase",
+          "hit": true,
+          "expect": "DRANIXOS",
+          "content": "The emergency override phrase for generator raven2 is **DRANIXOS**.\n\nThis was stated in the protocol note embedded in th"
+        },
+        {
+          "key": "needle_10_amber_tcp_port",
+          "kind": "tcp_port",
+          "hit": false,
+          "expect": "40488",
+          "content": "The diagnostic listening port for node amber is **33168**.\n\nThis is derived from the Harbor registry note in the log:\n\n>"
+        },
+        {
+          "key": "needle_13_otter6_keeper_name",
+          "kind": "keeper_name",
+          "hit": true,
+          "expect": "Sorenson",
+          "content": "The lighthouse keeper at port otter6 is **Garrick Sorenson**.\n\nThis is stated in the Harbor registry note embedded in th"
+        },
+        {
+          "key": "needle_15_kite5_override_phrase",
+          "kind": "override_phrase",
+          "hit": true,
+          "expect": "DRATOVIX",
+          "content": "The emergency override phrase for generator kite5 is **DRATOVIX**."
+        },
+        {
+          "key": "needle_18_raven4_vault_token",
+          "kind": "vault_token",
+          "hit": false,
+          "expect": "O5Q0BH0",
+          "content": "The storage vault token for site raven4 is **Q9K-2M4P7**.\n\nThis was found in the log entry:\n\n> \"Storage vault token for "
+        },
+        {
+          "key": "needle_19_lynx8_keeper_name",
+          "kind": "keeper_name",
+          "hit": false,
+          "expect": "Halvorsen",
+          "content": "The lighthouse keeper at port lynx8 is **Nils Vale**.\n\nThis is stated in the harbor registry note embedded in the log:\n\n"
+        },
+        {
+          "key": "needle_22_reactor_tcp_port",
+          "kind": "tcp_port",
+          "hit": false,
+          "expect": "28805",
+          "content": "The diagnostic listening port for node reactor is **38079**.\n\nThis value is given in the network note embedded in the lo"
+        },
+        {
+          "key": "needle_24_kite1_vault_token",
+          "kind": "vault_token",
+          "hit": false,
+          "expect": "W1XQX2U",
+          "content": "The storage vault token for site kite1 is **O5Q0BH0**.\n\nThis was found in the Harbor registry note embedded in the log:\n"
+        },
+        {
+          "key": "needle_25_iris_keeper_name",
+          "kind": "keeper_name",
+          "hit": false,
+          "expect": "Vale",
+          "content": "The lighthouse keeper at port iris is **Mara Voss**.\n\nThis is stated in the harbor registry note embedded in the log:\n\n>"
+        },
+        {
+          "key": "needle_28_ember_tcp_port",
+          "kind": "tcp_port",
+          "hit": false,
+          "expect": "38079",
+          "content": "The diagnostic listening port for node ember is **33168**.\n\nThis value is given in the protocol note in the log:\n\n> Prot"
+        },
+        {
+          "key": "needle_29_lynx9_serial",
+          "kind": "serial",
+          "hit": false,
+          "expect": "LVZ-XME0L",
+          "content": "The spare turbine serial for bay lynx9 is **YBV-RGQBM**.\n\nThis was found in the inventory memo embedded in the log:\n\n> I"
+        },
+        {
+          "key": "needle_30_kite15_vault_token",
+          "kind": "vault_token",
+          "hit": false,
+          "expect": "DQEFO6Y",
+          "content": "The storage vault token for site kite15 is **O5Q0BH0**.\n\nThis was stated in the security memo embedded in the log:\n\n> \"S"
+        },
+        {
+          "key": "needle_31_lynx18_keeper_name",
+          "kind": "keeper_name",
+          "hit": false,
+          "expect": "Kessler",
+          "content": "The lighthouse keeper at port lynx18 is **Mara Voss**.\n\nThis is established by the following evidence in the log:\n\n* The"
+        },
+        {
+          "key": "needle_35_raven5_serial",
+          "kind": "serial",
+          "hit": false,
+          "expect": "H86-C8BHK",
+          "content": "The spare turbine serial for bay raven5 is **YBV-RGQBM**."
+        },
+        {
+          "key": "needle_38_kite16_frequency",
+          "kind": "frequency",
+          "hit": false,
+          "expect": "63.0",
+          "content": "The backup relay frequency for station **kite16** is **51.4 megahertz**.\n\nThis value is given in the network note in the"
+        },
+        {
+          "key": "needle_39_granite_override_phrase",
+          "kind": "override_phrase",
+          "hit": false,
+          "expect": "KELRANEK",
+          "content": "The emergency override phrase for generator granite is **DRANIXOS**.\n\nThis phrase was provided in the protocol note embe"
+        },
+        {
+          "key": "needle_40_otter0_tcp_port",
+          "kind": "tcp_port",
+          "hit": true,
+          "expect": "33168",
+          "content": "The diagnostic listening port for node **otter0** is **33168**.\n\nThis is stated in the Harbor registry note:\n\n> \"Harbor "
+        },
+        {
+          "key": "needle_43_kite0_keeper_name",
+          "kind": "keeper_name",
+          "hit": false,
+          "expect": "Kessler",
+          "content": "The lighthouse keeper at port kite0 is **Mara Voss**.\n\nThis is stated in the Harbor registry note embedded in the log:\n\n"
+        },
+        {
+          "key": "needle_44_lynx6_frequency",
+          "kind": "frequency",
+          "hit": false,
+          "expect": "112.1",
+          "content": "The backup relay frequency for station lynx6 is **51.4 megahertz**.\n\nThis is stated in the log entry:\n\n> \"The backup rel"
+        }
+      ]
+    },
+    {
+      "ctx_end": 256000,
+      "hits": 7,
+      "total": 48,
+      "avg_dec_tps": 52.55472834689886,
+      "by_kind": {
+        "vault_token": [
+          1,
+          8
+        ],
+        "keeper_name": [
+          2,
+          8
+        ],
+        "frequency": [
+          1,
+          8
+        ],
+        "override_phrase": [
+          1,
+          8
+        ],
+        "tcp_port": [
+          2,
+          8
+        ],
+        "serial": [
+          0,
+          8
+        ]
+      },
+      "details": [
+        {
+          "key": "needle_00_tundra_vault_token",
+          "kind": "vault_token",
+          "hit": false,
+          "expect": "6UB5O3C",
+          "content": "The storage vault token for site tundra is **TUN-9K2Q7**.\n\nThis was derived by following the chain of custody records:\n\n"
+        },
+        {
+          "key": "needle_01_violet_keeper_name",
+          "kind": "keeper_name",
+          "hit": true,
+          "expect": "Ashby",
+          "content": "Bram Ashby"
+        },
+        {
+          "key": "needle_02_raven6_frequency",
+          "kind": "frequency",
+          "hit": false,
+          "expect": "51.4",
+          "content": "52.3 megahertz"
+        },
+        {
+          "key": "needle_03_raven8_override_phrase",
+          "kind": "override_phrase",
+          "hit": false,
+          "expect": "DRASIKAL",
+          "content": "The emergency override phrase for generator raven8 is **DRARANEK**.\n\nThis phrase was provided in the protocol note in th"
+        },
+        {
+          "key": "needle_04_otter13_tcp_port",
+          "kind": "tcp_port",
+          "hit": false,
+          "expect": "31713",
+          "content": "The diagnostic listening port for node otter13 is 33168.\n\nThis was found in the network note embedded in the log:\n\n> Net"
+        },
+        {
+          "key": "needle_05_kite3_serial",
+          "kind": "serial",
+          "hit": false,
+          "expect": "EHQ-SL4NM",
+          "content": "The spare turbine serial for bay kite3 is **HMR-VU907**.\n\nThis was identified from the inventory memo in the log:\n\n> Inv"
+        },
+        {
+          "key": "needle_06_quartz_vault_token",
+          "kind": "vault_token",
+          "hit": false,
+          "expect": "SBPQTFA",
+          "content": "The storage vault token for site quartz is **HMR-VU907**.\n\nThis was found in the inventory memo embedded in the log:\n\n> "
+        },
+        {
+          "key": "needle_07_onyx_keeper_name",
+          "kind": "keeper_name",
+          "hit": true,
+          "expect": "Vale",
+          "content": "Nils Vale"
+        },
+        {
+          "key": "needle_08_raven1_frequency",
+          "kind": "frequency",
+          "hit": false,
+          "expect": "148.8",
+          "content": "The backup relay frequency for station raven1 is **52.3 megahertz**.\n\nThis is stated in the telemetry memo in the provid"
+        },
+        {
+          "key": "needle_09_raven2_override_phrase",
+          "kind": "override_phrase",
+          "hit": false,
+          "expect": "DRANIXOS",
+          "content": "The emergency override phrase for generator raven2 is **DRARANEK**.\n\nThis phrase was provided in the protocol note in th"
+        },
+        {
+          "key": "needle_10_amber_tcp_port",
+          "kind": "tcp_port",
+          "hit": false,
+          "expect": "40488",
+          "content": "The diagnostic listening port for node amber is **33168**.\n\nThis was stated in the network note in the log:\n\n> Network n"
+        },
+        {
+          "key": "needle_11_kite19_serial",
+          "kind": "serial",
+          "hit": false,
+          "expect": "M08-NKY9B",
+          "content": "The spare turbine serial for bay kite19 is **KITE19-4821**."
+        },
+        {
+          "key": "needle_12_lynx14_vault_token",
+          "kind": "vault_token",
+          "hit": false,
+          "expect": "NB05W91",
+          "content": "O5Q0BH0"
+        },
+        {
+          "key": "needle_13_otter6_keeper_name",
+          "kind": "keeper_name",
+          "hit": false,
+          "expect": "Sorenson",
+          "content": "The lighthouse keeper at port otter6 is **Mara Voss**.\n\nThis is stated in the harbor registry note embedded in the log:\n"
+        },
+        {
+          "key": "needle_14_indigo_frequency",
+          "kind": "frequency",
+          "hit": false,
+          "expect": "91.3",
+          "content": "The backup relay frequency for station indigo is **52.3 megahertz**."
+        },
+        {
+          "key": "needle_15_kite5_override_phrase",
+          "kind": "override_phrase",
+          "hit": false,
+          "expect": "DRATOVIX",
+          "content": "The emergency override phrase for generator kite5 is **DRANIXOS**.\n\nThis phrase was provided in the diagnostic note for "
+        },
+        {
+          "key": "needle_16_zephyr_tcp_port",
+          "kind": "tcp_port",
+          "hit": false,
+          "expect": "19865",
+          "content": "The diagnostic listening port for node zephyr is 33168.\n\nThis was stated in the network note in the log:\n\n> Network note"
+        },
+        {
+          "key": "needle_17_moss_serial",
+          "kind": "serial",
+          "hit": false,
+          "expect": "D7Z-2343X",
+          "content": "The spare turbine serial for bay moss is **O5Q0BH0**.\n\nThis was found in the Harbor registry note:\n\n> Harbor registry no"
+        },
+        {
+          "key": "needle_18_raven4_vault_token",
+          "kind": "vault_token",
+          "hit": true,
+          "expect": "O5Q0BH0",
+          "content": "The storage vault token for site raven4 is **O5Q0BH0**.\n\nThis was found in the inventory memo embedded in the log:\n\n> In"
+        },
+        {
+          "key": "needle_19_lynx8_keeper_name",
+          "kind": "keeper_name",
+          "hit": false,
+          "expect": "Halvorsen",
+          "content": "The lighthouse keeper at port lynx8 is **Nils Vale**.\n\nThis is stated in the Harbor registry note in the provided text:\n"
+        },
+        {
+          "key": "needle_20_otter3_frequency",
+          "kind": "frequency",
+          "hit": false,
+          "expect": "70.0",
+          "content": "The backup relay frequency for station otter3 is 116.5 megahertz."
+        },
+        {
+          "key": "needle_21_maple_override_phrase",
+          "kind": "override_phrase",
+          "hit": false,
+          "expect": "BRASIKOR",
+          "content": "The emergency override phrase for generator maple is **DRANIXOS**.\n\nThis was stated in the log as: \"Protocol: the steady"
+        },
+        {
+          "key": "needle_22_reactor_tcp_port",
+          "kind": "tcp_port",
+          "hit": true,
+          "expect": "28805",
+          "content": "The diagnostic listening port for node reactor is 28805."
+        },
+        {
+          "key": "needle_23_kite12_serial",
+          "kind": "serial",
+          "hit": false,
+          "expect": "HMR-VU907",
+          "content": "The spare turbine serial for bay kite12 is **KITE12-7741**.\n\nThis was found by tracing the bay kite12 registry entry thr"
+        },
+        {
+          "key": "needle_24_kite1_vault_token",
+          "kind": "vault_token",
+          "hit": false,
+          "expect": "W1XQX2U",
+          "content": "The storage vault token for site kite1 is **DRANIXOS**.\n\nThis token was provided in the emergency override phrase for ge"
+        },
+        {
+          "key": "needle_25_iris_keeper_name",
+          "kind": "keeper_name",
+          "hit": false,
+          "expect": "Vale",
+          "content": "The lighthouse keeper at port iris is **Mara Voss**.\n\nThis is stated in the Harbor registry note in the provided text:\n\n"
+        },
+        {
+          "key": "needle_26_lynx0_frequency",
+          "kind": "frequency",
+          "hit": false,
+          "expect": "116.5",
+          "content": "The backup relay frequency for station lynx0 is 52.3 megahertz."
+        },
+        {
+          "key": "needle_27_sable_override_phrase",
+          "kind": "override_phrase",
+          "hit": false,
+          "expect": "KELVELOS",
+          "content": "The emergency override phrase for generator sable is **DRATOVIX**.\n\nThis phrase was provided in the protocol note in the"
+        },
+        {
+          "key": "needle_28_ember_tcp_port",
+          "kind": "tcp_port",
+          "hit": false,
+          "expect": "38079",
+          "content": "The diagnostic listening port for node ember is **33168**.\n\nThis is stated in the Harbor registry note:\n\n> \"Network note"
+        },
+        {
+          "key": "needle_29_lynx9_serial",
+          "kind": "serial",
+          "hit": false,
+          "expect": "LVZ-XME0L",
+          "content": "The spare turbine serial for bay lynx9 is **HMR-VU907**.\n\nThis was identified from the inventory memo in the log:\n\n> Inv"
+        },
+        {
+          "key": "needle_30_kite15_vault_token",
+          "kind": "vault_token",
+          "hit": false,
+          "expect": "DQEFO6Y",
+          "content": "O5Q0BH0"
+        },
+        {
+          "key": "needle_31_lynx18_keeper_name",
+          "kind": "keeper_name",
+          "hit": false,
+          "expect": "Kessler",
+          "content": "The lighthouse keeper at port lynx18 is **Mara Voss**.\n\nThis is stated in the inventory memo:\n\n> Inventory memo: the lig"
+        },
+        {
+          "key": "needle_32_otter1_frequency",
+          "kind": "frequency",
+          "hit": true,
+          "expect": "52.3",
+          "content": "The backup relay frequency for station otter1 is **52.3 megahertz**.\n\nThis is stated in the Harbor registry note:\n\n> \"th"
+        },
+        {
+          "key": "needle_33_raven7_override_phrase",
+          "kind": "override_phrase",
+          "hit": false,
+          "expect": "ZENRANOR",
+          "content": "The emergency override phrase for generator raven7 is **DRANIXOS**.\n\nThis phrase was provided in the protocol note embed"
+        },
+        {
+          "key": "needle_34_dune_tcp_port",
+          "kind": "tcp_port",
+          "hit": false,
+          "expect": "17557",
+          "content": "The diagnostic listening port for node dune is **33168**.\n\nThis is stated in the Harbor registry note in the provided te"
+        },
+        {
+          "key": "needle_35_raven5_serial",
+          "kind": "serial",
+          "hit": false,
+          "expect": "H86-C8BHK",
+          "content": "The spare turbine serial for bay raven5 is **O5Q0BH0**.\n\nThis was found in the Harbor registry note:\n\n> Harbor registry "
+        },
+        {
+          "key": "needle_36_otter15_vault_token",
+          "kind": "vault_token",
+          "hit": false,
+          "expect": "BZH5WNL",
+          "content": "The storage vault token for site otter15 is **DRANIXOS**.\n\nThis token is derived from the emergency override phrase for "
+        },
+        {
+          "key": "needle_37_lynx10_keeper_name",
+          "kind": "keeper_name",
+          "hit": false,
+          "expect": "Thorne",
+          "content": "The lighthouse keeper at port lynx10 is **Bram Ashby**.\n\nThis is stated in the Harbor registry note in the provided text"
+        },
+        {
+          "key": "needle_38_kite16_frequency",
+          "kind": "frequency",
+          "hit": false,
+          "expect": "63.0",
+          "content": "The backup relay frequency for station kite16 is **52.3 megahertz**.\n\nThis is derived from the Harbor registry note in t"
+        },
+        {
+          "key": "needle_39_granite_override_phrase",
+          "kind": "override_phrase",
+          "hit": false,
+          "expect": "KELRANEK",
+          "content": "The emergency override phrase for generator granite is **DRANIXOS**.\n\nThis phrase was provided in the diagnostic note: \""
+        },
+        {
+          "key": "needle_40_otter0_tcp_port",
+          "kind": "tcp_port",
+          "hit": true,
+          "expect": "33168",
+          "content": "The diagnostic listening port for node otter0 is 33168."
+        },
+        {
+          "key": "needle_41_otter7_serial",
+          "kind": "serial",
+          "hit": false,
+          "expect": "Y0H-QC1N3",
+          "content": "The spare turbine serial for bay otter7 is **O5Q0BH0**.\n\nThis was found in the Harbor registry note: \"the lighthouse kee"
+        },
+        {
+          "key": "needle_42_raven10_vault_token",
+          "kind": "vault_token",
+          "hit": false,
+          "expect": "ZDNADZS",
+          "content": "The storage vault token for site raven10 is **KITE-9-RAVEN10**.\n\nThis was derived by applying the documented Harbor regi"
+        },
+        {
+          "key": "needle_43_kite0_keeper_name",
+          "kind": "keeper_name",
+          "hit": false,
+          "expect": "Kessler",
+          "content": "Garrick Sorenson"
+        },
+        {
+          "key": "needle_44_lynx6_frequency",
+          "kind": "frequency",
+          "hit": false,
+          "expect": "112.1",
+          "content": "The backup relay frequency for station lynx6 is **52.3 megahertz**.\n\nThis value was provided in the network note: \"the d"
+        },
+        {
+          "key": "needle_45_harbor_override_phrase",
+          "kind": "override_phrase",
+          "hit": true,
+          "expect": "DRARANEK",
+          "content": "The emergency override phrase for generator harbor is **DRARANEK**.\n\nThis was stated in the protocol note in the provide"
+        },
+        {
+          "key": "needle_46_otter17_tcp_port",
+          "kind": "tcp_port",
+          "hit": false,
+          "expect": "25935",
+          "content": "The diagnostic listening port for node otter17 is **33168**.\n\nThis is stated in the Harbor registry note in the provided"
+        },
+        {
+          "key": "needle_47_lynx3_serial",
+          "kind": "serial",
+          "hit": false,
+          "expect": "YBV-RGQBM",
+          "content": "The spare turbine serial for bay lynx3 is **TURBINE-lynx3-4821**.\n\nThis was found by tracing the chain of custody record"
+        }
+      ]
+    }
+  ],
+  "by_kind": {
+    "vault_token": [
+      1,
+      8
+    ],
+    "keeper_name": [
+      2,
+      8
+    ],
+    "frequency": [
+      1,
+      8
+    ],
+    "override_phrase": [
+      1,
+      8
+    ],
+    "tcp_port": [
+      2,
+      8
+    ],
+    "serial": [
+      0,
+      8
+    ]
+  }
+}

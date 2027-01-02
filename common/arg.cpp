@@ -2872,6 +2872,20 @@ common_params_context common_params_parser_init(common_params & params, llama_ex
         }
     ).set_env("LLAMA_ARG_HKV_LAYER_MAX_AGG"));
     add_opt(common_arg(
+        {"--hkv-l2-slow-loop"},
+        "L2 mode: run periodic bounded-swap L2 refresh loop during decode (real-Q scoring + small swap budget + exploration)",
+        [](common_params & params) {
+            params.hkv_l2_slow_loop = true;
+        }
+    ).set_env("LLAMA_ARG_HKV_L2_SLOW_LOOP"));
+    add_opt(common_arg(
+        {"--hkv-l2-slow-loop-interval"}, "N",
+        "L2 mode: decode-token interval between slow-loop bounded refreshes (default: 64)",
+        [](common_params & params, int n) {
+            params.hkv_l2_slow_loop_interval = std::max(8, n);
+        }
+    ).set_env("LLAMA_ARG_HKV_L2_SLOW_LOOP_INTERVAL"));
+    add_opt(common_arg(
         {"--hkv-cold-dtype"}, "DTYPE",
         "cold archive storage format for --hkv-tiered: int8 or fp16 (fp16 disables cold quantization loss for debugging) (default: int8)",
         [](common_params & params, const std::string & value) {

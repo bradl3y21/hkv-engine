@@ -2250,6 +2250,8 @@ struct llama_context_params common_context_params_to_llama(const common_params &
     cparams.hkv_tiered     = params.hkv_tiered;
 cparams.hkv_l2_turn_warm = params.hkv_l2_turn_warm;
 cparams.hkv_layer_max_agg = params.hkv_layer_max_agg;
+cparams.hkv_l2_slow_loop = params.hkv_l2_slow_loop;
+cparams.hkv_l2_slow_loop_interval = params.hkv_l2_slow_loop_interval;
     cparams.hkv_cold_dtype = params.hkv_cold_dtype.c_str();
     cparams.hkv_sink       = params.hkv_sink;
     cparams.hkv_hot_window = params.hkv_hot_window;

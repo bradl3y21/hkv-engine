@@ -26,6 +26,8 @@ llama_memory_tiered::llama_memory_tiered(
     hkv_hot_window(std::max<uint32_t>(1, cparams.hkv_hot_window)),
     hkv_l2_tokens(cparams.hkv_l2_tokens),
     hkv_layer_max_agg(cparams.hkv_layer_max_agg),
+    hkv_l2_slow_loop(cparams.hkv_l2_slow_loop),
+    hkv_l2_slow_loop_interval(cparams.hkv_l2_slow_loop_interval),
     hkv_residual_tokens(cparams.hkv_residual_tokens),
     l2_hot_base(cparams.hkv_sink),
     l2_hot_slots(std::max<uint32_t>(cparams.hkv_hot_window, cparams.n_ubatch)),
@@ -842,6 +844,34 @@ void llama_memory_tiered_context::warm_l2_for_turn(llama_context * /*lctx*/) {
     if (kv && !full) kv->warm_l2_for_turn_now();
 }
 
+void llama_memory_tiered::set_l2_turn_q_now(const std::map<uint32_t, std::vector<float>> & q_by_il) {
+    if (l2_real_q.size() != layers.size()) l2_real_q.assign(layers.size(), {});
+    for (auto & v : l2_real_q) v.clear();
+    for (const auto & kv_pair : q_by_il) {
+        auto it = map_layer_ids.find((int32_t) kv_pair.first);
+        if (it != map_layer_ids.end() && it->second >= 0 && (size_t) it->second < l2_real_q.size()) {
+            l2_real_q[it->second] = kv_pair.second;
+        }
+    }
+    l2_real_q_valid = true;
+}
+
+void llama_memory_tiered::slow_refresh_l2_bounded_now() const {
+    if (!is_l2_mode()) return;
+    drain_pending_to_cache(0);
+    l2_turn_frozen = false;
+    l2_bounded_swaps_active = true;
+    l2_force_warm_once = true;
+}
+
+void llama_memory_tiered_context::set_l2_turn_q(const std::map<uint32_t, std::vector<float>> & q_by_il) {
+    if (kv && !full) kv->set_l2_turn_q_now(q_by_il);
+}
+
+void llama_memory_tiered_context::slow_refresh_l2_bounded(llama_context * /*lctx*/) {
+    if (kv && !full) kv->slow_refresh_l2_bounded_now();
+}
+
 void llama_memory_tiered::prepare_l2_inputs(
         ggml_tensor * self_k_idxs,
         ggml_tensor * self_v_idxs,
@@ -919,14 +949,19 @@ void llama_memory_tiered::prepare_l2_inputs(
         l2_initialized = true;
         const bool was_forced_warm = l2_force_warm_once;
         l2_force_warm_once = false;
+        const bool was_bounded_swaps = l2_bounded_swaps_active;
+        l2_bounded_swaps_active = false;
         std::vector<float> combined(full_blocks, hkv_layer_max_agg ? -1e9f : 0.0f);
         if (full_blocks > 0) {
             std::vector<float> ls(full_blocks, 0.0f);
             for (size_t li = 0; li < layers.size(); ++li) {
                 const uint32_t nk = hparams.n_embd_k_gqa(layers[li].il);
                 std::vector<float> probe(nk, 0.0f);
+                const bool use_real_q = was_forced_warm && l2_real_q_valid && li < l2_real_q.size() && l2_real_q[li].size() == nk;
                 const uint32_t n_probe = std::min<uint32_t>(hot_n, was_forced_warm ? 24u : 16u);
-                if (n_probe > 0) {
+                if (use_real_q) {
+                    probe = l2_real_q[li];
+                } else if (n_probe > 0) {
                     const size_t base_off = (size_t) (hot_n - n_probe) * nk;
                     const auto & hk = hot_ks[li];
                     for (uint32_t r = 0; r < n_probe; ++r) {
@@ -972,11 +1007,76 @@ void llama_memory_tiered::prepare_l2_inputs(
             const int32_t b = ranked[i].second;
             if (!taken[b]) { pick_l2.push_back(b); taken[b] = 1; }
         }
+        if (was_bounded_swaps) {
+            // Slow-loop bounded refresh: cap number of swapped L2 blocks per pass, with a small rotating exploration quota.
+            std::vector<int32_t> old_valid;
+            std::vector<uint8_t> in_old(full_blocks, 0);
+            for (int32_t b : l2_slot_block) {
+                if (b >= 0 && (uint32_t) b < full_blocks && !in_old[b]) { in_old[b] = 1; old_valid.push_back(b); }
+            }
+            std::vector<uint8_t> in_new(full_blocks, 0);
+            for (int32_t b : pick_l2) if (b >= 0 && (uint32_t) b < full_blocks) in_new[b] = 1;
+
+            std::vector<int32_t> newcomers, evictable;
+            for (int32_t b : pick_l2) {
+                if (b >= 0 && (uint32_t) b < full_blocks && !in_old[b]) newcomers.push_back(b);
+            }
+            std::sort(newcomers.begin(), newcomers.end(), [&](int32_t a, int32_t b) { return combined[a] != combined[b] ? combined[a] > combined[b] : a < b; });
+            for (int32_t b : old_valid) if (!in_new[b]) evictable.push_back(b);
+            std::sort(evictable.begin(), evictable.end(), [&](int32_t a, int32_t b) { return combined[a] != combined[b] ? combined[a] < combined[b] : a < b; });
+
+            const size_t max_swaps = std::min((size_t) n_l2_blocks, std::max<size_t>((size_t) 4, (size_t) n_l2_blocks / 16));
+            const size_t explore_k = std::min(max_swaps / 4, std::min((size_t) 8, evictable.size()));
+            const size_t score_swaps = std::min(std::min(max_swaps - explore_k, newcomers.size()), evictable.size() - explore_k);
+
+            std::vector<uint8_t> keep_old(full_blocks, 0);
+            for (int32_t b : old_valid) keep_old[b] = 1;
+
+            std::vector<int32_t> chosen_new;
+            size_t ev_idx = 0;
+            for (size_t k = 0; k < score_swaps && ev_idx < evictable.size() && k < newcomers.size(); ++k) {
+                keep_old[evictable[ev_idx++]] = 0;
+                chosen_new.push_back(newcomers[k]);
+            }
+
+            std::vector<int32_t> exp_new;
+            size_t band_lo = std::min((size_t) full_blocks, (size_t) n_l2_blocks);
+            size_t band_hi = std::min((size_t) full_blocks, std::max<size_t>((size_t) n_l2_blocks * 8, band_lo + 256));
+            size_t band_w = band_hi > band_lo ? (band_hi - band_lo) : 1;
+            std::vector<uint8_t> taken_final(full_blocks, 0);
+            for (int32_t b : old_valid) if (keep_old[b]) taken_final[b] = 1;
+            for (int32_t b : chosen_new) taken_final[b] = 1;
+
+            size_t target_e = std::min(explore_k, evictable.size() - ev_idx);
+            size_t probe_off = 0;
+            while (exp_new.size() < target_e && probe_off < band_w * 2 && band_hi > band_lo) {
+                const size_t rpos = band_lo + ((l2_slow_explore_cursor + probe_off) % band_w);
+                if (rpos < ranked.size()) {
+                    const int32_t b = ranked[rpos].second;
+                    if (b >= 0 && (uint32_t) b < full_blocks && !taken_final[b]) {
+                        keep_old[evictable[ev_idx++]] = 0;
+                        exp_new.push_back(b);
+                        taken_final[b] = 1;
+                    }
+                }
+                ++probe_off;
+            }
+            if (band_w > 0) l2_slow_explore_cursor = (l2_slow_explore_cursor + explore_k) % band_w;
+
+            std::vector<int32_t> final_pick;
+            final_pick.reserve(n_l2_blocks);
+            for (int32_t b : old_valid) if (keep_old[b]) final_pick.push_back(b);
+            for (int32_t b : chosen_new) final_pick.push_back(b);
+            for (int32_t b : exp_new) final_pick.push_back(b);
+            pick_l2 = final_pick;
+        }
+
         std::vector<int32_t> pick_res;
         for (size_t i = 0; i < want && pick_res.size() < n_res_rows; ++i) {
             const int32_t b = ranked[i].second;
             if (!taken[b]) { pick_res.push_back(b); taken[b] = 1; }
         }
+        if (was_forced_warm) l2_real_q_valid = false;
 
         auto place_preserve = [](const std::vector<int32_t> & old_slots, const std::vector<int32_t> & picks, size_t n_slots) {
             std::vector<int32_t> out(n_slots, -1);

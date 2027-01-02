@@ -70,6 +70,8 @@ public:
 
     void post_ubatch_append(llama_context * lctx, const llama_ubatch & ubatch, uint32_t n_prev) const;
     void warm_l2_for_turn_now() const;
+    void set_l2_turn_q_now(const std::map<uint32_t, std::vector<float>> & q_by_il);
+    void slow_refresh_l2_bounded_now() const;
 
 private:
     struct tier_layer {
@@ -100,6 +102,8 @@ private:
     const uint32_t hkv_hot_window;
     const uint32_t hkv_l2_tokens;
     const bool hkv_layer_max_agg;
+    const bool hkv_l2_slow_loop;
+    const int32_t hkv_l2_slow_loop_interval;
     const uint32_t hkv_residual_tokens;
     const uint32_t l2_hot_base;
     const uint32_t l2_hot_slots;
@@ -136,6 +140,10 @@ private:
     mutable bool l2_initialized = false;
     mutable bool l2_force_warm_once = false;
     mutable bool l2_turn_frozen = false;
+    mutable std::vector<std::vector<float>> l2_real_q;
+    mutable bool l2_real_q_valid = false;
+    mutable bool l2_bounded_swaps_active = false;
+    mutable size_t l2_slow_explore_cursor = 0;
     void prepare_l2_inputs(ggml_tensor * self_k_idxs, ggml_tensor * self_v_idxs, const llm_attn_mask & attn_mask, const llama_ubatch * ubatch, uint32_t n_prev) const;
 
     // Pipelined async D2H readback ring so post_ubatch never blocks on the GPU
@@ -174,6 +182,8 @@ public:
     void refresh() override;
     void post_ubatch(llama_context * lctx) override;
     void warm_l2_for_turn(llama_context * lctx) override;
+    void set_l2_turn_q(const std::map<uint32_t, std::vector<float>> & q_by_il) override;
+    void slow_refresh_l2_bounded(llama_context * lctx) override;
 
     llama_memory_status get_status() const override { return status; }
     const llama_ubatch & get_ubatch() const override;

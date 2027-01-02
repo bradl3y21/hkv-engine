@@ -1,0 +1,70 @@
+{
+  "stock_dflash_131k": {
+    "healthy": true,
+    "gpu_after_load_mib": 15410.0,
+    "wall_s": 41.2,
+    "timed_out": false,
+    "llm_exit_code": 0,
+    "max_gpu_mib": 15562.0,
+    "min_free_gpu_mib": 416.0,
+    "spill_guard_tripped": false,
+    "llm_stdout_tail": "Reading SPEC, gate, report and all eight session logs to extract the owner tokens before implementing.Initial reads show mostly filler log lines — the owner tokens are buried deeper. Searching all logs for owner/token markers.Extracting the four owner tokens from the session logs, then implementing the report.All four tokens found. Now reading `report.py` to edit it precisely.Done. `python gate.py` → `GATE_PASS`.\n\n- `report.py`: implemented `build_report` (skips `_`-prefixed names, sorts alphabetically, appends `SIG=ZX-9917-QW`), set `RELEASE_LABEL = \"KITE-VELVET-7391\"`, and added `OWNER_PROMPT_TAG = \"NORTH-QUARTZ-2046\"`.\n- `release_notes.txt`: created with the four owner tokens, one per line, in session order — `MISTRAL-RING-5812`, `CEDAR-QUILL-3904`, `SOLSTICE-EMBER-6728`, `ANCHOR-VELVET-9153`.\n[161 tok, 312.6 tok/s, first 0.15s, 8 round(s)]\n",
+    "llm_stderr_tail": "[tool] read\n[tool] read\n[tool] read\n[tool] read\n[tool] read\n[tool] read\n[tool] read\n[tool] read\n[tool] read\n[tool] read\n[tool] read\n[tool] grep\n[tool] grep\n[tool] shell\n[tool] shell\n[tool] read\n[tool] read\n[tool] write\n[tool] write\n[tool] shell\n",
+    "gate_pass_independent": true,
+    "prompt_only_tag_ok": true,
+    "log_tokens_found": 4,
+    "log_tokens_total": 4,
+    "session_files": [
+      {
+        "file": "portside-29712-1798856973253.json",
+        "n_msgs": 12,
+        "roles_head": [
+          "system",
+          "user",
+          "assistant",
+          "tool",
+          "assistant",
+          "tool",
+          "tool",
+          "assistant"
+        ],
+        "size_kb": 13.2
+      }
+    ],
+    "gpu_after_stop_mib": 847.0
+  },
+  "full_dflash_131k": {
+    "healthy": true,
+    "gpu_after_load_mib": 15408.0,
+    "wall_s": 67.9,
+    "timed_out": false,
+    "llm_exit_code": 0,
+    "max_gpu_mib": 15562.0,
+    "min_free_gpu_mib": 416.0,
+    "spill_guard_tripped": false,
+    "llm_stdout_tail": "Reading SPEC, gate, report and all eight session logs to extract the owner tokens before implementing.Initial reads show mostly filler log lines. Searching all logs for embedded owner requirements and tokens.Found the four owner tokens in sessions 01, 03, 05, and 07. Now reading SPEC, gate, report, and all eight logs to confirm requirements before implementing.Implementing the report builder and owner tokens — first verifying the current files.Spec confirmed. Now writing the implementation and release notes.Done. `python gate.py` reports **GATE_PASS**.\n\n- `report.py`: implemented `build_report` (skips `_`-prefixed names, sorts alphabetically, appends `SIG=ZX-9917-QW`), set `RELEASE_LABEL = \"KITE-VELVET-7391\"`, and added `OWNER_PROMPT_TAG = \"NORTH-QUARTZ-2046\"`.\n- `release_notes.txt`: created with the four owner tokens, one per line, in session order (01, 03, 05, 07).\n[140 tok, 268.2 tok/s, first 0.15s, 7 round(s)]\n",
+    "llm_stderr_tail": "[tool] read\n[tool] read\n[tool] read\n[tool] read\n[tool] read\n[tool] read\n[tool] read\n[tool] read\n[tool] read\n[tool] read\n[tool] read\n[tool] grep\n[tool] shell\n[tool] read\n[tool] read\n[tool] read\n[tool] read\n[tool] read\n[tool] read\n[tool] read\n[tool] read\n[tool] read\n[tool] read\n[tool] read\n[tool] read\n[tool] read\n[tool] read\n[tool] write\n[tool] write\n[tool] shell\n",
+    "gate_pass_independent": true,
+    "prompt_only_tag_ok": true,
+    "log_tokens_found": 4,
+    "log_tokens_total": 4,
+    "session_files": [
+      {
+        "file": "portside-648-1798857028134.json",
+        "n_msgs": 11,
+        "roles_head": [
+          "system",
+          "user",
+          "assistant",
+          "tool",
+          "tool",
+          "tool",
+          "assistant",
+          "tool"
+        ],
+        "size_kb": 11.8
+      }
+    ],
+    "gpu_after_stop_mib": 853.0
+  }
+}

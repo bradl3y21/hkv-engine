@@ -1,0 +1,64 @@
+{
+  "tiered_l2_maxl8k": {
+    "healthy": true,
+    "wall_s": 188.1,
+    "timed_out": false,
+    "llm_exit_code": 0,
+    "max_gpu_mib": 13065.0,
+    "llm_stdout_tail": "ds show only filler in the first 160 lines of each log. Searching all eight logs for owner/token markers via shell.Resuming the report task â€” hunting the remaining owner tokens in the logs, then implementing and gating.Found tokens for sessions 05 and 07. Now pinpointing session 01's token with a targeted search.All four owner tokens recovered. Now implementing `build_report`, setting the labels, and writing the release notes.Windows shell has no grep â€” using Python to extract the exact tokens, then implementing.All four tokens confirmed. Now implementing `build_report` and the owner constants.I mistyped the session 01 token â€” fixing it to the exact extracted value.The shell mangled the semicolons â€” running the gate as a single command.Done. `python gate.py` passes (`GATE_PASS`).\n\n- Implemented `build_report` in `report.py`: filters `_`-prefixed records, sorts alphabetically, formats `name=value`, appends footer `SIG=ZX-9917-QW`.\n- Set `RELEASE_LABEL = \"KITE-VELVET-7391\"` and `OWNER_PROMPT_TAG = \"NORTH-QUARTZ-2046\"`.\n- Created `release_notes.txt` with the four exact owner tokens from sessions 01, 03, 05, and 07, one per line.\n[125 tok, 50.5 tok/s, first 0.33s, 16 round(s)]\n",
+    "llm_stderr_tail": "[tool] read\n[tool] read\n[tool] read\n[tool] read\n[tool] read\n[tool] read\n[tool] read\n[tool] read\n[tool] read\n[tool] read\n[tool] read\n[tool] read\n[tool] shell\n[tool] read\n[tool] read\n[tool] read\n[tool] read\n[tool] read\n[tool] read\n[tool] shell\n[tool] shell\n[tool] shell\n[tool] shell\n[tool] write\n[tool] write\n[tool] write\n[tool] shell\n[tool] shell\n[tool] shell\n[tool] read\n",
+    "gate_pass_independent": true,
+    "prompt_only_tag_ok": true,
+    "log_tokens_found": 4,
+    "log_tokens_total": 4,
+    "session_files": [
+      {
+        "file": "portside-6496-1798854746036.json",
+        "n_msgs": 31,
+        "roles_head": [
+          "system",
+          "user",
+          "assistant",
+          "tool",
+          "tool",
+          "tool",
+          "tool",
+          "tool"
+        ],
+        "size_kb": 57.1
+      }
+    ],
+    "gpu_after_stop_mib": 545.0
+  },
+  "tiered_l2_slow8k": {
+    "healthy": true,
+    "wall_s": 142.6,
+    "timed_out": false,
+    "llm_exit_code": 0,
+    "max_gpu_mib": 13448.0,
+    "llm_stdout_tail": "",
+    "llm_stderr_tail": "[tool] read\n[tool] read\n[tool] read\n[tool] read\n[tool] read\n[tool] read\n[tool] read\n[tool] read\n[tool] read\n[tool] read\n[tool] read\n[tool] read\n[tool] shell\n[tool] read\n[tool] read\n[tool] read\n[tool] shell\n[tool] grep\n[tool] grep\n[tool] shell\n[tool] write\n[tool] shell\n",
+    "gate_pass_independent": true,
+    "prompt_only_tag_ok": false,
+    "log_tokens_found": 0,
+    "log_tokens_total": 4,
+    "session_files": [
+      {
+        "file": "portside-3292-1798854945965.json",
+        "n_msgs": 17,
+        "roles_head": [
+          "system",
+          "user",
+          "assistant",
+          "tool",
+          "tool",
+          "tool",
+          "assistant",
+          "tool"
+        ],
+        "size_kb": 16.3
+      }
+    ],
+    "gpu_after_stop_mib": 858.0
+  }
+}

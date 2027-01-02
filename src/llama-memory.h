@@ -99,6 +99,8 @@ struct llama_memory_context_i {
     // called on CPU after the current ubatch graph has finished compute
     virtual void post_ubatch(llama_context * /*lctx*/) {}
     virtual void warm_l2_for_turn(llama_context * /*lctx*/) {}
+    virtual void set_l2_turn_q(const std::map<uint32_t, std::vector<float>> & /*q_by_il*/) {}
+    virtual void slow_refresh_l2_bounded(llama_context * /*lctx*/) {}
 
     // get the current ubatch
     virtual const llama_ubatch & get_ubatch() const = 0;

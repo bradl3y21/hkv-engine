@@ -4,6 +4,7 @@
 #include "llama-arch.h"
 #include "llama-graph.h"
 #include "llama-impl.h"
+#include "../ggml/src/ggml-impl.h"
 #include "llama-batch.h"
 #include "llama-io.h"
 #include "llama-memory.h"
@@ -422,6 +423,8 @@ llama_context::llama_context(
     cparams.hkv_tiered     = params.hkv_tiered;
     cparams.hkv_l2_turn_warm = params.hkv_l2_turn_warm;
     cparams.hkv_layer_max_agg = params.hkv_layer_max_agg;
+    cparams.hkv_l2_slow_loop = params.hkv_l2_slow_loop;
+    cparams.hkv_l2_slow_loop_interval = params.hkv_l2_slow_loop_interval;
     cparams.hkv_cold_dtype = params.hkv_cold_dtype ? params.hkv_cold_dtype : "int8";
     cparams.hkv_sink       = params.hkv_sink;
     cparams.hkv_hot_window = params.hkv_hot_window;
@@ -2151,6 +2154,83 @@ bool llama_context::set_adapter_cvec(
     return res;
 }
 
+
+static std::map<uint32_t, std::vector<float>> l2_read_probe_q(ggml_cgraph * gf, const llama_hparams & hparams, uint32_t n_tokens_ub, uint32_t max_probe_tokens) {
+    std::map<uint32_t, std::vector<float>> out;
+    if (!gf || n_tokens_ub == 0) return out;
+
+    std::map<uint32_t, ggml_tensor *> qtensors;
+    for (int j = 0; j < gf->n_nodes; ++j) {
+        ggml_tensor * node = gf->nodes[j];
+        if (node && std::strncmp(node->name, "Qcur_attn-", 10) == 0) {
+            uint32_t il = (uint32_t) std::atoi(node->name + 10);
+            qtensors[il] = node;
+        }
+    }
+    if (qtensors.empty()) return out;
+
+    const uint32_t n_probe = std::min<uint32_t>(n_tokens_ub, std::max<uint32_t>(1, max_probe_tokens));
+    const uint32_t tok_begin = n_tokens_ub - n_probe;
+
+    for (const auto & kv : qtensors) {
+        const uint32_t il = kv.first;
+        ggml_tensor * t = kv.second;
+        const uint32_t n_hq  = hparams.n_head(il);
+        const uint32_t n_hkv = hparams.n_head_kv(il);
+        const uint32_t nk    = hparams.n_embd_k_gqa(il);
+        if (n_hq == 0 || n_hkv == 0 || (n_hq % n_hkv) != 0 || nk == 0 || t->ne[0] == 0) continue;
+        const uint32_t head_dim = nk / n_hkv;
+        if ((uint64_t) t->ne[0] != head_dim) continue;
+
+        // Locate token and head axes among dims 1 and 2 (handles permuted FA layout [head_dim, n_tokens, n_hq]).
+        int ax_tok = -1, ax_head = -1;
+        if (t->ne[1] == (int64_t) n_tokens_ub) ax_tok = 1;
+        else if (t->ne[2] == (int64_t) n_tokens_ub) ax_tok = 2;
+        if (t->ne[1] == (int64_t) n_hq && ax_tok != 1) ax_head = 1;
+        else if (t->ne[2] == (int64_t) n_hq && ax_tok != 2) ax_head = 2;
+        if (ax_tok < 0 || ax_head < 0) continue;
+
+        const bool f32  = (t->type == GGML_TYPE_F32);
+        const bool f16  = (t->type == GGML_TYPE_F16);
+        const bool bf16 = (t->type == GGML_TYPE_BF16);
+        if (!f32 && !f16 && !bf16) continue;
+
+        // Read exact byte span needed by this permuted view (strides handle non-contiguous views).
+        size_t max_off = 0;
+        for (uint32_t tok = tok_begin; tok < n_tokens_ub; ++tok) {
+            for (uint32_t h = 0; h < n_hq; ++h) {
+                size_t off = (size_t) tok * t->nb[ax_tok] + (size_t) h * t->nb[ax_head] + (size_t) (head_dim - 1) * t->nb[0];
+                if (off > max_off) max_off = off;
+            }
+        }
+        std::vector<uint8_t> raw(max_off + t->nb[0]);
+        ggml_backend_tensor_get(t, raw.data(), 0, raw.size());
+
+        std::vector<float> qsum(nk, 0.0f);
+        const uint32_t gqa = n_hq / n_hkv;
+        for (uint32_t tok = tok_begin; tok < n_tokens_ub; ++tok) {
+            for (uint32_t h = 0; h < n_hq; ++h) {
+                const uint32_t g = h / gqa;
+                const size_t byte_off = (size_t) tok * t->nb[ax_tok] + (size_t) h * t->nb[ax_head];
+                const uint8_t * src_b = raw.data() + byte_off;
+                float * dst = qsum.data() + (size_t) g * head_dim;
+                for (uint32_t d = 0; d < head_dim; ++d) {
+                    const uint8_t * p = src_b + (size_t) d * t->nb[0];
+                    float val = 0.0f;
+                    if (f32) val = reinterpret_cast<const float *>(p)[0];
+                    else if (f16) val = ggml_fp16_to_fp32(reinterpret_cast<const ggml_fp16_t *>(p)[0]);
+                    else val = ggml_bf16_to_fp32(reinterpret_cast<const ggml_bf16_t *>(p)[0]);
+                    dst[d] += val;
+                }
+            }
+        }
+        const float inv = 1.0f / (float) (n_probe * gqa);
+        for (float & v : qsum) v *= inv;
+        out[il] = std::move(qsum);
+    }
+    return out;
+}
+
 llm_graph_result * llama_context::process_ubatch(const llama_ubatch & ubatch, llm_graph_type gtype, llama_memory_context_i * mctx, ggml_status & ret,
         bool layer_major, int32_t layer_begin, int32_t layer_end, ggml_tensor * layer_inp, ggml_tensor * layer_prev_sel, bool layer_final, bool apply_mctx) {
     if (mctx && apply_mctx && !mctx->apply()) {
@@ -2239,19 +2319,41 @@ llm_graph_result * llama_context::process_ubatch(const llama_ubatch & ubatch, ll
         mctx->post_ubatch(this);
     }
 
-    // Per-turn L2 warm-up: after prompt prefill K/V are appended to host hot cache, refresh L2 from question K,
-    // freeze the working set for the answer, and recompute this ubatch's logits once (no double K/V append).
-    if (mctx && apply_mctx && cparams.hkv_tiered && cparams.hkv_l2_turn_warm && cparams.hkv_l2_tokens > 0 &&
-        ubatch.n_tokens >= 4 && ubatch.n_tokens <= 256) {
-        mctx->warm_l2_for_turn(this);
-        res->set_inputs(&ubatch);
-        const auto warm_status = graph_compute(res->get_gf(), ubatch.n_tokens > 1);
-        if (warm_status != GGML_STATUS_SUCCESS) {
-            LLAMA_LOG_ERROR("%s: L2 turn warm recompute failed with status %d\n", __func__, (int) warm_status);
-            ret = warm_status;
-            return nullptr;
+    // Per-turn L2 warm-up (and optional slow-loop bounded refresh during decode).
+    // Recomputes use set_inputs + graph_compute WITHOUT calling post_ubatch again, so K/V are never appended twice.
+    if (mctx && apply_mctx && cparams.hkv_tiered && cparams.hkv_l2_tokens > 0 &&
+        (cparams.hkv_l2_turn_warm || cparams.hkv_l2_slow_loop)) {
+        if (ubatch.n_tokens > 1) {
+            hkv_l2_sl_dec_seen = 0;
+            if (cparams.hkv_l2_turn_warm && ubatch.n_tokens >= 4 && ubatch.n_tokens <= 256) {
+                mctx->warm_l2_for_turn(this);
+                res->set_inputs(&ubatch);
+                const auto warm_status = graph_compute(res->get_gf(), ubatch.n_tokens > 1);
+                if (warm_status != GGML_STATUS_SUCCESS) {
+                    LLAMA_LOG_ERROR("%s: L2 turn warm recompute failed with status %d\n", __func__, (int) warm_status);
+                    ret = warm_status;
+                    return nullptr;
+                }
+                LLAMA_LOG_INFO("%s: hkv L2 turn warm recompute done for ubatch n_tokens=%u\n", __func__, ubatch.n_tokens);
+            }
+        } else if (cparams.hkv_l2_slow_loop) {
+            const int32_t interval = std::max(8, cparams.hkv_l2_slow_loop_interval);
+            hkv_l2_sl_dec_seen++;
+            if (hkv_l2_sl_dec_seen >= interval && hkv_l2_sl_dec_seen % interval == 0) {
+                auto qmap = l2_read_probe_q(res->get_gf(), model.hparams, ubatch.n_tokens, 1);
+                if (!qmap.empty()) {
+                    mctx->set_l2_turn_q(qmap);
+                    mctx->slow_refresh_l2_bounded(this);
+                    res->set_inputs(&ubatch);
+                    const auto st = graph_compute(res->get_gf(), false);
+                    if (st != GGML_STATUS_SUCCESS) {
+                        ret = st;
+                        return nullptr;
+                    }
+                    LLAMA_LOG_INFO("%s: hkv L2 slow-loop bounded refresh at decode count %d\n", __func__, hkv_l2_sl_dec_seen);
+                }
+            }
         }
-        LLAMA_LOG_INFO("%s: hkv L2 turn warm recompute done for ubatch n_tokens=%u\n", __func__, ubatch.n_tokens);
     }
 
     ret = GGML_STATUS_SUCCESS;
@@ -5332,6 +5434,8 @@ llama_context_params llama_context_default_params() {
         /*.hkv_tiered                  =*/ false,
         /*.hkv_l2_turn_warm            =*/ false,
         /*.hkv_layer_max_agg             =*/ false,
+        /*.hkv_l2_slow_loop              =*/ false,
+        /*.hkv_l2_slow_loop_interval     =*/ 64,
         /*.kv_unified                  =*/ false,
         /*.sampler                     =*/ nullptr,
         /*.n_sampler                   =*/ 0,

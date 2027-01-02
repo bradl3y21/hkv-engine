@@ -4035,6 +4035,10 @@ static ggml_tensor * build_attn_iswa_impl(
     }
 
     ggml_tensor * q = q_cur;
+    if (use_tiered && (cparams.hkv_l2_slow_loop)) {
+        // Deterministic marker name for opt-in L2 real-Q selection readback (no topology change, no OUTPUT flag to preserve fusion).
+        ggml_format_name(q, "Qcur_attn-%d", il);
+    }
     ggml_tensor * k = use_kv_cur ? k_cur : (use_tiered ? mctx_tiered->get_k(ctx0, il, (uint32_t) kq_mask->ne[0]) : mctx_cur->get_k(ctx0, il));
     ggml_tensor * v = use_kv_cur ? v_cur : (use_tiered ? mctx_tiered->get_v(ctx0, il, (uint32_t) kq_mask->ne[0]) : mctx_cur->get_v(ctx0, il));
     ggml_tensor * cur = gctx.build_attn_mha(q, k, v, kq_mask, use_tiered ? nullptr : kv_rows, bias, bias_idxs, sinks, v_mla, 0, kq_scale, il,

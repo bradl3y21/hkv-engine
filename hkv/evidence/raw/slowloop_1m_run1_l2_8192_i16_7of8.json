@@ -1,0 +1,999 @@
+{
+  "mode": "L2_1M_warm_maxl_slow_l2_8192_i16",
+  "target_fill": 1000000,
+  "chunks": [
+    {
+      "idx": 0,
+      "end": 16384,
+      "wall_s": 8.12,
+      "pn": 16384,
+      "cn": 0,
+      "prefill_tps": 2021.1,
+      "gpu_mib": 13063.0,
+      "cold_mb": 103.8,
+      "ram_free_gb": 19.73
+    },
+    {
+      "idx": 1,
+      "end": 32768,
+      "wall_s": 7.99,
+      "pn": 16384,
+      "cn": 16384,
+      "prefill_tps": 2055.0,
+      "gpu_mib": 13063.0,
+      "cold_mb": 211.1,
+      "ram_free_gb": 19.35
+    },
+    {
+      "idx": 2,
+      "end": 49152,
+      "wall_s": 7.99,
+      "pn": 16384,
+      "cn": 32768,
+      "prefill_tps": 2061.6,
+      "gpu_mib": 13063.0,
+      "cold_mb": 318.3,
+      "ram_free_gb": 19.15
+    },
+    {
+      "idx": 3,
+      "end": 64000,
+      "wall_s": 7.25,
+      "pn": 14848,
+      "cn": 49152,
+      "prefill_tps": 2058.5,
+      "gpu_mib": 13063.0,
+      "cold_mb": 415.5,
+      "ram_free_gb": 18.91
+    },
+    {
+      "idx": 4,
+      "end": 65536,
+      "wall_s": 1.31,
+      "pn": 1536,
+      "cn": 64000,
+      "prefill_tps": 1215.8,
+      "gpu_mib": 13063.0,
+      "cold_mb": 425.6,
+      "ram_free_gb": 18.69
+    },
+    {
+      "idx": 5,
+      "end": 81920,
+      "wall_s": 8.06,
+      "pn": 16384,
+      "cn": 65536,
+      "prefill_tps": 2038.2,
+      "gpu_mib": 13063.0,
+      "cold_mb": 532.8,
+      "ram_free_gb": 18.7
+    },
+    {
+      "idx": 6,
+      "end": 98304,
+      "wall_s": 8.28,
+      "pn": 16384,
+      "cn": 81920,
+      "prefill_tps": 1991.7,
+      "gpu_mib": 13063.0,
+      "cold_mb": 640.1,
+      "ram_free_gb": 18.48
+    },
+    {
+      "idx": 7,
+      "end": 114688,
+      "wall_s": 8.16,
+      "pn": 16384,
+      "cn": 98304,
+      "prefill_tps": 2017.6,
+      "gpu_mib": 13063.0,
+      "cold_mb": 747.3,
+      "ram_free_gb": 18.26
+    },
+    {
+      "idx": 8,
+      "end": 128000,
+      "wall_s": 6.89,
+      "pn": 13312,
+      "cn": 114688,
+      "prefill_tps": 1942.0,
+      "gpu_mib": 13063.0,
+      "cold_mb": 834.5,
+      "ram_free_gb": 18.09
+    },
+    {
+      "idx": 9,
+      "end": 131072,
+      "wall_s": 2.18,
+      "pn": 3072,
+      "cn": 128000,
+      "prefill_tps": 1445.5,
+      "gpu_mib": 13063.0,
+      "cold_mb": 854.6,
+      "ram_free_gb": 17.87
+    },
+    {
+      "idx": 10,
+      "end": 147456,
+      "wall_s": 8.25,
+      "pn": 16384,
+      "cn": 131072,
+      "prefill_tps": 2001.4,
+      "gpu_mib": 13063.0,
+      "cold_mb": 961.8,
+      "ram_free_gb": 17.88
+    },
+    {
+      "idx": 11,
+      "end": 163840,
+      "wall_s": 8.47,
+      "pn": 16384,
+      "cn": 147456,
+      "prefill_tps": 1945.6,
+      "gpu_mib": 13063.0,
+      "cold_mb": 1069.1,
+      "ram_free_gb": 17.67
+    },
+    {
+      "idx": 12,
+      "end": 180224,
+      "wall_s": 8.25,
+      "pn": 16384,
+      "cn": 163840,
+      "prefill_tps": 2002.5,
+      "gpu_mib": 13063.0,
+      "cold_mb": 1176.3,
+      "ram_free_gb": 17.43
+    },
+    {
+      "idx": 13,
+      "end": 196608,
+      "wall_s": 8.62,
+      "pn": 16384,
+      "cn": 180224,
+      "prefill_tps": 1917.8,
+      "gpu_mib": 13063.0,
+      "cold_mb": 1283.6,
+      "ram_free_gb": 17.23
+    },
+    {
+      "idx": 14,
+      "end": 212992,
+      "wall_s": 8.34,
+      "pn": 16384,
+      "cn": 196608,
+      "prefill_tps": 1988.8,
+      "gpu_mib": 13063.0,
+      "cold_mb": 1390.8,
+      "ram_free_gb": 17.02
+    },
+    {
+      "idx": 15,
+      "end": 229376,
+      "wall_s": 8.81,
+      "pn": 16384,
+      "cn": 212992,
+      "prefill_tps": 1876.0,
+      "gpu_mib": 13063.0,
+      "cold_mb": 1498.1,
+      "ram_free_gb": 16.8
+    },
+    {
+      "idx": 16,
+      "end": 245760,
+      "wall_s": 8.43,
+      "pn": 16384,
+      "cn": 229376,
+      "prefill_tps": 1962.1,
+      "gpu_mib": 13063.0,
+      "cold_mb": 1605.3,
+      "ram_free_gb": 16.59
+    },
+    {
+      "idx": 17,
+      "end": 256000,
+      "wall_s": 5.84,
+      "pn": 10240,
+      "cn": 245760,
+      "prefill_tps": 1781.0,
+      "gpu_mib": 13063.0,
+      "cold_mb": 1672.4,
+      "ram_free_gb": 16.42
+    },
+    {
+      "idx": 18,
+      "end": 262144,
+      "wall_s": 4.14,
+      "pn": 6144,
+      "cn": 256000,
+      "prefill_tps": 1517.1,
+      "gpu_mib": 13063.0,
+      "cold_mb": 1712.6,
+      "ram_free_gb": 16.13
+    },
+    {
+      "idx": 19,
+      "end": 278528,
+      "wall_s": 8.45,
+      "pn": 16384,
+      "cn": 262144,
+      "prefill_tps": 1960.7,
+      "gpu_mib": 13063.0,
+      "cold_mb": 1819.8,
+      "ram_free_gb": 16.11
+    },
+    {
+      "idx": 20,
+      "end": 294912,
+      "wall_s": 8.98,
+      "pn": 16384,
+      "cn": 278528,
+      "prefill_tps": 1844.0,
+      "gpu_mib": 13063.0,
+      "cold_mb": 1927.1,
+      "ram_free_gb": 15.91
+    },
+    {
+      "idx": 21,
+      "end": 311296,
+      "wall_s": 8.53,
+      "pn": 16384,
+      "cn": 294912,
+      "prefill_tps": 1946.5,
+      "gpu_mib": 13063.0,
+      "cold_mb": 2034.3,
+      "ram_free_gb": 15.71
+    },
+    {
+      "idx": 22,
+      "end": 327680,
+      "wall_s": 9.14,
+      "pn": 16384,
+      "cn": 311296,
+      "prefill_tps": 1814.6,
+      "gpu_mib": 13063.0,
+      "cold_mb": 2141.6,
+      "ram_free_gb": 15.51
+    },
+    {
+      "idx": 23,
+      "end": 344064,
+      "wall_s": 8.74,
+      "pn": 16384,
+      "cn": 327680,
+      "prefill_tps": 1899.8,
+      "gpu_mib": 13063.0,
+      "cold_mb": 2248.8,
+      "ram_free_gb": 15.33
+    },
+    {
+      "idx": 24,
+      "end": 360448,
+      "wall_s": 9.3,
+      "pn": 16384,
+      "cn": 344064,
+      "prefill_tps": 1791.8,
+      "gpu_mib": 13063.0,
+      "cold_mb": 2356.1,
+      "ram_free_gb": 15.12
+    },
+    {
+      "idx": 25,
+      "end": 376832,
+      "wall_s": 8.66,
+      "pn": 16384,
+      "cn": 360448,
+      "prefill_tps": 1922.3,
+      "gpu_mib": 13063.0,
+      "cold_mb": 2463.3,
+      "ram_free_gb": 14.9
+    },
+    {
+      "idx": 26,
+      "end": 393216,
+      "wall_s": 9.41,
+      "pn": 16384,
+      "cn": 376832,
+      "prefill_tps": 1766.1,
+      "gpu_mib": 13063.0,
+      "cold_mb": 2570.6,
+      "ram_free_gb": 14.68
+    },
+    {
+      "idx": 27,
+      "end": 409600,
+      "wall_s": 8.76,
+      "pn": 16384,
+      "cn": 393216,
+      "prefill_tps": 1904.1,
+      "gpu_mib": 13063.0,
+      "cold_mb": 2677.8,
+      "ram_free_gb": 14.49
+    },
+    {
+      "idx": 28,
+      "end": 425984,
+      "wall_s": 9.53,
+      "pn": 16384,
+      "cn": 409600,
+      "prefill_tps": 1746.2,
+      "gpu_mib": 13063.0,
+      "cold_mb": 2785.1,
+      "ram_free_gb": 14.3
+    },
+    {
+      "idx": 29,
+      "end": 442368,
+      "wall_s": 8.79,
+      "pn": 16384,
+      "cn": 425984,
+      "prefill_tps": 1896.6,
+      "gpu_mib": 13063.0,
+      "cold_mb": 2892.3,
+      "ram_free_gb": 14.08
+    },
+    {
+      "idx": 30,
+      "end": 458752,
+      "wall_s": 9.63,
+      "pn": 16384,
+      "cn": 442368,
+      "prefill_tps": 1727.9,
+      "gpu_mib": 13063.0,
+      "cold_mb": 2999.6,
+      "ram_free_gb": 13.9
+    },
+    {
+      "idx": 31,
+      "end": 475136,
+      "wall_s": 8.87,
+      "pn": 16384,
+      "cn": 458752,
+      "prefill_tps": 1885.8,
+      "gpu_mib": 13063.0,
+      "cold_mb": 3106.8,
+      "ram_free_gb": 13.71
+    },
+    {
+      "idx": 32,
+      "end": 491520,
+      "wall_s": 9.78,
+      "pn": 16384,
+      "cn": 475136,
+      "prefill_tps": 1706.2,
+      "gpu_mib": 13063.0,
+      "cold_mb": 3214.1,
+      "ram_free_gb": 13.5
+    },
+    {
+      "idx": 33,
+      "end": 507904,
+      "wall_s": 9.13,
+      "pn": 16384,
+      "cn": 491520,
+      "prefill_tps": 1832.8,
+      "gpu_mib": 13063.0,
+      "cold_mb": 3321.3,
+      "ram_free_gb": 13.37
+    },
+    {
+      "idx": 34,
+      "end": 512000,
+      "wall_s": 3.62,
+      "pn": 4096,
+      "cn": 507904,
+      "prefill_tps": 1186.8,
+      "gpu_mib": 13063.0,
+      "cold_mb": 3348.2,
+      "ram_free_gb": 13.35
+    },
+    {
+      "idx": 35,
+      "end": 524288,
+      "wall_s": 8.4,
+      "pn": 12288,
+      "cn": 512000,
+      "prefill_tps": 1492.2,
+      "gpu_mib": 13063.0,
+      "cold_mb": 3428.6,
+      "ram_free_gb": 13.66
+    },
+    {
+      "idx": 36,
+      "end": 540672,
+      "wall_s": 8.84,
+      "pn": 16384,
+      "cn": 524288,
+      "prefill_tps": 1888.9,
+      "gpu_mib": 13063.0,
+      "cold_mb": 3535.8,
+      "ram_free_gb": 13.44
+    },
+    {
+      "idx": 37,
+      "end": 557056,
+      "wall_s": 9.96,
+      "pn": 16384,
+      "cn": 540672,
+      "prefill_tps": 1674.7,
+      "gpu_mib": 13063.0,
+      "cold_mb": 3643.1,
+      "ram_free_gb": 13.23
+    },
+    {
+      "idx": 38,
+      "end": 573440,
+      "wall_s": 10.16,
+      "pn": 16384,
+      "cn": 557056,
+      "prefill_tps": 1642.4,
+      "gpu_mib": 13063.0,
+      "cold_mb": 3750.3,
+      "ram_free_gb": 13.03
+    },
+    {
+      "idx": 39,
+      "end": 589824,
+      "wall_s": 8.98,
+      "pn": 16384,
+      "cn": 573440,
+      "prefill_tps": 1863.9,
+      "gpu_mib": 13063.0,
+      "cold_mb": 3857.6,
+      "ram_free_gb": 12.83
+    },
+    {
+      "idx": 40,
+      "end": 606208,
+      "wall_s": 10.29,
+      "pn": 16384,
+      "cn": 589824,
+      "prefill_tps": 1622.7,
+      "gpu_mib": 13063.0,
+      "cold_mb": 3964.8,
+      "ram_free_gb": 12.61
+    },
+    {
+      "idx": 41,
+      "end": 622592,
+      "wall_s": 9.04,
+      "pn": 16384,
+      "cn": 606208,
+      "prefill_tps": 1851.0,
+      "gpu_mib": 13063.0,
+      "cold_mb": 4072.1,
+      "ram_free_gb": 12.47
+    },
+    {
+      "idx": 42,
+      "end": 638976,
+      "wall_s": 10.38,
+      "pn": 16384,
+      "cn": 622592,
+      "prefill_tps": 1607.8,
+      "gpu_mib": 13063.0,
+      "cold_mb": 4179.3,
+      "ram_free_gb": 12.36
+    },
+    {
+      "idx": 43,
+      "end": 655360,
+      "wall_s": 9.04,
+      "pn": 16384,
+      "cn": 638976,
+      "prefill_tps": 1849.9,
+      "gpu_mib": 13063.0,
+      "cold_mb": 4286.6,
+      "ram_free_gb": 12.23
+    },
+    {
+      "idx": 44,
+      "end": 671744,
+      "wall_s": 10.52,
+      "pn": 16384,
+      "cn": 655360,
+      "prefill_tps": 1587.5,
+      "gpu_mib": 13063.0,
+      "cold_mb": 4393.8,
+      "ram_free_gb": 12.11
+    },
+    {
+      "idx": 45,
+      "end": 688128,
+      "wall_s": 9.12,
+      "pn": 16384,
+      "cn": 671744,
+      "prefill_tps": 1836.2,
+      "gpu_mib": 13063.0,
+      "cold_mb": 4501.1,
+      "ram_free_gb": 11.96
+    },
+    {
+      "idx": 46,
+      "end": 704512,
+      "wall_s": 10.6,
+      "pn": 16384,
+      "cn": 688128,
+      "prefill_tps": 1577.0,
+      "gpu_mib": 13063.0,
+      "cold_mb": 4608.3,
+      "ram_free_gb": 11.85
+    },
+    {
+      "idx": 47,
+      "end": 720896,
+      "wall_s": 9.19,
+      "pn": 16384,
+      "cn": 704512,
+      "prefill_tps": 1825.7,
+      "gpu_mib": 13063.0,
+      "cold_mb": 4715.6,
+      "ram_free_gb": 11.69
+    },
+    {
+      "idx": 48,
+      "end": 737280,
+      "wall_s": 10.71,
+      "pn": 16384,
+      "cn": 720896,
+      "prefill_tps": 1560.5,
+      "gpu_mib": 13063.0,
+      "cold_mb": 4822.8,
+      "ram_free_gb": 11.56
+    },
+    {
+      "idx": 49,
+      "end": 753664,
+      "wall_s": 9.6,
+      "pn": 16384,
+      "cn": 737280,
+      "prefill_tps": 1749.1,
+      "gpu_mib": 13063.0,
+      "cold_mb": 4930.1,
+      "ram_free_gb": 11.41
+    },
+    {
+      "idx": 50,
+      "end": 768000,
+      "wall_s": 9.71,
+      "pn": 14336,
+      "cn": 753664,
+      "prefill_tps": 1510.9,
+      "gpu_mib": 13063.0,
+      "cold_mb": 5023.9,
+      "ram_free_gb": 11.32
+    },
+    {
+      "idx": 51,
+      "end": 770048,
+      "wall_s": 4.52,
+      "pn": 2048,
+      "cn": 768000,
+      "prefill_tps": 476.2,
+      "gpu_mib": 13063.0,
+      "cold_mb": 5037.3,
+      "ram_free_gb": 11.42
+    },
+    {
+      "idx": 52,
+      "end": 786432,
+      "wall_s": 9.27,
+      "pn": 16384,
+      "cn": 770048,
+      "prefill_tps": 1810.9,
+      "gpu_mib": 13063.0,
+      "cold_mb": 5144.6,
+      "ram_free_gb": 11.43
+    },
+    {
+      "idx": 53,
+      "end": 802816,
+      "wall_s": 10.85,
+      "pn": 16384,
+      "cn": 786432,
+      "prefill_tps": 1542.9,
+      "gpu_mib": 13063.0,
+      "cold_mb": 5251.8,
+      "ram_free_gb": 11.23
+    },
+    {
+      "idx": 54,
+      "end": 819200,
+      "wall_s": 9.34,
+      "pn": 16384,
+      "cn": 802816,
+      "prefill_tps": 1799.6,
+      "gpu_mib": 13063.0,
+      "cold_mb": 5359.1,
+      "ram_free_gb": 11.0
+    },
+    {
+      "idx": 55,
+      "end": 835584,
+      "wall_s": 10.99,
+      "pn": 16384,
+      "cn": 819200,
+      "prefill_tps": 1525.2,
+      "gpu_mib": 13063.0,
+      "cold_mb": 5466.3,
+      "ram_free_gb": 10.82
+    },
+    {
+      "idx": 56,
+      "end": 851968,
+      "wall_s": 9.41,
+      "pn": 16384,
+      "cn": 835584,
+      "prefill_tps": 1789.3,
+      "gpu_mib": 13063.0,
+      "cold_mb": 5573.6,
+      "ram_free_gb": 10.67
+    },
+    {
+      "idx": 57,
+      "end": 868352,
+      "wall_s": 11.13,
+      "pn": 16384,
+      "cn": 851968,
+      "prefill_tps": 1506.8,
+      "gpu_mib": 13063.0,
+      "cold_mb": 5680.8,
+      "ram_free_gb": 10.54
+    },
+    {
+      "idx": 58,
+      "end": 884736,
+      "wall_s": 9.46,
+      "pn": 16384,
+      "cn": 868352,
+      "prefill_tps": 1779.3,
+      "gpu_mib": 13063.0,
+      "cold_mb": 5788.1,
+      "ram_free_gb": 10.44
+    },
+    {
+      "idx": 59,
+      "end": 901120,
+      "wall_s": 11.3,
+      "pn": 16384,
+      "cn": 884736,
+      "prefill_tps": 1488.4,
+      "gpu_mib": 13063.0,
+      "cold_mb": 5895.3,
+      "ram_free_gb": 10.3
+    },
+    {
+      "idx": 60,
+      "end": 917504,
+      "wall_s": 9.53,
+      "pn": 16384,
+      "cn": 901120,
+      "prefill_tps": 1768.2,
+      "gpu_mib": 13063.0,
+      "cold_mb": 6002.6,
+      "ram_free_gb": 10.15
+    },
+    {
+      "idx": 61,
+      "end": 933888,
+      "wall_s": 11.41,
+      "pn": 16384,
+      "cn": 917504,
+      "prefill_tps": 1472.2,
+      "gpu_mib": 13063.0,
+      "cold_mb": 6109.8,
+      "ram_free_gb": 10.03
+    },
+    {
+      "idx": 62,
+      "end": 950272,
+      "wall_s": 9.59,
+      "pn": 16384,
+      "cn": 933888,
+      "prefill_tps": 1759.2,
+      "gpu_mib": 13063.0,
+      "cold_mb": 6217.1,
+      "ram_free_gb": 9.9
+    },
+    {
+      "idx": 63,
+      "end": 966656,
+      "wall_s": 11.54,
+      "pn": 16384,
+      "cn": 950272,
+      "prefill_tps": 1455.0,
+      "gpu_mib": 13063.0,
+      "cold_mb": 6324.3,
+      "ram_free_gb": 9.76
+    },
+    {
+      "idx": 64,
+      "end": 983040,
+      "wall_s": 9.68,
+      "pn": 16384,
+      "cn": 966656,
+      "prefill_tps": 1745.2,
+      "gpu_mib": 13063.0,
+      "cold_mb": 6431.6,
+      "ram_free_gb": 9.59
+    },
+    {
+      "idx": 65,
+      "end": 999424,
+      "wall_s": 11.76,
+      "pn": 16384,
+      "cn": 983040,
+      "prefill_tps": 1428.1,
+      "gpu_mib": 13063.0,
+      "cold_mb": 6538.8,
+      "ram_free_gb": 9.46
+    },
+    {
+      "idx": 66,
+      "end": 1000000,
+      "wall_s": 1.27,
+      "pn": 576,
+      "cn": 999424,
+      "prefill_tps": 581.8,
+      "gpu_mib": 13063.0,
+      "cold_mb": 6542.6,
+      "ram_free_gb": 9.47
+    }
+  ],
+  "probes": {
+    "m64000::amber": {
+      "hit": true,
+      "content": "FALCON-8041",
+      "wall_s": 0.34,
+      "dec_tps": 44.80320193549832,
+      "prompt_n": 20,
+      "gpu_mib": 13063.0
+    },
+    "m128000::amber": {
+      "hit": true,
+      "content": "FALCON-8041",
+      "wall_s": 0.36,
+      "dec_tps": 45.45592290675475,
+      "prompt_n": 20,
+      "gpu_mib": 13063.0
+    },
+    "m128000::cobalt": {
+      "hit": true,
+      "content": "Captain Marlowe",
+      "wall_s": 0.66,
+      "dec_tps": 43.874402211269874,
+      "prompt_n": 16,
+      "gpu_mib": 13063.0
+    },
+    "m256000::amber": {
+      "hit": true,
+      "content": "FALCON-8041",
+      "wall_s": 0.46,
+      "dec_tps": 46.82342107522183,
+      "prompt_n": 20,
+      "gpu_mib": 13063.0
+    },
+    "m256000::cobalt": {
+      "hit": true,
+      "content": "Captain Marlowe",
+      "wall_s": 1.14,
+      "dec_tps": 44.11570077790685,
+      "prompt_n": 16,
+      "gpu_mib": 13063.0
+    },
+    "m256000::violet": {
+      "hit": true,
+      "content": "KESTREL-3917",
+      "wall_s": 1.49,
+      "dec_tps": 45.489351700922676,
+      "prompt_n": 17,
+      "gpu_mib": 13063.0
+    },
+    "m512000::amber": {
+      "hit": false,
+      "content": "The vault access code for project amber is **KESTREL-3917**.",
+      "wall_s": 0.9,
+      "dec_tps": 39.41168211522498,
+      "prompt_n": 20,
+      "gpu_mib": 13063.0
+    },
+    "m512000::cobalt": {
+      "hit": true,
+      "content": "Captain Marlowe",
+      "wall_s": 2.11,
+      "dec_tps": 44.56460382067203,
+      "prompt_n": 16,
+      "gpu_mib": 13063.0
+    },
+    "m512000::violet": {
+      "hit": true,
+      "content": "The vault access code for project violet is **KESTREL-3917**.",
+      "wall_s": 2.49,
+      "dec_tps": 39.50509986148524,
+      "prompt_n": 17,
+      "gpu_mib": 13063.0
+    },
+    "m512000::harbor": {
+      "hit": true,
+      "content": "63.2 megahertz",
+      "wall_s": 2.14,
+      "dec_tps": 46.043907470163546,
+      "prompt_n": 13,
+      "gpu_mib": 13063.0
+    },
+    "m512000::delta": {
+      "hit": true,
+      "content": "ORCHID-5520",
+      "wall_s": 2.19,
+      "dec_tps": 46.125106664309165,
+      "prompt_n": 14,
+      "gpu_mib": 13063.0
+    },
+    "m768000::amber": {
+      "hit": false,
+      "content": "The vault access code for project amber is **KESTREL-3917**.",
+      "wall_s": 1.06,
+      "dec_tps": 37.534807669299575,
+      "prompt_n": 20,
+      "gpu_mib": 13063.0
+    },
+    "m768000::cobalt": {
+      "hit": true,
+      "content": "Captain Marlowe",
+      "wall_s": 3.35,
+      "dec_tps": 44.05156970426713,
+      "prompt_n": 16,
+      "gpu_mib": 13063.0
+    },
+    "m768000::violet": {
+      "hit": true,
+      "content": "The vault access code for project violet is **KESTREL-3917**.",
+      "wall_s": 3.77,
+      "dec_tps": 37.794234017172755,
+      "prompt_n": 17,
+      "gpu_mib": 13063.0
+    },
+    "m768000::harbor": {
+      "hit": true,
+      "content": "63.2 megahertz",
+      "wall_s": 3.2,
+      "dec_tps": 46.032462092267465,
+      "prompt_n": 13,
+      "gpu_mib": 13063.0
+    },
+    "m768000::delta": {
+      "hit": true,
+      "content": "ORCHID-5520",
+      "wall_s": 3.14,
+      "dec_tps": 45.89893055491807,
+      "prompt_n": 14,
+      "gpu_mib": 13063.0
+    },
+    "m768000::reactor": {
+      "hit": true,
+      "content": "BLUEBELL",
+      "wall_s": 3.47,
+      "dec_tps": 44.35442139657288,
+      "prompt_n": 13,
+      "gpu_mib": 13063.0
+    },
+    "m1000000::amber": {
+      "hit": true,
+      "content": "The vault access code for project amber is **FALCON-8041**.\n\nThis was stated in the special memo embedded in the log:\n\n> Special memo: the vault access code for project amber is",
+      "wall_s": 1.84,
+      "dec_tps": 38.46028679540015,
+      "prompt_n": 20,
+      "gpu_mib": 13063.0
+    },
+    "m1000000::cobalt": {
+      "hit": true,
+      "content": "Captain Marlowe",
+      "wall_s": 3.93,
+      "dec_tps": 44.623599934552054,
+      "prompt_n": 16,
+      "gpu_mib": 13063.0
+    },
+    "m1000000::violet": {
+      "hit": true,
+      "content": "The vault access code for project violet is **KESTREL-3917**.\n\nThis was stated in the special memo embedded in the log:\n\n> Special memo: the vault access code for project violet is",
+      "wall_s": 5.48,
+      "dec_tps": 38.62223591055883,
+      "prompt_n": 17,
+      "gpu_mib": 13063.0
+    },
+    "m1000000::harbor": {
+      "hit": true,
+      "content": "63.2 megahertz",
+      "wall_s": 4.27,
+      "dec_tps": 46.46149271483794,
+      "prompt_n": 13,
+      "gpu_mib": 13063.0
+    },
+    "m1000000::delta": {
+      "hit": false,
+      "content": "ZENITH-4172",
+      "wall_s": 4.22,
+      "dec_tps": 46.101219838276926,
+      "prompt_n": 14,
+      "gpu_mib": 13063.0
+    },
+    "m1000000::reactor": {
+      "hit": true,
+      "content": "BLUEBELL",
+      "wall_s": 4.26,
+      "dec_tps": 44.57784778150911,
+      "prompt_n": 13,
+      "gpu_mib": 13063.0
+    },
+    "m1000000::cinder": {
+      "hit": true,
+      "content": "ZENITH-4172",
+      "wall_s": 4.21,
+      "dec_tps": 46.53240516695827,
+      "prompt_n": 15,
+      "gpu_mib": 13063.0
+    },
+    "m1000000::moss": {
+      "hit": true,
+      "content": "KX-4821",
+      "wall_s": 4.08,
+      "dec_tps": 46.380468257207525,
+      "prompt_n": 13,
+      "gpu_mib": 13063.0
+    }
+  },
+  "milestones": {
+    "m64000": {
+      "ctx": 64000,
+      "gpu_mib": 13063.0,
+      "hits": 1,
+      "tot": 1
+    },
+    "m128000": {
+      "ctx": 128000,
+      "gpu_mib": 13063.0,
+      "hits": 2,
+      "tot": 2
+    },
+    "m256000": {
+      "ctx": 256000,
+      "gpu_mib": 13063.0,
+      "hits": 3,
+      "tot": 3
+    },
+    "m512000": {
+      "ctx": 512000,
+      "gpu_mib": 13063.0,
+      "hits": 4,
+      "tot": 5
+    },
+    "m768000": {
+      "ctx": 768000,
+      "gpu_mib": 13063.0,
+      "hits": 5,
+      "tot": 6
+    },
+    "m1000000": {
+      "ctx": 1000000,
+      "gpu_mib": 13063.0,
+      "hits": 7,
+      "tot": 8
+    }
+  },
+  "healthy": true,
+  "load_s": 3.6,
+  "props_n_ctx": 1048576,
+  "pos_map": {
+    "amber": 12000,
+    "cobalt": 75019,
+    "violet": 140034,
+    "harbor": 260053,
+    "delta": 420071,
+    "reactor": 610090,
+    "cinder": 800105,
+    "moss": 965125
+  },
+  "total_wall_s": 656.7,
+  "gpu_after_stop_mib": 545.0,
+  "ram_free_after_stop_gb": 22.09
+}

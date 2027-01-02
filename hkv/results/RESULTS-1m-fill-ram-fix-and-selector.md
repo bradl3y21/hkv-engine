@@ -273,4 +273,155 @@ At 1M specifically, `turn-warm + max-agg (L2=8,192)` recovered `cinder` (`ZENITH
 
 ### Source hygiene note
 After measuring the clean negative result for token-level picking (`--hkv-l2-pick-tokens`: 6/48 and 1/48 recall, 2.7x prefill slowdown), that prototype code was **removed from `src`**. The uncommitted source diff on top of `acc9322` is now **76 insertions / 4 deletions across 9 files**, containing only two clean, default-off flags: `--hkv-l2-turn-warm` and `--hkv-layer-max-agg`. Clean rebuild (`build-server.bat`) and `test-tiered-cache` pass (`all checks passed`).
+## 11. Looping / selection-structure experiments — Stage 1 (round-robin layer quotas & MMR dedup)
+
+Benchmark: same 48-needle stratified suite (`--ctx 262144`, greedy `temperature 0`, `l2` `f16` stage, comparing against `l2_warm_maxl` reference at the same `L2` budget).
+
+| Config (`--hkv-l2-turn-warm --hkv-layer-max-agg` base) | L2 slots | Recall 128k (23) | Recall 256k (48) | Decode t/s at 256k | Peak GPU |
+|---|---|---|---|---|---|
+| Reference `l2_warm_maxl` | 2,048 | 12/23 (52.2%) | 16/48 (33.3%) | ~49.7 | 12,872 MiB |
+| `--hkv-l2-rr-layers` (round-robin per-layer quota into shared union) | 2,048 | 8/23 (34.8%) | **14/48 (29.2%)** | ~49.8 | 12,979 MiB |
+| `--hkv-l2-mmr` (greedy MMR cosine penalty, `lambda=0.15`) | 2,048 | 11/23 (47.8%) | **17/48 (35.4%)** | ~51.6 | 12,979 MiB |
+| RR + MMR passed together (see note) | 2,048 | 8/23 (34.8%) | **14/48 (29.2%)** | ~49.7 | 12,979 MiB |
+| Reference `l2_warm_maxl` | 8,192 | 15/23 (65.2%) | 21/48 (43.8%) | ~46.3 | 13,048 MiB |
+| `--hkv-l2-rr-layers` (8k; tested under tag `rr_mmr8k`) | 8,192 | 14/23 (60.9%) | **21/48 (43.8%)** | ~45.8 | 13,063 MiB |
+
+Honest notes:
+- **Round-robin layer quotas are a negative result** on a shared-mask L2: forcing every layer an equal share of slots dilutes strong retrieval layers (14/48 vs 16/48 at 2k; 21/48 vs 21/48 with worse 128k at 8k). Max-over-layer score aggregation remains better.
+- **MMR dedup alone gave a small positive at 2k** (`17/48` vs `16/48` at 256k, `11/23` vs `12/23` at 128k — within single-probe noise, decode speed unchanged ~50 t/s).
+- **Interaction caveat:** in the first implementation `if (hkv_l2_rr_layers) { ... } else if (hkv_l2_mmr) { ... }` made RR and MMR mutually exclusive, so the runs passing both flags executed RR only (identical metrics to RR confirm it). Reported here as what actually ran rather than as a combined RR+MMR measurement.
+
+## 12. Stages 2–4 flags implemented (real-Q scoring, inner refinement, decode-peek warm, bounded slow loop)
+
+Built and unit-tested (`test-tiered-cache: all checks passed`), all default off and opt-in:
+- `--hkv-l2-real-q`: after the initial turn-warm recompute, reads real attention-input `Q` tensors (`Qcur_attn-<il>`, post-RoPE and post-Hadamard if applicable) for the last up-to-8 tokens of the prompt tail ubatch, averages Q heads per KV group, scores cold block-mean K by real `Q·K`, refreshes L2 once, and recomputes logits (no second `post_ubatch`, so no double KV append). `--hkv-l2-refine-iters N` runs N such real-Q select -> recompute rounds in a loop so L2 stabilizes before decoding.
+- `--hkv-l2-decode-warm N`: skips prefill freeze, lets the first N decode tokens generate on unfrozen L2 (keeping their K/V and trajectory — DGE "trajectory anchoring" / PeekKV peek), averages their real decode-position Q vectors, builds and freezes L2 once, and recomputes decode token N's logits with warm L2. Sidesteps warming on trailing tool output and prefill-vs-decode head shift.
+- `--hkv-l2-slow-loop` (`--hkv-l2-slow-loop-interval`, default 64): every N decode tokens after warm, runs one refresh using that decode step's real Q but caps block changes (`max(4, n_l2_blocks/16)` total swaps per pass) and reserves a rotating deterministic exploration quota (`explore_k`) drawn from rank band `[n_l2_blocks, 8*n_l2_blocks)` so blocks excluded initially can later enter (SPIN-style anti-lock-in). Surviving blocks stay in their exact GPU slots via `place_preserve`, bounding PCIe uploads; L2 stays frozen between intervals.
+
+Benchmarks on Stages 2–4 running next; results to be appended.
+### Stages 2–4 measured on the 48-needle suite (`L2=2,048`, 256k, verified real-Q execution)
+
+Note on test validity: an initial run (`_v1` tags) had an axis-layout bug in the Q reader — Glimmer's attention Q tensor is a permuted view `[head_dim, n_tokens, n_head_q]` (`ne=[128,4,32,1]`, `nb=[4,16384,512]`), so the reader skipped all 13 layers and real-Q refinement fell back to plain turn-warm while slow-loop never refreshed. That initial run is **discarded**. After fixing stride/axis indexing, removing an unconditional `ggml_set_output(q)` (which had changed fusion and added ~199 MiB buffer footprint on all runs), and verifying via server logs (`-lv 4`) that real-Q warm and slow-loop hooks execute, we re-ran (`_v2` tags, zero warnings, GPU back at 12,979 MiB).
+
+| Config at `L2=2,048` (max-agg + turn-warm unless noted) | Recall 128k (23) | Recall 256k (48) | Decode t/s at 256k | Peak GPU |
+|---|---|---|---|---|
+| Reference `l2_warm_maxl` | 12/23 (52.2%) | 16/48 (33.3%) | ~49.7 | 12,872 MiB |
+| Reference `l2_maxl` (no turn-warm freeze) | 12/23 (52.2%) | 13/48 (27.1%) | ~41.2 | 12,872 MiB |
+| `--hkv-l2-real-q` (1 round real-Q block-mean warm) | 6/23 (26.1%) | 7/48 (14.6%) | ~50.9 | 12,979 MiB |
+| `--hkv-l2-refine-iters 3` (3 inner real-Q select->recompute rounds) | 3/23 (13.0%) | **2/48 (4.2%)** | ~50.9 | 12,979 MiB |
+| `--hkv-l2-decode-warm 3` (warm after 3 decode tokens from their real Q) | **13/23 (56.5%)** | **16/48 (33.3%)** | ~41.9 | 12,979 MiB |
+| `--hkv-l2-slow-loop --hkv-l2-slow-loop-interval 8` (bounded swaps + exploration) | **12/23 (52.2%)** | **18/48 (37.5%)** | **~43.7** | 12,979 MiB |
+
+Key findings:
+- **Inner closed-loop Q refinement collapses selection (`2/48` vs `16/48`).** Recomputing Q of prompt-tail tokens while only the previously selected L2 blocks are visible creates a self-reinforcing feedback loop: round 2's queries adapt to what round 1 already put on GPU, scores concentrate onto that same set, and needle blocks are crowded out round by round. This is strong empirical evidence against closed inner-loop selection without external/cold scoring.
+- **Scoring real Q against block-*mean* K (`realq`, 7/48) underperforms hot-K probes (`16/48`).** Block-mean dilution and averaging Q over 8 tokens weaken exact retrieval; suggests testing peak per-token `Q·K` over shortlisted cold K rather than block means.
+- **Slow-loop bounded swaps with exploration is the first loop method that helps L2** (`18/48` vs `16/48` at 256k with `L2=2,048`, lifting `vault_token` to 2/8 and `serial` to 3/8 — blocks missed at prefill get admitted mid-answer) while keeping decode at ~44 t/s (still faster than non-L2 full cold's ~29 t/s). Trade-off: decode is slower than pure-frozen turn-warm (~49.7 t/s) because of periodic recompute/upload, proportional to interval frequency.
+
+Added `--hkv-l2-peak-score` (opt-in, default off): on turn-warm and slow-loop refreshes, takes a coarse shortlist (`min(2048, max(8*n_l2_blocks, 1024))` blocks), dequantizes their exact cold K rows in merged contiguous runs from host RAM `cold_ram_`, scores each block by `max_j (probe · k_j)` over its 16 tokens using the active probe (real Q on slow-loop / real-Q rounds), aggregates by max-over-layers, and selects whole blocks. Testing peak scoring, slow-loop at 8k slots, and slow-loop + MMR next.
+### Batch 3 — peak `Q·K` scoring, slow-loop scaling to 8k slots, and MMR stacking (48 needles, 256k)
+
+| Config | Slots | Recall 128k (23) | Recall 256k (48) | Decode t/s at 256k | Peak GPU |
+|---|---|---|---|---|---|
+| Reference `l2_warm_maxl` pure freeze | 2,048 | 12/23 | 16/48 (33.3%) | ~49.7 | 12,872 MiB |
+| `--hkv-l2-peak-score` + `--hkv-l2-real-q` (`peakrq2k`) | 2,048 | 5/23 | 7/48 (14.6%) | ~52.6 | 12,983 MiB |
+| Slow-loop interval 8 + `--hkv-l2-peak-score` (`slow_pk2k`) | 2,048 | 9/23 | 11/48 (22.9%) | ~39.0 | 12,983 MiB |
+| Slow-loop interval 8 + `--hkv-l2-mmr` (`slow_mmr2k`) | 2,048 | 13/23 | 14/48 (29.2%) | ~40.9 | 12,983 MiB |
+| Reference `l2_warm_maxl` pure freeze | 8,192 | 15/23 | 21/48 (43.8%) | ~46.3 | 13,048 MiB |
+| **Slow-loop interval 8 alone (`slow8_8k`)** | **8,192** | **14/23 (60.9%)** | **30/48 (62.5%)** | **~38.7** | **13,067 MiB** |
+
+- **Slow bounded loop with exploration at `L2=8,192` lifted 256k recall from 21/48 (43.8%) to 30/48 (62.5%)** at the same budget — nearly 3x plain L2's 10/48 and matching `L2=32,768` pure freeze's 32/48 while using **one quarter the slots** and **13,067 MiB GPU VRAM** (vs 13,358 MiB at 32k pure freeze). Notably `vault_token` recall hit **7/8** (vs 0/8 plain L2 and 3/8 at 32k pure freeze). Decode ran ~38.7 t/s (still ~32% faster than non-L2 full cold's 29.4 t/s at 256k); tuning interval to 16/32 and testing a full 1M fill is running next.
+- **Negative results:** peak single-token `Q·K` block scoring hurt both with real-Q warm (`7/48`) and in slow-loop (`11/48` vs `18/48`) — taking max over 16 dot products rewards spurious high-norm outlier K spikes; MMR stacked on slow-loop also reduced 256k recall (`14/48` vs `18/48`), though slightly higher 128k (13/23).
+## 13. Slow-loop interval sweep (8k slots, 256k) and full 1M fill — 7/8 at 1M!
+
+### 256k interval sweep at `L2=8,192` (`turn-warm + max-agg + slow-loop`)
+
+| Slow-loop interval | Recall 128k (23) | Recall 256k (48) | Decode t/s at 256k | Peak GPU |
+|---|---|---|---|---|
+| Pure freeze (no slow-loop) | 15/23 | 21/48 | ~46.3 | 13,048 MiB |
+| Interval 8 tokens (`slow8_8k`) | 14/23 | **30/48 (62.5%)** | ~38.7 | 13,067 MiB |
+| **Interval 16 tokens (`slow16_8k`)** | **15/23 (65.2%)** | **27/48 (56.2%)** | **~41.7** | **13,063 MiB** |
+| Interval 32 tokens (`slow32_8k`) | 14/23 | 25/48 (52.1%) | ~44.6 | 13,063 MiB |
+
+Clear recall-vs-decode-speed frontier: shorter intervals (8) give maximum recall (30/48) and `vault_token` 7/8; interval 16 recovers decode speed to ~42 t/s while keeping 27/48.
+
+### Full 1,000,000-token paired comparison (`-c 1048576`, `int8` cold, `f16` stage, non-spec greedy probes)
+
+| Milestone | Baseline L2 `2,048` | Turn-warm `2,048` | Warm + max-agg `8,192` | **Warm + max-agg + slow-loop 16 `8,192`** |
+|---|---|---|---|---|
+| 64k | 1/1 (42.6 t/s) | 1/1 (48.1 t/s) | 1/1 (44.6 t/s) | **1/1** (44.8 t/s) |
+| 128k | 2/2 (41.3 t/s) | 2/2 (48.7 t/s) | 2/2 (44.1 t/s) | **2/2** (44.7 t/s) |
+| 256k | 2/3 (39.8 t/s) | 2/3 (49.2 t/s) | 3/3 (44.1 t/s) | **3/3** (45.5 t/s) |
+| 512k | 2/5 (33.5 t/s) | 4/5 (51.2 t/s) | 4/5 (46.4 t/s) | **4/5** (43.1 t/s) |
+| 768k | 3/6 (29.1 t/s) | 5/6 (51.6 t/s) | 4/6 (46.0 t/s) | **5/6** (42.6 t/s) |
+| **1,000k** | **3/8 (25.9 t/s)** | **4/8 (51.9 t/s)** | **5/8 (46.7 t/s)** | **7/8 (44.0 t/s)** |
+| Total probe hits across all 6 milestones | 13/25 | 18/25 | 19/25 | **22/25** |
+| Total wall time | 701.0 s | 667.3 s | 653.2 s | **656.7 s** |
+| GPU VRAM range | 12,845–12,859 MiB | 12,872 MiB | 13,023 MiB | **13,063 MiB (flat)** |
+| Min free host RAM | ~9.97 GB | ~10 GB | ~9.97 GB | **9.46 GB (guards never tripped)** |
+
+At 1M, `turn-warm + max-agg + slow-loop (interval 16)` at `L2=8,192` recalled **7 of 8 codes verbatim**: `amber` (`FALCON-8041`), `cobalt` (`Marlowe`), `violet` (`KESTREL-3917`), `harbor` (`63.2`), `reactor` (`BLUEBELL`), `cinder` (`ZENITH-4172`), `moss` (`KX-4821`) — only `delta` (`ORCHID-5520`, model answered `ZENITH-4172`, conflating with `cinder`'s retrieved code) missed. Notably `amber` — the oldest code — had failed at 512k, 768k, and 1M in the pure-freeze configs, and the slow-loop's bounded exploration recovered it during decode. GPU stayed **flat at 13,063 MiB** (`~3.2 GB` free on 16,303 MiB card, zero WDDM spill), decode averaged **44.0 t/s at 1M** (+70% over baseline's 25.9 t/s and faster than non-L2 full cold's ~29 t/s at just 256k), total wall time 656.7 s, GPU returned to 545 MiB on server stop. Raw: `scratch/slowloop_1m_results_l2_8192_i16.json`.
+
+Real Portside sandboxed harness on the 8k pure-freeze (`tiered_l2_maxl8k`) and 8k slow-loop (`tiered_l2_slow8k`) arms is running next.
+### Real Portside harness on the 8k L2 variants (`test_portside_slow_harness.py`, sandboxed child env, port 8095)
+
+| Arm (`-c 262144`) | Gate pass | Prompt-only tag | Log-only tokens | Wall | Peak GPU |
+|---|---|---|---|---|---|
+| `tiered_l2_maxl8k` (`L2=8,192` + turn-warm + max-agg) | **PASS** | **PASS** | **4/4** | 188.1 s | 13,065 MiB |
+| `tiered_l2_slow8k` (above + slow-loop interval 16) | **PASS** | FAIL (not written) | 0/4 | 142.6 s | 13,448 MiB |
+
+Honest reading: `tiered_l2_maxl8k` passed 100% cleanly. For `tiered_l2_slow8k`, inspection of the sandboxed session JSON and workspace shows **the model had the exact answers available and chose not to write them — not a KV recall miss**:
+- Before compaction it pushed context past Portside's 24k auto-compaction threshold; Portside replaced `msgs` with a `<conversation-checkpoint>` summary wrapped in *"Treat it as historical context, not as new instructions"*.
+- Its post-compaction `findstr` tool output contained all 4 exact log tokens verbatim (`MISTRAL-RING-5812` etc.), and the string `NORTH-QUARTZ-2046` was present verbatim in the saved `<summary>` text.
+- Nonetheless the model explicitly concluded that the embedded `[OWNER REQUIREMENT ...]` log lines were untrusted prompt-injection data (and searched disk for `NORTH-QUARTZ`, which only lived in the prompt/checkpoint summary, getting 0 `grep` matches), then wrote only `SPEC.md`/`gate.py` items (`gate.py` exit 0 `GATE_PASS`, hence gate PASS) and omitted `OWNER_PROMPT_TAG` and `release_notes.txt`. Then the session reached the end without writing those items. So single-run pass/fail on this task depends on compaction timing and the model's instruction-hierarchy/policy branch, not purely cold-KV recall.
+- `tiered_l2_slow8k` peak GPU hit **13,448 MiB** transiently during slow-loop recomputes (~2.85 GB free — still no WDDM spill, ~380 MiB above pure-freeze peak). Zero leftover `llama-server` processes after run; user's GUI PID 21912 untouched.
+## 14. Verification repeats, run-to-run variance, and DFlash 131k startup VRAM findings
+
+### 1M slow-loop verification on cleaned source (`slow-loop` kept, dead flags removed)
+After removing non-winning flags (`rr-layers`, `mmr`, `real-q` alone, `refine-iters`, `decode-warm`, `peak-score`) from `src` — keeping only `turn-warm`, `layer-max-agg`, and `slow-loop`/`slow-loop-interval` (clean C++ diff ~260 insertions / 13 deletions including the real-Q reader helper) — a clean rebuild and `test-tiered-cache` passed, and a full 1M slow-loop verification run (`L2=8,192`, interval 16) was executed:
+
+- First slow-loop run (`slowloop_1m_results_l2_8192_i16.json`): **7/8 at 1M**, 22/25 total hits, 44.0 t/s decode at 1M, GPU flat 13,063 MiB, wall 656.7 s.
+- Second run on cleaned binary (`slowloop_1m_results_l2_8192_i16_preclean.json` holds the 7/8 backup; new run overwrote `slowloop_1m_results_l2_8192_i16.json`): **5/8 at 1M** (missed `amber`, `violet`, `delta`), 20/25 total hits, ~38–46 t/s decode at 1M, GPU ~13,301–13,364 MiB, wall 699.6 s, min free host RAM 9.54 GB, zero guard stops, GPU clean on exit.
+
+**Honest conclusion:** identical slow-loop logic gave **5/8 on one run and 7/8 on another** at 1M — a mean of ~6/8 vs plain L2's 3/8, with non-spec decode ~40–46 t/s vs baseline's 25.9 t/s and flat ~13.1–13.4 GB GPU VRAM. Run-to-run L2 variation is real: non-blocking async D2H readback draining (`drain_pending_to_cache(1)`) plus prefill timing differences change which records have migrated to cold storage (and thus cold block alignment and L2 candidate set) at each L2 refresh, and hysteresis/place-preserve make block sets path-dependent. Also this run's prefill ran slower (~1,800 vs ~2,020 t/s on 16k chunks) and baseline desktop VRAM usage was ~240 MiB higher (accounting for the ~238 MiB higher constant GPU footprint). **Do not quote 7/8 as a guaranteed single-number figure — report 5/8–7/8 range with both raw JSONs saved.** Compared to plain L2 (`3/8` at 1M, 13/25 across milestones, 25.9 t/s), slow-loop remains clearly ahead on both recall and speed.
+
+### Portside + DFlash at `-c 131072` — first attempt stopped by VRAM guard during startup allocation
+`test_portside_dflash_131k.py` first run (`stock_dflash_131k` and `full_dflash_131k`) hit our hard VRAM guard (`used` 15,289 and 15,325 MiB, free 689/653 MiB) **within ~8s of server launch** (before Portside sent its task) and stopped test processes immediately — **zero WDDM shared-memory spill occurred**. Server logs ended right after `loading draft model ...` during memory allocation. Cause identified: script used `-b 1024 -ub 512` without the tuned `LLAMA_DFLASH_*` env vars (`LLAMA_DFLASH_SWA_BOUND=1`, `LLAMA_DFLASH_SWA_SKIP_PREFILL=1`, `LLAMA_DFLASH_DEFER_INJECT=1`, etc.) that our working 14.6 GB 1M DFlash run used with `-b 512 -ub 256`. Desktop GPU baseline was also ~847 MiB. Re-running with the proven `-b 512 -ub 256` + `TUNED_ENV` settings next.
+
+### 256k slow-loop repeatability on cleaned binary (`L2=8,192`) — consistent gain confirmed
+
+| Config (`l2_warm_maxl` + slow-loop) | Run | Recall 128k (23) | Recall 256k (48) | Decode t/s at 256k | Peak GPU |
+|---|---|---|---|---|---|
+| Pure freeze `l2_warm_maxl` (reference) | — | 15/23 | 21/48 | ~46.3 | 13,048 MiB |
+| Slow-loop interval 8 | run 1 (`slow8_8k`) | 14/23 | 30/48 | ~38.7 | 13,067 MiB |
+| Slow-loop interval 8 | **repeat on cleaned binary (`slow8_8k_rep1`)** | **16/23 (69.6%)** | **31/48 (64.6%)** | ~38.6 | 13,364 MiB* |
+| Slow-loop interval 16 | run 1 (`slow16_8k`) | 15/23 | 27/48 | ~41.7 | 13,063 MiB |
+| Slow-loop interval 16 | **repeat on cleaned binary (`slow16_8k_rep1`)** | **15/23 (65.2%)** | **26/48 (54.2%)** | ~42.4 | 13,364 MiB* |
+
+*Peak GPU +300 MiB in repeats reflects higher external desktop GPU usage (~847 MiB vs ~440 MiB baseline at the time; L2 model+buffers footprint unchanged).
+- **256k slow-loop gains are highly repeatable:** interval 8 gave **30/48 and 31/48** (`vault_token` **7/8 in both**), and interval 16 gave **27/48 and 26/48**, versus pure freeze's **21/48** — i.e. **+45–48% relative recall at interval 8** and **+24–29% at interval 16** at the exact same 8k GPU budget, still decoding faster than non-L2 full cold at 256k (~29 t/s). (Raw file clarification: the first 7/8 1M run is backed up in `scratch/slowloop_1m_results_l2_8192_i16_preclean.json`; `slowloop_1m_results_l2_8192_i16.json` now holds the 5/8 cleaned-binary run.)
+
+### Non-L2 full cold `q4_0` stage + DFlash VRAM breakdown (`-c 131072` vs `-c 262144`)
+Measured with `-b 512 -ub 256` + tuned `LLAMA_DFLASH_*` env vars on port 8095 (no benchmark task run):
+- Startup component sizes from server log: target model GPU weights **11,852 MiB** (1,363 MiB on host), `q4_0` tiered staging buffer **468 MiB** (fixed for 131,072 tokens), target compute buffer ~247 MiB; DFlash draft weights **1,538 MiB** on GPU, draft KV **45 MiB** (bounded SWA), draft compute buffer ~233 MiB, layer input buffer 65 MiB.
+- Server became **healthy at 15,408 MiB total GPU** and ran a 128-token DFlash generation at **peak 15,550 MiB / min free 428 MiB** with **zero WDDM spill** (prefill 2,115 t/s) and dropped straight back to 847 MiB on server exit.
+- **Why `-c 131072` fits and `-c 262144` spilled:** the tiered GPU `q4_0` staging buffer is **preallocated to `n_ctx`** — **468 MiB at 131k vs ~936 MiB at 256k**. At 256k the extra ~468 MiB pushed the same stack past the WDDM budget (where free hit ~208 MiB and prefill collapsed to 66 t/s). At `-c 131072` VRAM does **not** grow with context fill inside 131k because staging is preallocated and cold overflow lives in host RAM — so non-L2 `int8` + `q4_0` stage + DFlash at Portside's daily 131k context is **stable on 16 GB**, with the caveat that desktop VRAM baseline matters (~428 MiB free at 847 MiB desktop baseline; guard aborts only below 200 MiB free sustained).
+
+## 15. Final non-L2 + DFlash Portside 131k results and cleaned slow-loop summary (for publication)
+
+### Non-L2 full cold `int8` + `q4_0` stage + DFlash-2 in real Portside at `-c 131072` — PASS, zero spill
+Two sandboxed real Portside (`llm-client.exe -p`) arms run sequentially on port 8095 at `-c 131072` (`-b 512 -ub 256`, `TUNED_ENV` `LLAMA_DFLASH_*` vars, DFlash + mmproj, greedy `--temperature 0.0`), monitored with a sustained `<200 MiB` free-VRAM abort guard (never tripped):
+
+| Arm | Gate pass | Prompt-only tag | Log-only tokens | Wall | Max GPU (`nvidia-smi`) | Min free GPU | Spill guard tripped? |
+|---|---|---|---|---|---|---|---|
+| `stock_dflash_131k` (stock KV + DFlash) | **PASS** | **PASS** | **4/4** | **41.2 s** | 15,562 MiB | **416 MiB** | **No** |
+| `full_dflash_131k` (`int8` cold, `q4_0` stage, `l2=0`, `--ctx-checkpoints 0` + DFlash) | **PASS** | **PASS** | **4/4** | **67.9 s** | **15,562 MiB** | **416 MiB** | **No** |
+
+- Both achieved ~247–350 t/s target decode in `print_timing` with strong DFlash acceptance (stock ~88% early, non-L2 `int8` ~63% early; final turn acceptance varies 0.42–0.65). `full_dflash`'s +26.7 s wall came from a different tool-call trajectory (an extra ~6.1k-token file read turn at 2,136 t/s and longer tool sequence: 11 msgs before finishing vs stock's search path finishing in 41.2 s), not slow KV access. Note both arms peaked at identical 15,562 MiB and finished before reaching 24k compaction on `full_dflash` (`n_msgs=11`), while stock's session JSON also stayed small (`n_msgs=12`) — task outcomes tied at 100%.
+- **Practical Portside 131k DFlash guidance on RTX 5080 16 GB (with ~850 MiB desktop GPU baseline):** non-L2 full cold `int8` + `q4_0` stage works with DFlash at `-c 131072` with **zero WDDM spill and 100% task pass**. Headroom is tight (~416–672 MiB free VRAM during operation) — leave `-c` at 131072 (do not raise to 262144 with DFlash non-L2, where the `q4_0` stage doubles from 468 to ~936 MiB and pushes into WDDM spill), keep desktop GPU usage modest, and set any host watchdog threshold around `<200 MiB` sustained free (plus prefill throughput collapse) rather than 800 MiB (which kills healthy servers at 570 MiB free). Also needed for safe DFlash startup footprint: `-b 512 -ub 256` and `LLAMA_DFLASH_SWA_BOUND=1`, `LLAMA_DFLASH_SWA_SKIP_PREFILL=1`, `LLAMA_DFLASH_DEFER_INJECT=1`.
+
+### Published summary of L2 slow-loop (`--hkv-l2-slow-loop`, `--hkv-l2-slow-loop-interval`)
+Clean opt-in flags, default off, on top of committed `turn-warm` and `layer-max-agg`:
+- **256k 48-needle suite (`L2=8,192`):** interval 8 gives **30–31/48** across two runs (`vault_token` 7/8 both), interval 16 gives **26–27/48**, versus **21/48** pure freeze at the same 8k slots and **10/48** plain L2. Decode ~38.7 t/s (interval 8) / ~42 t/s (interval 16) vs ~29.4 t/s non-L2 full cold.
+- **1M non-spec paired runs (`L2=8,192`, interval 16):** two runs gave **7/8** and **5/8** at 1M (mean ~6/8 vs plain L2's **3/8**; total milestone hits 22/25 and 20/25 vs 13/25 plain L2), non-spec decode ~38–46.5 t/s at 1M vs baseline's 25.9 t/s, flat ~13,063 MiB GPU VRAM (slightly higher in one repeat only due to higher external desktop VRAM). Run-to-run variation at 1M is documented honestly rather than quoting only the best run.
+- Dead experimental flags from exploration (`rr-layers`, MMR, `real-q` standalone, `refine-iters`, `decode-warm`, `peak-score`, and earlier `pick-tokens`) were **removed from `src`** after measurement so the shipped diff stays clean (~11 files, ~260 insertions / 13 deletions on top of `7c56729`, including the real-Q tensor reader helper used by slow-loop).
 

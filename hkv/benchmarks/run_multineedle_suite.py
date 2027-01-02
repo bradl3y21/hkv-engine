@@ -67,6 +67,7 @@ def main():
     ap.add_argument("--ctx", type=int, default=1048576)
     ap.add_argument("--l2-tokens", type=int, default=2048)
     ap.add_argument("--tag", default="")
+    ap.add_argument("--extra", action="append", default=[], help="Extra single-token server CLI flag to append")
     a = ap.parse_args()
 
     suite = json.load(open(a.suite, encoding="utf-8"))
@@ -97,6 +98,8 @@ def main():
         args += ["--hkv-layer-max-agg"]
     if is_full:
         args += ["--ctx-checkpoints", "0"]
+    for ex in a.extra:
+        args.append(ex)
     if a.mode == "full_dflash":
         MDIR = os.path.dirname(MODEL)
         DRAFT = os.path.join(MDIR, "dflash-Muse-Glimmer-1.5-30B-CoffeyRoast-NVFP4-Lean.gguf")
